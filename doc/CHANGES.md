@@ -2,6 +2,9 @@
 
 ## Highlighted Features
 
+* Run CI in a prebuilt image with system packages (Graeme Porteous)
+* Open a weekly pull request that autocorrects one RuboCop cop
+  (Graeme Porteous)
 * Handle array return value for auto-submitted mail header (gfrmin)
 * Restore logging of :email parameters (Gareth Rees)
 * Edit the prominence of requests and messages in their own admin forms
