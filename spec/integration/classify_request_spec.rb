@@ -52,7 +52,7 @@ RSpec.describe 'classifying a request' do
           click_button 'Submit status and send message'
           expect(page).
             to have_content "Thank you! We'll look into what happened and " \
-                            "try and fix it up."
+                            'try and fix it up.'
         end
 
         is_expected.to have_sent_email.matching_body(/as needing admin/)
@@ -75,7 +75,7 @@ RSpec.describe 'classifying a request' do
         click_button('Submit status and send message')
 
         message = "Thank you! We'll look into what happened " \
-                  "and try and fix it up."
+                  'and try and fix it up.'
         # redirect and receive thank you message
         expect(page).to have_content(message)
       end
@@ -175,7 +175,7 @@ RSpec.describe 'classifying a request' do
         click_button('Submit status and send message')
 
         message = "Thank you! We'll look into what happened and try " \
-                  "and fix it up."
+                  'and fix it up.'
         # redirect and receive thank you message
         expect(page).to have_content(message)
       end
@@ -210,9 +210,9 @@ RSpec.describe 'classifying a request' do
         classify_request(info_request, classification)
 
         message = "We're glad you got all the information that you wanted. " \
-                  "If you write about or make use of the information, " \
-                  "please come back and add an annotation below saying " \
-                  "what you did."
+                  'If you write about or make use of the information, ' \
+                  'please come back and add an annotation below saying ' \
+                  'what you did.'
         # redirect and receive thank you message
         expect(page).to have_content(message)
         expect(page).to_not have_link('make a donation')
@@ -237,7 +237,7 @@ RSpec.describe 'classifying a request' do
         using_session(login(user)) do
           classify_request(info_request, classification)
           message = "We're glad you got all the information that you wanted."
-          unexpected = "please come back and add an annotation"
+          unexpected = 'please come back and add an annotation'
           # redirect and receive thank you message
           expect(page).to have_content(message)
           expect(page).to_not have_content(unexpected)

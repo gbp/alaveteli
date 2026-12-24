@@ -4,7 +4,7 @@ require 'integration/alaveteli_dsl'
 RSpec.describe 'when handling incoming mail' do
   let(:info_request) { FactoryBot.create(:info_request) }
 
-  it "receives incoming messages, sends email to requester, and shows them" do
+  it 'receives incoming messages, sends email to requester, and shows them' do
     receive_incoming_mail('incoming-request-plain.eml',
                           to: info_request.incoming_email)
     deliveries = ActionMailer::Base.deliveries
@@ -13,10 +13,10 @@ RSpec.describe 'when handling incoming mail' do
     expect(mail.to).to eq([info_request.user.email])
     expect(mail.body).to match(/You have a new response to the Freedom of Information request/)
     visit show_request_path info_request.url_title
-    expect(page).to have_content("No way!")
+    expect(page).to have_content('No way!')
   end
 
-  it "makes attachments available for download" do
+  it 'makes attachments available for download' do
     receive_incoming_mail('incoming-request-two-same-name.eml',
                           to: info_request.incoming_email)
 
@@ -38,22 +38,22 @@ RSpec.describe 'when handling incoming mail' do
     perform_enqueued_jobs
 
     visit attachment_1_path
-    expect(page.response_headers['Content-Type']).to eq("text/plain")
-    expect(page).to have_content "Second hello"
+    expect(page.response_headers['Content-Type']).to eq('text/plain')
+    expect(page).to have_content 'Second hello'
 
     visit attachment_2_path
-    expect(page.response_headers['Content-Type']).to eq("text/plain")
-    expect(page).to have_content "First hello"
+    expect(page.response_headers['Content-Type']).to eq('text/plain')
+    expect(page).to have_content 'First hello'
   end
 
-  it "converts message body to UTF8" do
+  it 'converts message body to UTF8' do
     receive_incoming_mail('iso8859_2_raw_email.eml',
                           to: info_request.incoming_email)
     visit show_request_path(info_request.url_title)
-    expect(page).to have_content "tënde"
+    expect(page).to have_content 'tënde'
   end
 
-  it "generates a valid HTML version of plain text attachments" do
+  it 'generates a valid HTML version of plain text attachments' do
     receive_incoming_mail('incoming-request-two-same-name.eml',
                           to: info_request.incoming_email)
     attachment_path = get_attachment_as_html_path(
@@ -67,11 +67,11 @@ RSpec.describe 'when handling incoming mail' do
     perform_enqueued_jobs
 
     visit attachment_path
-    expect(page.response_headers['Content-Type']).to eq("text/html; charset=utf-8")
-    expect(page).to have_content "Second hello"
+    expect(page.response_headers['Content-Type']).to eq('text/html; charset=utf-8')
+    expect(page).to have_content 'Second hello'
   end
 
-  it "generates a valid HTML version of PDF attachments" do
+  it 'generates a valid HTML version of PDF attachments' do
     receive_incoming_mail('incoming-request-pdf-attachment.eml',
                           to: info_request.incoming_email)
     attachment_as_html_path = get_attachment_as_html_path(
@@ -93,7 +93,7 @@ RSpec.describe 'when handling incoming mail' do
     perform_enqueued_jobs
 
     visit attachment_as_html_path
-    expect(page.response_headers['Content-Type']).to eq("text/html; charset=utf-8")
+    expect(page.response_headers['Content-Type']).to eq('text/html; charset=utf-8')
     expect(page).to have_element('iframe', src: attachment_url)
   end
 
@@ -112,7 +112,7 @@ RSpec.describe 'when handling incoming mail' do
     expect(current_path).to eq(show_request_path(info_request.url_title))
   end
 
-  it "treats attachments with unknown extensions as binary" do
+  it 'treats attachments with unknown extensions as binary' do
     receive_incoming_mail('incoming-request-attachment-unknown-extension.eml',
                           to: info_request.incoming_email)
 
@@ -127,11 +127,11 @@ RSpec.describe 'when handling incoming mail' do
     perform_enqueued_jobs
 
     visit attachment_path
-    expect(page.response_headers['Content-Type']).to eq("application/octet-stream")
-    expect(page).to have_content "an unusual sort of file"
+    expect(page.response_headers['Content-Type']).to eq('application/octet-stream')
+    expect(page).to have_content 'an unusual sort of file'
   end
 
-  it "does not automatically extract attachments after receiving email" do
+  it 'does not automatically extract attachments after receiving email' do
     receive_incoming_mail('incoming-request-plain.eml',
                           to: info_request.incoming_email)
     perform_enqueued_jobs
@@ -140,7 +140,7 @@ RSpec.describe 'when handling incoming mail' do
     expect(im.foi_attachments).to be_empty
   end
 
-  it "extract attachments when inbound email contains an Excel spreadsheet" do
+  it 'extract attachments when inbound email contains an Excel spreadsheet' do
     mail = Mail.new(to: info_request.incoming_email) do
       body 'My excel spreadsheet'
       add_file 'gems/excel_analyzer/spec/fixtures/data.xlsx'

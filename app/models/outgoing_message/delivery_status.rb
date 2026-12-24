@@ -136,8 +136,8 @@ module OutgoingMessage::DeliveryStatus
     lines = smtp_message_ids.map do |smtp_message_id|
       info_request.
         mail_server_logs.
-          where("line ILIKE :q", q: "%#{ smtp_message_id }%").
-            where("line ILIKE :marker", marker: "%<=%").
+          where('line ILIKE :q', q: "%#{ smtp_message_id }%").
+            where('line ILIKE :marker', marker: '%<=%').
               last.
                 try(:line)
     end
@@ -177,7 +177,7 @@ module OutgoingMessage::DeliveryStatus
     lines = smtp_message_ids.map do |smtp_message_id|
       info_request.
         mail_server_logs.
-          where("line ILIKE :q", q: "%#{ smtp_message_id }%").
+          where('line ILIKE :q', q: "%#{ smtp_message_id }%").
               last.
                 try(:line)
     end

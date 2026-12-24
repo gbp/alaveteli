@@ -1,10 +1,10 @@
-require "securerandom"
+require 'securerandom'
 
 class AddApiKeyToPublicBodies < ActiveRecord::Migration[4.2] # 2.3
   def self.up
     add_column :public_bodies, :api_key, :string
 
-    if ActiveRecord::Base.connection.adapter_name == "PostgreSQL"
+    if ActiveRecord::Base.connection.adapter_name == 'PostgreSQL'
       execute <<-SQL
       update public_bodies
       set api_key = encode(decode(

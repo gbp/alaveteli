@@ -65,7 +65,7 @@ class AlaveteliPro::ProjectsController < AlaveteliPro::BaseController
       order(:title, :id).
       distinct
     @results = current_user.info_requests.
-      where("title ILIKE ?", "%#{params[:query]}%").
+      where('title ILIKE ?', "%#{params[:query]}%").
       order(:title, :id).
       paginate(page: current_page, per_page: PER_PAGE)
 

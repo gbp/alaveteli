@@ -39,7 +39,7 @@ class CommentsController < ApplicationController
 
     # Also subscribe to track for this request, so they get updates
     # (do this first, so definitely don't send alert)
-    flash[:notice] = _("Thank you for making an annotation!")
+    flash[:notice] = _('Thank you for making an annotation!')
     handle_subscription if params[:subscribe_to_request]
 
     # we don't use comment_url here, as then you don't see the flash at top of
@@ -75,7 +75,7 @@ class CommentsController < ApplicationController
     return if can? :create_comment, @info_request
 
     redirect_to request_url(@info_request),
-                notice: _("Comments are not allowed on this request")
+                notice: _('Comments are not allowed on this request')
   end
 
   def reject_if_user_banned
@@ -118,7 +118,7 @@ class CommentsController < ApplicationController
     return unless block_spam_comments?
 
     flash.now[:error] = _("Sorry, we're currently unable to add your " \
-                          "annotation. Please try again later.")
+                          'annotation. Please try again later.')
     render action: 'new'
   end
 
@@ -148,18 +148,18 @@ class CommentsController < ApplicationController
       @track_thing.track_medium = 'email_daily'
       @track_thing.tracking_user_id = @user.id
       @track_thing.save!
-      flash[:notice] += _(" You will also be emailed updates about the " \
-                          "request.")
+      flash[:notice] += _(' You will also be emailed updates about the ' \
+                          'request.')
     else
-      flash[:notice] += _(" You are already being emailed updates about the " \
-                          "request.")
+      flash[:notice] += _(' You are already being emailed updates about the ' \
+                          'request.')
     end
   end
 
   def validate_comment
     return if params[:comment] && @comment.valid?
 
-    flash.now[:error] = _("Please correct the errors below")
+    flash.now[:error] = _('Please correct the errors below')
     render action: 'new'
   end
 end

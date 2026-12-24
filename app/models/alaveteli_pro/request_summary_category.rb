@@ -10,11 +10,11 @@
 
 class AlaveteliPro::RequestSummaryCategory < ApplicationRecord
   has_and_belongs_to_many :request_summaries,
-                          class_name: "AlaveteliPro::RequestSummary",
+                          class_name: 'AlaveteliPro::RequestSummary',
                           inverse_of: :request_summary_categories
 
   def self.draft
-    find_by(slug: "draft")
+    find_by(slug: 'draft')
   end
 
   def self.complete

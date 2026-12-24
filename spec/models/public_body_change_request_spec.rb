@@ -164,7 +164,7 @@ RSpec.describe PublicBodyChangeRequest, '.new_body_requests' do
   let(:new_request) { FactoryBot.create(:add_body_request) }
   let(:update_request) { FactoryBot.create(:update_body_request) }
 
-  it "returns requests where the public_body_id is nil" do
+  it 'returns requests where the public_body_id is nil' do
     expect(PublicBodyChangeRequest.new_body_requests).
       to eq([new_request])
   end
@@ -174,7 +174,7 @@ RSpec.describe PublicBodyChangeRequest, '.body_update_requests' do
   let(:new_request) { FactoryBot.create(:add_body_request) }
   let(:update_request) { FactoryBot.create(:update_body_request) }
 
-  it "returns requests where the public_body_id is not nil" do
+  it 'returns requests where the public_body_id is not nil' do
     expect(PublicBodyChangeRequest.body_update_requests).to eq([update_request])
   end
 end
@@ -188,7 +188,7 @@ RSpec.describe PublicBodyChangeRequest, '.open' do
     FactoryBot.create(:update_body_request, is_open: false)
   end
 
-  it "returns requests where the is_open is true" do
+  it 'returns requests where the is_open is true' do
     expect(PublicBodyChangeRequest.open).to eq([open_request])
   end
 end

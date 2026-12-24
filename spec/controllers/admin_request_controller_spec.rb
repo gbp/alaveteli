@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe AdminRequestController, "when administering requests" do
+RSpec.describe AdminRequestController, 'when administering requests' do
   let(:admin_user) { FactoryBot.create(:admin_user) }
   let(:pro_admin_user) { FactoryBot.create(:pro_admin_user) }
 
@@ -9,7 +9,7 @@ RSpec.describe AdminRequestController, "when administering requests" do
 
     before { sign_in(admin_user) }
 
-    it "is successful" do
+    it 'is successful' do
       get :index
       expect(response).to be_successful
     end
@@ -161,7 +161,7 @@ RSpec.describe AdminRequestController, "when administering requests" do
 
     render_views
 
-    it "is successful" do
+    it 'is successful' do
       get :show, params: { id: info_request }
       expect(response).to be_successful
     end
@@ -202,7 +202,7 @@ RSpec.describe AdminRequestController, "when administering requests" do
 
     before { sign_in(admin_user) }
 
-    it "is successful" do
+    it 'is successful' do
       get :edit, params: { id: info_request }
       expect(response).to be_successful
     end
@@ -236,12 +236,12 @@ RSpec.describe AdminRequestController, "when administering requests" do
 
     before { sign_in(admin_user) }
 
-    it "saves edits to a request" do
+    it 'saves edits to a request' do
       post :update, params: {
                       id: info_request,
                       info_request: {
-                        title: "Renamed",
-                        described_state: "waiting_response",
+                        title: 'Renamed',
+                        described_state: 'waiting_response',
                         awaiting_description: false,
                         allow_new_responses_from: 'anybody',
                         handle_rejected_responses: 'bounce'
@@ -249,7 +249,7 @@ RSpec.describe AdminRequestController, "when administering requests" do
                     }
       expect(request.flash[:notice]).to include('successful')
       info_request.reload
-      expect(info_request.title).to eq("Renamed")
+      expect(info_request.title).to eq('Renamed')
     end
 
     it 'expires the request cache when saving edits to it' do
@@ -259,8 +259,8 @@ RSpec.describe AdminRequestController, "when administering requests" do
       post :update, params: {
                       id: info_request.id,
                       info_request: {
-                        title: "Renamed",
-                        described_state: "waiting_response",
+                        title: 'Renamed',
+                        described_state: 'waiting_response',
                         awaiting_description: false,
                         allow_new_responses_from: 'anybody',
                         handle_rejected_responses: 'bounce'
@@ -392,31 +392,31 @@ RSpec.describe AdminRequestController, "when administering requests" do
 
     before { sign_in(admin_user) }
 
-    it "hides requests and sends a notification email that it has done so" do
+    it 'hides requests and sends a notification email that it has done so' do
       post :hide, params: {
                     id: info_request.id,
-                    explanation: "Foo",
-                    reason: "vexatious",
+                    explanation: 'Foo',
+                    reason: 'vexatious',
                     notify_user: '1'
                   }
       info_request.reload
-      expect(info_request.prominence).to eq("requester_only")
-      expect(info_request.described_state).to eq("vexatious")
+      expect(info_request.prominence).to eq('requester_only')
+      expect(info_request.described_state).to eq('vexatious')
       deliveries = ActionMailer::Base.deliveries
       expect(deliveries.size).to eq(1)
       mail = deliveries[0]
       expect(mail.body).to match(/Foo/)
     end
 
-    it "hides requests without a notification email" do
+    it 'hides requests without a notification email' do
       post :hide, params: {
                     id: info_request.id,
-                    explanation: "Foo",
-                    reason: "vexatious"
+                    explanation: 'Foo',
+                    reason: 'vexatious'
                   }
       info_request.reload
-      expect(info_request.prominence).to eq("requester_only")
-      expect(info_request.described_state).to eq("vexatious")
+      expect(info_request.prominence).to eq('requester_only')
+      expect(info_request.described_state).to eq('vexatious')
       deliveries = ActionMailer::Base.deliveries
       expect(deliveries.size).to eq(0)
       expect(flash[:notice]).
@@ -429,8 +429,8 @@ RSpec.describe AdminRequestController, "when administering requests" do
       expect(info_request).to receive(:expire)
       post :hide, params: {
                     id: info_request.id,
-                    explanation: "Foo",
-                    reason: "vexatious"
+                    explanation: 'Foo',
+                    reason: 'vexatious'
                   }
     end
 
@@ -469,7 +469,7 @@ RSpec.describe AdminRequestController, "when administering requests" do
       it 'should add a notice to the flash saying that the request has been hidden' do
         make_request
         expect(request.flash[:notice]).
-          to eq("This external request has been hidden")
+          to eq('This external request has been hidden')
       end
 
       it 'should expire the file cache for the request' do

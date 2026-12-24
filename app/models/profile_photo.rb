@@ -72,29 +72,29 @@ class ProfilePhoto < ApplicationRecord
 
   def data_and_draft_checks
     if data.nil?
-      errors.add(:data, _("Please choose a file containing your photo."))
+      errors.add(:data, _('Please choose a file containing your photo.'))
       return
     end
 
     unless allowed_content_type?
       errors.add(:data, _("We weren't able to identify the file type of your " \
-                          "photo. Please upload a PNG, JPEG, GIF or HEIC " \
-                          "image."))
+                          'photo. Please upload a PNG, JPEG, GIF or HEIC ' \
+                          'image.'))
       return
     end
 
     if @processing_failed
       errors.add(:data, _("Couldn't understand the image file that you " \
-                          "uploaded. PNG, JPEG, GIF and HEIC file formats " \
-                          "are supported."))
+                          'uploaded. PNG, JPEG, GIF and HEIC file formats ' \
+                          'are supported.'))
       return
     end
 
     if draft && user_id
-      raise "Internal error, draft pictures must not have a user"
+      raise 'Internal error, draft pictures must not have a user'
     end
 
-    raise "Internal error, real pictures must have a user" if !draft && !user_id
+    raise 'Internal error, real pictures must have a user' if !draft && !user_id
   end
 
   def allowed_content_type?

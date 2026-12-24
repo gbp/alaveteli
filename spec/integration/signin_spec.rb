@@ -1,7 +1,7 @@
 require 'spec_helper'
 require 'integration/alaveteli_dsl'
 
-RSpec.describe "Signing in" do
+RSpec.describe 'Signing in' do
   let(:user) { FactoryBot.create(:user) }
 
   def try_login(user, options = {})
@@ -12,19 +12,19 @@ RSpec.describe "Signing in" do
     login_url += "?r=#{options[:redirect]}" if options[:redirect]
     visit login_url
     within '#signin_form' do
-      fill_in "Your e-mail:", with: options[:email]
-      fill_in "Password:", with: options[:password]
-      click_button "Sign in"
+      fill_in 'Your e-mail:', with: options[:email]
+      fill_in 'Password:', with: options[:password]
+      click_button 'Sign in'
     end
   end
 
-  it "shows you an error if you get the password wrong" do
+  it 'shows you an error if you get the password wrong' do
     try_login(user, { password: 'badpassword' })
     expect(page).
       to have_content('Either the email or password was not recognised')
   end
 
-  it "shows you an error if you get the email wrong" do
+  it 'shows you an error if you get the email wrong' do
     try_login(user, { email: 'wrong@localhost' })
     expect(page).
       to have_content('Either the email or password was not recognised')
@@ -49,7 +49,7 @@ RSpec.describe "Signing in" do
       expect { try_login(user) }.not_to change { user.sign_ins.count }
     end
 
-    it "it redirects to the redirect path" do
+    it 'it redirects to the redirect path' do
       try_login(user, { redirect: '/list' })
       expect(page).
         to have_current_path '/list?post_redirect=1'
@@ -89,7 +89,7 @@ RSpec.describe "Signing in" do
       context 'if an admin clicks the confirmation link' do
         let(:admin_user) { FactoryBot.create(:admin_user) }
 
-        it "should keep you logged in if you click a confirmation link" do
+        it 'should keep you logged in if you click a confirmation link' do
           try_login(user, { redirect: '/list' })
           expect(page).to have_content 'Now check your email!'
 

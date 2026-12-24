@@ -88,7 +88,7 @@ class RequestController < ApplicationController
 
       # Sidebar stuff
       @sidebar = true
-      @sidebar_template = @in_pro_area ? "alaveteli_pro/info_requests/sidebar" : "sidebar"
+      @sidebar_template = @in_pro_area ? 'alaveteli_pro/info_requests/sidebar' : 'sidebar'
 
       # Track corresponding to this page
       @track_thing = TrackThing.create_track_for_request(@info_request)
@@ -127,7 +127,7 @@ class RequestController < ApplicationController
       @title = @category&.title
       @title ||= tagged_requests_title
     elsif @page > 1
-      @title = _("Search requests (page {{count}})", count: @page)
+      @title = _('Search requests (page {{count}})', count: @page)
     else
       @title = _('Search requests')
     end
@@ -269,9 +269,9 @@ class RequestController < ApplicationController
         e.message
       )
 
-      flash[:error] = _("An error occurred while sending your request to " \
-                        "{{authority_name}} but has been saved and flagged " \
-                        "for administrator attention.",
+      flash[:error] = _('An error occurred while sending your request to ' \
+                        '{{authority_name}} but has been saved and flagged ' \
+                        'for administrator attention.',
                         authority_name: @info_request.public_body.name)
     else
       @outgoing_message.record_email_delivery(
@@ -321,7 +321,7 @@ class RequestController < ApplicationController
     @request_results = typeahead_search(@query,
                                         model: InfoRequestEvent,
                                         per_page: 3)
-    render partial: "request/search_ahead"
+    render partial: 'request/search_ahead'
   end
 
   def download_entire_request
@@ -392,7 +392,7 @@ class RequestController < ApplicationController
 
   def can_update_status(info_request)
     # Don't allow status update on external requests, otherwise accept param
-    info_request.is_external? ? false : params[:update_status] == "1"
+    info_request.is_external? ? false : params[:update_status] == '1'
   end
 
   def assign_variables_for_show_template(info_request)
@@ -513,7 +513,7 @@ class RequestController < ApplicationController
         else
           public_body = PublicBody.find_by_url_name_with_historic(params[:url_name])
           if public_body.nil?  # TODO: proper 404
-            raise ActiveRecord::RecordNotFound, "None found"
+            raise ActiveRecord::RecordNotFound, 'None found'
           end
 
           public_body.id
@@ -583,11 +583,11 @@ class RequestController < ApplicationController
   def render_new_preview
     if @outgoing_message.contains_email? || @outgoing_message.contains_postcode?
       flash.now[:error] = {
-        partial: "preview_errors",
+        partial: 'preview_errors',
         locals: {
           contains_email: @outgoing_message.contains_email?,
           contains_postcode: @outgoing_message.contains_postcode?,
-          help_link: help_privacy_path(anchor: "email_address"),
+          help_link: help_privacy_path(anchor: 'email_address'),
           user: @user
         }
       }
@@ -605,7 +605,7 @@ class RequestController < ApplicationController
     if feature_enabled?(:alaveteli_pro) &&
        request_user &&
        request_user.is_pro? &&
-       params[:pro] != "1"
+       params[:pro] != '1'
       if params[:url_name]
         redirect_to(
           new_alaveteli_pro_info_request_url(public_body: params[:url_name]))
@@ -644,7 +644,7 @@ class RequestController < ApplicationController
 
     if block_spam_subject?
       flash.now[:error] = _("Sorry, we're currently unable to send your " \
-                            "request. Please try again later.")
+                            'request. Please try again later.')
       render action: 'new'
       true
     end
@@ -657,14 +657,14 @@ class RequestController < ApplicationController
 
   def handle_blocked_ip(info_request)
     if send_exception_notifications?
-      msg = "Possible spam request (ip_in_blocklist) from " \
+      msg = 'Possible spam request (ip_in_blocklist) from ' \
             "User##{info_request.user_id}: #{user_ip} (#{country_from_ip})"
       ExceptionNotifier.notify_exception(Exception.new(msg), env: request.env)
     end
 
     if block_restricted_country_ips?
       flash.now[:error] = _("Sorry, we're currently unable to send your " \
-                            "request. Please try again later.")
+                            'request. Please try again later.')
       render action: 'new'
       true
     end

@@ -99,15 +99,15 @@ class PublicBody < ApplicationRecord
             not_nil: { message: N_("Request email can't be nil") }
 
   validates_uniqueness_of :short_name,
-                          message: N_("Short name is already taken"),
+                          message: N_('Short name is already taken'),
                           allow_blank: true
-  validates_uniqueness_of :url_name, message: N_("URL name is already taken")
-  validates_uniqueness_of :name, message: N_("Name is already taken")
+  validates_uniqueness_of :url_name, message: N_('URL name is already taken')
+  validates_uniqueness_of :name, message: N_('Name is already taken')
 
   validates :last_edit_editor,
             length: { maximum: 255,
                       too_long: N_("Last edit editor can't be longer than " \
-                                   "255 characters") }
+                                   '255 characters') }
 
   validate :request_email_if_requestable
 
@@ -130,17 +130,17 @@ class PublicBody < ApplicationRecord
              :publication_scheme, :disclosure_log
 
   searchable index: {
-               ".name": "A",
-               ".short_name": "A",
-               "home_page": "B",
-               ".notes_for_search": "C",
-               ".disclosure_log": "D",
-               ".publication_scheme": "D",
+               ".name": 'A',
+               ".short_name": 'A',
+               "home_page": 'B',
+               ".notes_for_search": 'C',
+               ".disclosure_log": 'D',
+               ".publication_scheme": 'D',
              },
              admin_index: {
-               ".request_email": "A",
-               "last_edit_editor": "D",
-               "last_edit_comment": "D",
+               ".request_email": 'A',
+               "last_edit_editor": 'D',
+               "last_edit_comment": 'D',
              }
 
   # Cannot be grouped at top as it depends on the `translates` macro
@@ -268,7 +268,7 @@ class PublicBody < ApplicationRecord
     return none unless domain
 
     with_translations(AlaveteliLocalization.locale).
-      where("lower(public_body_translations.request_email) " \
+      where('lower(public_body_translations.request_email) ' \
             "like lower('%'||?||'%')", domain).
         merge(PublicBody::Translation.order(:name))
   end
@@ -294,7 +294,7 @@ class PublicBody < ApplicationRecord
     # If many bodies are found (usually because the url_name is the same
     # across locales) return any of them.
     found = joins(:translations).
-      where("public_body_translations.url_name = ?", name).
+      where('public_body_translations.url_name = ?', name).
       readonly(false).
       first
 
@@ -388,7 +388,7 @@ class PublicBody < ApplicationRecord
     elsif !has_request_email?
       'bad_contact'
     else
-      raise "not_requestable_reason called with type that has no reason"
+      raise 'not_requestable_reason called with type that has no reason'
     end
   end
 
@@ -398,11 +398,11 @@ class PublicBody < ApplicationRecord
 
   def created_at_numeric
     # format it here as no datetime support in Xapian's value ranges
-    created_at.strftime("%Y%m%d%H%M%S")
+    created_at.strftime('%Y%m%d%H%M%S')
   end
 
   def variety
-    "authority"
+    'authority'
   end
 
   def legislations
@@ -427,7 +427,7 @@ class PublicBody < ApplicationRecord
         found_pb = PublicBody.find(invalid_locale.public_body_id)
         AlaveteliLocalization.
           with_locale(AlaveteliLocalization.default_locale) do
-          found_pb.name = "Internal admin authority"
+          found_pb.name = 'Internal admin authority'
           found_pb.request_email = AlaveteliConfiguration.contact_email
           found_pb.save!
         end
@@ -437,12 +437,12 @@ class PublicBody < ApplicationRecord
           with_locale(AlaveteliLocalization.default_locale) do
           default_scoped.
             create!(name: 'Internal admin authority',
-                    short_name: "",
+                    short_name: '',
                     request_email: AlaveteliConfiguration.contact_email,
                     home_page: nil,
                     publication_scheme: nil,
-                    last_edit_editor: "internal_admin",
-                    last_edit_comment:                       "Made by PublicBody.internal_admin_body")
+                    last_edit_editor: 'internal_admin',
+                    last_edit_comment:                       'Made by PublicBody.internal_admin_body')
         end
       end
     elsif matching_pbs.length == 1
@@ -524,7 +524,7 @@ class PublicBody < ApplicationRecord
     # When producing statistics for public bodies, we want to
     # exclude any that are tagged with 'test' - we use a
     # sub-select to find the IDs of those public bodies.
-    test_tagged_query = "SELECT model_id FROM has_tag_string_tags" \
+    test_tagged_query = 'SELECT model_id FROM has_tag_string_tags' \
       " WHERE model_type = 'PublicBody' AND name = 'test'"
     "#{total_column} >= #{minimum_requests} " \
     "AND id NOT IN (#{test_tagged_query})"
@@ -534,8 +534,8 @@ class PublicBody < ApplicationRecord
   # lowest) number of requests, but only returning data for those
   # with at least 'minimum_requests' requests.
   def self.get_request_totals(n, highest, minimum_requests)
-    ordering = "info_requests_visible_count"
-    ordering += " DESC" if highest
+    ordering = 'info_requests_visible_count'
+    ordering += ' DESC' if highest
     where_clause = where_clause_for_stats minimum_requests,
                   'info_requests_visible_count'
     public_bodies = PublicBody.order(ordering).
@@ -557,9 +557,9 @@ class PublicBody < ApplicationRecord
   # percentage.  This only returns data for those public bodies with
   # at least 'minimum_requests' requests.
   def self.get_request_percentages(column, n, highest, minimum_requests)
-    total_column = "info_requests_visible_classified_count"
-    ordering = "y_value"
-    ordering += " DESC" if highest
+    total_column = 'info_requests_visible_classified_count'
+    ordering = 'y_value'
+    ordering += ' DESC' if highest
     y_value_column = "(cast(#{column} as float) / #{total_column})"
     where_clause = where_clause_for_stats minimum_requests, total_column
     where_clause += " AND #{column} IS NOT NULL"
@@ -671,14 +671,14 @@ class PublicBody < ApplicationRecord
 
       select(select_sql).
         joins(
-          "LEFT OUTER JOIN public_body_translations as current_locale ON " \
-          "(public_bodies.id = current_locale.public_body_id AND " \
+          'LEFT OUTER JOIN public_body_translations as current_locale ON ' \
+          '(public_bodies.id = current_locale.public_body_id AND ' \
           "current_locale.locale = '#{sanitize_sql(underscore_locale)}')"
         ).
         joins(
-          "LEFT OUTER JOIN public_body_translations as default_locale ON " \
-          "(public_bodies.id = default_locale.public_body_id AND " \
-          "default_locale.locale = " \
+          'LEFT OUTER JOIN public_body_translations as default_locale ON ' \
+          '(public_bodies.id = default_locale.public_body_id AND ' \
+          'default_locale.locale = ' \
           "'#{sanitize_sql(underscore_default_locale)}')"
         ).
         where("(#{get_public_body_list_translated_condition('current_locale', has_first_letter)}) OR " \

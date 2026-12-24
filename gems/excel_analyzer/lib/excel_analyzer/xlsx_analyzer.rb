@@ -1,7 +1,7 @@
-require "active_storage"
-require "active_storage/analyzer"
+require 'active_storage'
+require 'active_storage/analyzer'
 
-require "excel_analyzer/probe"
+require 'excel_analyzer/probe'
 
 module ExcelAnalyzer
   ##
@@ -12,7 +12,7 @@ module ExcelAnalyzer
     include ExcelAnalyzer::Probe
 
     CONTENT_TYPE =
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 
     def self.accept?(blob)
       blob.content_type == CONTENT_TYPE

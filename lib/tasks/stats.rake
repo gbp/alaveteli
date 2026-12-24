@@ -115,10 +115,10 @@ namespace :stats do
   task volumes_by_authority_tag: :environment do
     tags = ENV['TAGS'].split(',')
     first_request_datetime = InfoRequest.minimum(:created_at)
-    start_year = first_request_datetime.strftime("%Y").to_i
-    start_month = first_request_datetime.strftime("%m").to_i
-    end_year = Time.zone.now.strftime("%Y").to_i
-    end_month = Time.zone.now.strftime("%m").to_i
+    start_year = first_request_datetime.strftime('%Y').to_i
+    start_month = first_request_datetime.strftime('%m').to_i
+    end_year = Time.zone.now.strftime('%Y').to_i
+    end_month = Time.zone.now.strftime('%m').to_i
     puts "Start year: #{start_year}"
     puts "Start month: #{start_month}"
     puts "End year: #{end_year}"
@@ -141,7 +141,7 @@ namespace :stats do
       period = "#{month_start}-#{month_end}"
       date_condition_string = 'info_requests.created_at >= ? AND info_requests.created_at < ?'
 
-      conditions = [date_condition_string + " " + public_body_condition_string,
+      conditions = [date_condition_string + ' ' + public_body_condition_string,
                     month_start,
                     month_end+1,
                     public_body_ids]
@@ -177,7 +177,7 @@ namespace :stats do
 
     # Headers
     headers = ['Body'] + quarters.map { |date_tuple| date_tuple.join('~') }
-    puts headers.join(",")
+    puts headers.join(',')
 
     public_bodies.each do |body|
       stats = quarters.map do |quarter|
@@ -187,7 +187,7 @@ namespace :stats do
       end
 
       row = [%Q("#{ body.name }")] + stats
-      puts row.join(",")
+      puts row.join(',')
     end
   end
 
@@ -204,7 +204,7 @@ namespace :stats do
 
     # Headers
     headers = ['Body'] + quarters.map { |date_tuple| date_tuple.join('~') }
-    puts headers.join(",")
+    puts headers.join(',')
 
     public_bodies.each do |body|
       stats = quarters.map do |quarter|
@@ -215,7 +215,7 @@ namespace :stats do
       end
 
       row = [%Q("#{ body.name }")] + stats
-      puts row.join(",")
+      puts row.join(',')
     end
   end
 
@@ -310,7 +310,7 @@ namespace :stats do
 
     PublicBody.limit(20).order(info_requests_visible_count: :desc).each do |body|
       body.info_requests.is_searchable.find_each do |request|
-        puts CSV.generate_line([request.public_body.id, request.public_body.name, request.created_at, request.url_title, request.initial_request_text.gsub("\r\n", " ").gsub("\n", " ")])
+        puts CSV.generate_line([request.public_body.id, request.public_body.name, request.created_at, request.url_title, request.initial_request_text.gsub("\r\n", ' ').gsub("\n", ' ')])
       end
     end
   end

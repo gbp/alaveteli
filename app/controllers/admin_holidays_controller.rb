@@ -17,7 +17,7 @@ class AdminHolidaysController < AdminController
   def create
     @holiday = Holiday.new(holiday_params)
     if @holiday.save
-      notice = "Holiday successfully created."
+      notice = 'Holiday successfully created.'
       redirect_to admin_holidays_path, notice: notice
     else
       render :new
@@ -43,7 +43,7 @@ class AdminHolidaysController < AdminController
 
   def destroy
     @holiday.destroy
-    notice = "Holiday successfully destroyed"
+    notice = 'Holiday successfully destroyed'
     redirect_to admin_holidays_path, notice: notice
   end
 

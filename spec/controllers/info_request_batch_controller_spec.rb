@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 RSpec.describe InfoRequestBatchController do
-  describe "#show" do
+  describe '#show' do
     let(:first_public_body) { FactoryBot.create(:public_body) }
     let(:second_public_body) { FactoryBot.create(:public_body) }
     let(:bodies) { [first_public_body, second_public_body] }
@@ -93,7 +93,7 @@ RSpec.describe InfoRequestBatchController do
             info_request_batch.user = pro_user
             info_request_batch.save!
             sign_in pro_user
-            params[:pro] = "1"
+            params[:pro] = '1'
           end
 
           it 'should assign info_requests visible to the requester' do
@@ -122,11 +122,11 @@ RSpec.describe InfoRequestBatchController do
 
     describe 'when params[:pro] is true' do
       before do
-        params[:pro] = "1"
+        params[:pro] = '1'
         sign_in pro_user
       end
 
-      it "should set @in_pro_area to true" do
+      it 'should set @in_pro_area to true' do
         with_feature_enabled(:alaveteli_pro) do
           action
           expect(assigns[:in_pro_area]).to be true
@@ -134,15 +134,15 @@ RSpec.describe InfoRequestBatchController do
       end
     end
 
-    describe "redirecting embargoed requests" do
-      context "when showing pros their own requests" do
-        context "when the request is embargoed" do
+    describe 'redirecting embargoed requests' do
+      context 'when showing pros their own requests' do
+        context 'when the request is embargoed' do
           let(:batch) do
             FactoryBot.create(:info_request_batch, :embargoed,
                               public_bodies: bodies, user: pro_user)
           end
 
-          it "should redirect to the pro version of the page" do
+          it 'should redirect to the pro version of the page' do
             with_feature_enabled(:alaveteli_pro) do
               sign_in pro_user
               get :show, params: { id: batch.id }
@@ -152,13 +152,13 @@ RSpec.describe InfoRequestBatchController do
           end
         end
 
-        context "when the request is not embargoed" do
+        context 'when the request is not embargoed' do
           let(:batch) do
             FactoryBot.create(:info_request_batch, user: pro_user,
                                                    public_bodies: bodies)
           end
 
-          it "should not redirect to the pro version of the page" do
+          it 'should not redirect to the pro version of the page' do
             with_feature_enabled(:alaveteli_pro) do
               sign_in pro_user
               get :show, params: { id: batch.id }
@@ -173,7 +173,7 @@ RSpec.describe InfoRequestBatchController do
           sign_in pro_user
         end
 
-        it "should not redirect to the pro version of the page" do
+        it 'should not redirect to the pro version of the page' do
           with_feature_enabled(:alaveteli_pro) do
             get :show, params: { id: info_request_batch.id }
             expect(response).to be_successful
@@ -182,7 +182,7 @@ RSpec.describe InfoRequestBatchController do
       end
     end
 
-    describe "accessing embargoed batches" do
+    describe 'accessing embargoed batches' do
       let(:batch) do
         FactoryBot.create(:info_request_batch, :embargoed,
                           public_bodies: bodies, user: pro_user)
@@ -192,15 +192,15 @@ RSpec.describe InfoRequestBatchController do
       let(:other_pro_user) { FactoryBot.create(:pro_user) }
       let(:other_user) { FactoryBot.create(:user) }
 
-      it "allows the owner to access it" do
+      it 'allows the owner to access it' do
         with_feature_enabled(:alaveteli_pro) do
           sign_in pro_user
-          get :show, params: { id: batch.id, pro: "1" }
+          get :show, params: { id: batch.id, pro: '1' }
           expect(response).to be_successful
         end
       end
 
-      it "allows pro admins to access it" do
+      it 'allows pro admins to access it' do
         with_feature_enabled(:alaveteli_pro) do
           sign_in pro_admin
           get :show, params: { id: batch.id }
@@ -208,7 +208,7 @@ RSpec.describe InfoRequestBatchController do
         end
       end
 
-      it "raises an ActiveRecord::RecordNotFound error for admins" do
+      it 'raises an ActiveRecord::RecordNotFound error for admins' do
         with_feature_enabled(:alaveteli_pro) do
           sign_in admin
           expect {
@@ -217,7 +217,7 @@ RSpec.describe InfoRequestBatchController do
         end
       end
 
-      it "raises an ActiveRecord::RecordNotFound error for other pro users" do
+      it 'raises an ActiveRecord::RecordNotFound error for other pro users' do
         with_feature_enabled(:alaveteli_pro) do
           sign_in other_pro_user
           expect {
@@ -226,7 +226,7 @@ RSpec.describe InfoRequestBatchController do
         end
       end
 
-      it "raises an ActiveRecord::RecordNotFound error for normal users" do
+      it 'raises an ActiveRecord::RecordNotFound error for normal users' do
         with_feature_enabled(:alaveteli_pro) do
           sign_in other_user
           expect {
@@ -235,7 +235,7 @@ RSpec.describe InfoRequestBatchController do
         end
       end
 
-      it "raises an ActiveRecord::RecordNotFound error for anon users" do
+      it 'raises an ActiveRecord::RecordNotFound error for anon users' do
         with_feature_enabled(:alaveteli_pro) do
           sign_in nil
           expect {

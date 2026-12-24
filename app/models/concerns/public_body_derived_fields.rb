@@ -19,7 +19,7 @@ module PublicBodyDerivedFields
   # Return the short name if present, or else long name
   def short_or_long_name
     if short_name.nil? || short_name.empty?
-      name.nil? ? "" : name
+      name.nil? ? '' : name
     else
       short_name
     end

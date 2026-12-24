@@ -12,7 +12,7 @@
 
 require 'spec_helper'
 
-RSpec.describe ProfilePhoto, "when constructing a new photo" do
+RSpec.describe ProfilePhoto, 'when constructing a new photo' do
   before do
     @mock_user = mock_model(User)
   end
@@ -36,7 +36,7 @@ RSpec.describe ProfilePhoto, "when constructing a new photo" do
   end
 
   it 'should accept and convert a PNG to right size' do
-    data = load_file_fixture("parrot.png")
+    data = load_file_fixture('parrot.png')
     profile_photo = ProfilePhoto.new(data: data, user: @mock_user)
     expect(profile_photo.valid?).to eq(true)
     expect(profile_photo.image.type).to eq('PNG')
@@ -45,7 +45,7 @@ RSpec.describe ProfilePhoto, "when constructing a new photo" do
   end
 
   it 'should accept and convert a JPEG to right format and size' do
-    data = load_file_fixture("parrot.jpg")
+    data = load_file_fixture('parrot.jpg')
     profile_photo = ProfilePhoto.new(data: data, user: @mock_user)
     expect(profile_photo.valid?).to eq(true)
     expect(profile_photo.image.type).to eq('PNG')
@@ -54,7 +54,7 @@ RSpec.describe ProfilePhoto, "when constructing a new photo" do
   end
 
   it 'should accept a draft PNG and not resize it' do
-    data = load_file_fixture("parrot.png")
+    data = load_file_fixture('parrot.png')
     profile_photo = ProfilePhoto.new(data: data, draft: true)
     expect(profile_photo.valid?).to eq(true)
     expect(profile_photo.image.type).to eq('PNG')
@@ -82,7 +82,7 @@ RSpec.describe ProfilePhoto, "when constructing a new photo" do
   end
 
   it 'should allow PNG content type through validation' do
-    data = load_file_fixture("parrot.png")
+    data = load_file_fixture('parrot.png')
     profile_photo = ProfilePhoto.new(data: data, user: @mock_user)
     expect(profile_photo.valid?).to eq(true)
   end

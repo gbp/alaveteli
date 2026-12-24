@@ -7,7 +7,7 @@ class OutgoingMessage
       end
 
       def salutation(replacements = {})
-        _("Dear {{public_body_name}},", replacements)
+        _('Dear {{public_body_name}},', replacements)
       end
 
       def letter(replacements = {})
@@ -19,7 +19,7 @@ class OutgoingMessage
       end
 
       def signoff(replacements = {})
-        _("Yours sincerely,", replacements)
+        _('Yours sincerely,', replacements)
       end
 
       private

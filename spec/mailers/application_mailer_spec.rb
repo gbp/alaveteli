@@ -121,7 +121,7 @@ RSpec.describe ApplicationMailer do
         @mail = ApplicationMailer.multipart_theme_only
         expect(@mail.parts.size).to eq(2)
         message_part = @mail.parts[0].to_s
-        expect(message_part).to match("Theme multipart")
+        expect(message_part).to match('Theme multipart')
       end
 
       it 'should render a multipart email using a core template' do
@@ -130,7 +130,7 @@ RSpec.describe ApplicationMailer do
         @mail = ApplicationMailer.multipart_core_only
         expect(@mail.parts.size).to eq(2)
         message_part = @mail.parts[0].to_s
-        expect(message_part).to match("Core multipart")
+        expect(message_part).to match('Core multipart')
       end
     end
 
@@ -166,7 +166,7 @@ RSpec.describe ApplicationMailer do
         @mail = ApplicationMailer.multipart_core_only
         expect(@mail.parts.size).to eq(2)
         message_part = @mail.parts[0].to_s
-        expect(message_part).to match("Core multipart")
+        expect(message_part).to match('Core multipart')
       end
 
       it 'should render a multipart email using a theme template' do
@@ -175,7 +175,7 @@ RSpec.describe ApplicationMailer do
         @mail = ApplicationMailer.multipart_theme_only
         expect(@mail.parts.size).to eq(2)
         message_part = @mail.parts[0].to_s
-        expect(message_part).to match("Theme multipart")
+        expect(message_part).to match('Theme multipart')
       end
     end
 

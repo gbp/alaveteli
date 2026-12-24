@@ -20,18 +20,18 @@ class InfoRequest
         is_owning_user = opts.fetch(:is_owning_user)
         is_pro_user = opts.fetch(:is_pro_user, false)
         if is_pro_user
-          user = "pro"
+          user = 'pro'
         elsif is_owning_user
-          user = "owner"
+          user = 'owner'
         else
-          user = "other_user"
+          user = 'other_user'
         end
         method = "#{user}_#{to_state}_transition_label"
         if respond_to?(method, true)
           send(method, opts)
         else
           raise "No transition_label for #{to_state}. Should an #{user} " \
-                "be transitioning to this state? (looking for method " \
+                'be transitioning to this state? (looking for method ' \
                 "named #{method})"
         end
       end
@@ -62,11 +62,11 @@ class InfoRequest
       end
 
       def self.owner_not_held_transition_label(_opts = {})
-        _("They do <strong>not have</strong> the information <small>(maybe they say who does)</small>")
+        _('They do <strong>not have</strong> the information <small>(maybe they say who does)</small>')
       end
 
       def self.owner_rejected_transition_label(_opts = {})
-        _("My request has been <strong>refused</strong>")
+        _('My request has been <strong>refused</strong>')
       end
 
       def self.owner_partially_successful_transition_label(_opts = {})
@@ -82,7 +82,7 @@ class InfoRequest
       end
 
       def self.owner_gone_postal_transition_label(_opts = {})
-        _("They are going to reply <strong>by postal mail</strong>")
+        _('They are going to reply <strong>by postal mail</strong>')
       end
 
       def self.owner_internal_review_transition_label(opts = {})
@@ -99,59 +99,59 @@ class InfoRequest
       end
 
       def self.owner_requires_admin_transition_label(_opts = {})
-        _("This request <strong>requires administrator attention</strong>")
+        _('This request <strong>requires administrator attention</strong>')
       end
 
       def self.owner_user_withdrawn_transition_label(_opts = {})
-        _("I would like to <strong>withdraw this request</strong>")
+        _('I would like to <strong>withdraw this request</strong>')
       end
 
       def self.other_user_waiting_response_transition_label(_opts = {})
-        _("<strong>No response</strong> has been received <small>(maybe " \
+        _('<strong>No response</strong> has been received <small>(maybe ' \
           "there's just an acknowledgement)</small>")
       end
 
       def self.other_user_not_held_transition_label(_opts = {})
-        _("The authority do <strong>not have</strong> the information " \
-          "<small>(maybe they say who does)</small>")
+        _('The authority do <strong>not have</strong> the information ' \
+          '<small>(maybe they say who does)</small>')
       end
 
       def self.other_user_rejected_transition_label(_opts = {})
-        _("The request has been <strong>refused</strong>")
+        _('The request has been <strong>refused</strong>')
       end
 
       def self.other_user_partially_successful_transition_label(_opts = {})
         # TODO: - trailing space copied from
         # views/request/_other_describe_state.html.erb, will it break
         # translations if I fix it?
-        _("<strong>Some of the information</strong> has been sent ")
+        _('<strong>Some of the information</strong> has been sent ')
       end
 
       def self.other_user_successful_transition_label(_opts = {})
-        _("<strong>All the information</strong> has been sent")
+        _('<strong>All the information</strong> has been sent')
       end
 
       def self.other_user_waiting_clarification_transition_label(_opts = {})
-        _("<strong>Clarification</strong> has been requested")
+        _('<strong>Clarification</strong> has been requested')
       end
 
       def self.other_user_gone_postal_transition_label(_opts = {})
-        _("A response will be sent <strong>by postal mail</strong>")
+        _('A response will be sent <strong>by postal mail</strong>')
       end
 
       def self.other_user_internal_review_transition_label(opts = {})
         if opts.fetch(:in_internal_review, false) ||
            opts.fetch(:internal_review_requested, false)
-          _("Still awaiting an <strong>internal review</strong>")
+          _('Still awaiting an <strong>internal review</strong>')
         else
           # To match what would happen if this method didn't exist, because
           # it shouldn't for this situation
-          raise "Only the request owner can request an internal_review."
+          raise 'Only the request owner can request an internal_review.'
         end
       end
 
       def self.other_user_error_message_transition_label(_opts = {})
-        _("An <strong>error message</strong> has been received")
+        _('An <strong>error message</strong> has been received')
       end
 
       def self.pro_waiting_response_transition_label(_opts = {})

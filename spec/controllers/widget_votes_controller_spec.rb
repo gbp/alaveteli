@@ -75,7 +75,7 @@ RSpec.describe WidgetVotesController do
         info_request.prominence = 'hidden'
         info_request.save!
         post :create, params: { request_url_title: info_request.url_title }
-        expect(response.code).to eq("403")
+        expect(response.code).to eq('403')
       end
     end
 

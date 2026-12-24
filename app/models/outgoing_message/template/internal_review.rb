@@ -11,17 +11,17 @@ class OutgoingMessage
       end
 
       def salutation(replacements = {})
-        _("Dear {{public_body_name}},", replacements)
+        _('Dear {{public_body_name}},', replacements)
       end
 
       def letter(replacements = {})
         if replacements[:letter]
           "\n\n#{ replacements[:letter] }"
         else
-          msg = _("Please pass this on to the person who conducts Freedom " \
-                   "of Information reviews.")
+          msg = _('Please pass this on to the person who conducts Freedom ' \
+                   'of Information reviews.')
           msg += "\n\n"
-          msg += _("I am writing to request an internal review of " \
+          msg += _('I am writing to request an internal review of ' \
                    "{{public_body_name}}'s handling of my FOI request " \
                    "'{{info_request_title}}'.",
                    replacements)
@@ -30,9 +30,9 @@ class OutgoingMessage
 
           unless replacements[:embargo]
             msg += "\n\n\n\n"
-            msg += _("A full history of my FOI request and all " \
-                     "correspondence is available on the Internet at this " \
-                     "address: {{url}}",
+            msg += _('A full history of my FOI request and all ' \
+                     'correspondence is available on the Internet at this ' \
+                     'address: {{url}}',
                      replacements)
           end
 
@@ -41,7 +41,7 @@ class OutgoingMessage
       end
 
       def signoff(replacements = {})
-        _("Yours faithfully,", replacements)
+        _('Yours faithfully,', replacements)
       end
 
       private

@@ -7,7 +7,7 @@ module MailHandler
         # Some sort of auto-response
 
         # Check for Exim’s X-Failed-Recipients header
-        failed_recipients = MailHandler.get_header_string("X-Failed-Recipients", message)
+        failed_recipients = MailHandler.get_header_string('X-Failed-Recipients', message)
         unless failed_recipients.nil?
           # The X-Failed-Recipients header contains the email address that failed
           # Check for the words "This is a permanent error." in the body, to indicate
@@ -18,10 +18,10 @@ module MailHandler
         end
 
         # Next, look for multipart/report
-        if MailHandler.get_content_type(message) == "multipart/report"
+        if MailHandler.get_content_type(message) == 'multipart/report'
           permanently_failed_recipients = []
           message.parts.each do |part|
-            if MailHandler.get_content_type(part) == "message/delivery-status"
+            if MailHandler.get_content_type(part) == 'message/delivery-status'
               sections = MailHandler.get_part_body(part).split(/\r?\n\r?\n/)
               # The first section is a generic header; subsequent sections
               # represent a particular recipient. Since we
@@ -43,10 +43,10 @@ module MailHandler
         end
       end
 
-      subject = MailHandler.get_header_string("Subject", message)
+      subject = MailHandler.get_header_string('Subject', message)
       # Then look for the style we’ve seen in WebShield bounces
       # (These do not have a return path of <> in the cases I have seen.)
-      if subject == "Returned Mail: Error During Delivery"
+      if subject == 'Returned Mail: Error During Delivery'
         if MailHandler.get_part_body(message) =~
            /^\s*---- Failed Recipients ----\s*((?:<[^>]+>\r?\n)+)/
           return $1.scan(/<([^>]+)>/).flatten
@@ -59,24 +59,24 @@ module MailHandler
     def self.is_oof?(message)
       # Check for out-of-office
 
-      if MailHandler.get_header_string("X-POST-MessageClass", message) == "9; Autoresponder"
+      if MailHandler.get_header_string('X-POST-MessageClass', message) == '9; Autoresponder'
         return true
       end
 
-      subject = MailHandler.get_header_string("Subject", message).downcase
+      subject = MailHandler.get_header_string('Subject', message).downcase
       if MailHandler.empty_return_path?(message)
-        return true if subject.start_with? "out of office: "
-        return true if subject.start_with? "automatic reply: "
+        return true if subject.start_with? 'out of office: '
+        return true if subject.start_with? 'automatic reply: '
       end
 
-      if MailHandler.get_header_string("Auto-Submitted", message) == "auto-generated"
+      if MailHandler.get_header_string('Auto-Submitted', message) == 'auto-generated'
         return true if subject =~ /out of( the)? office/
       end
 
-      return true if subject.start_with? "out of office autoreply:"
-      return true if subject == "out of office"
-      return true if subject == "out of office reply"
-      return true if subject.end_with? "is out of the office"
+      return true if subject.start_with? 'out of office autoreply:'
+      return true if subject == 'out of office'
+      return true if subject == 'out of office reply'
+      return true if subject.end_with? 'is out of the office'
 
       false
     end

@@ -2,8 +2,8 @@ module AlaveteliPro
   module ToDoList
     class ExpiringEmbargo < Item
       def description
-        n_("{{count}} request will be made public this week.",
-           "{{count}} requests will be made public this week.",
+        n_('{{count}} request will be made public this week.',
+           '{{count}} requests will be made public this week.',
            count,
            count: count)
       end
@@ -26,8 +26,8 @@ module AlaveteliPro
       end
 
       def call_to_action
-        n_("Publish this request or keep it private for longer.",
-           "Publish these requests or keep them private for longer.",
+        n_('Publish this request or keep it private for longer.',
+           'Publish these requests or keep them private for longer.',
            count)
       end
     end

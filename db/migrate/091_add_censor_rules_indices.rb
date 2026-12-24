@@ -6,6 +6,6 @@ class AddCensorRulesIndices < ActiveRecord::Migration[4.2] # 2.3
   end
 
   def self.down
-    raise "no down"
+    raise 'no down'
   end
 end

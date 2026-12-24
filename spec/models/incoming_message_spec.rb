@@ -1068,7 +1068,7 @@ RSpec.describe IncomingMessage do
       incoming_message = FactoryBot.build(:incoming_message)
       # This character is 2 bytes so the string should get sliced unless
       # we are handling multibyte chars correctly
-      multibyte_string = "å" * 500_002
+      multibyte_string = 'å' * 500_002
       incoming_message = FactoryBot.create(:incoming_message, :with_text_attachment)
       allow(incoming_message.foi_attachments.last).to receive(:default_body).
         and_return(multibyte_string)
@@ -1226,7 +1226,7 @@ RSpec.describe IncomingMessage do
   end
 end
 
-RSpec.describe IncomingMessage, "when the prominence is changed" do
+RSpec.describe IncomingMessage, 'when the prominence is changed' do
   let(:request) { FactoryBot.create(:info_request) }
 
   it "updates the info_request's last_public_response_at to nil when hidden" do
@@ -1357,7 +1357,7 @@ RSpec.describe 'when erasing a message' do
   end
 end
 
-RSpec.describe IncomingMessage, " when dealing with incoming mail" do
+RSpec.describe IncomingMessage, ' when dealing with incoming mail' do
   before(:each) do
     @im = incoming_messages(:useless_incoming_message)
   end
@@ -1374,9 +1374,9 @@ RSpec.describe IncomingMessage, " when dealing with incoming mail" do
     expect(message.multipart?).to eq(true)
   end
 
-  it "should correctly fold various types of footer" do
+  it 'should correctly fold various types of footer' do
     path = Rails.root.join(
-      "spec", "fixtures", "files", "email-folding-example-*.txt"
+      'spec', 'fixtures', 'files', 'email-folding-example-*.txt'
     )
     Dir.glob(path).each do |file|
       message = File.read(file)
@@ -1386,12 +1386,12 @@ RSpec.describe IncomingMessage, " when dealing with incoming mail" do
     end
   end
 
-  it "should ensure cached body text has been parsed correctly" do
+  it 'should ensure cached body text has been parsed correctly' do
     ir = info_requests(:fancy_dog_request)
     receive_incoming_mail('quoted-subject-iso8859-1.eml',
                           to: ir.incoming_email)
     message = ir.incoming_messages[1]
-    expect(message.get_main_body_text_unfolded).not_to include("Email has no body")
+    expect(message.get_main_body_text_unfolded).not_to include('Email has no body')
   end
 
   it "should correctly convert HTML even when there's a meta tag asserting that it is iso-8859-1 which would normally confuse elinks" do
@@ -1400,8 +1400,8 @@ RSpec.describe IncomingMessage, " when dealing with incoming mail" do
                           to: ir.incoming_email)
     message = ir.incoming_messages[1]
     message.parse_raw_email
-    expect(message.get_main_body_text_part.charset).to eq("iso-8859-1")
-    expect(message.get_main_body_text_internal).to include("política")
+    expect(message.get_main_body_text_part.charset).to eq('iso-8859-1')
+    expect(message.get_main_body_text_internal).to include('política')
   end
 
   it 'should deal with GB18030 text even if the charset is missing' do
@@ -1410,7 +1410,7 @@ RSpec.describe IncomingMessage, " when dealing with incoming mail" do
                           to: ir.incoming_email)
     message = ir.incoming_messages[1]
     message.parse_raw_email
-    expect(message.get_main_body_text_internal).to include("贵公司负责人")
+    expect(message.get_main_body_text_internal).to include('贵公司负责人')
   end
 
   it 'should not error on display of a message which has no charset set on the body part and is not good UTF-8' do
@@ -1419,7 +1419,7 @@ RSpec.describe IncomingMessage, " when dealing with incoming mail" do
                           to: ir.incoming_email)
     message = ir.incoming_messages[1]
     message.parse_raw_email
-    expect(message.get_main_body_text_internal).to include("The above text was badly encoded")
+    expect(message.get_main_body_text_internal).to include('The above text was badly encoded')
   end
 
   it 'should convert DOS-style linebreaks to Unix style' do
@@ -1430,7 +1430,7 @@ RSpec.describe IncomingMessage, " when dealing with incoming mail" do
     expect(message.get_main_body_text_internal).not_to match(/\r\n/)
   end
 
-  it "should fold multiline sections" do
+  it 'should fold multiline sections' do
     {
       "foo\n--------\nconfidential"                                       => "foo\nFOLDED_QUOTED_SECTION\n", # basic test
       "foo\n--------\nbar - confidential"                                 => "foo\nFOLDED_QUOTED_SECTION\n", # allow scorechar inside folded section
@@ -1448,14 +1448,14 @@ RSpec.describe IncomingMessage, " when dealing with incoming mail" do
     message = ir.incoming_messages[1]
     message.parse_raw_email
     expect(message.get_main_body_text_internal).
-      to eq "[ Email has no body, please see attachments ]"
+      to eq '[ Email has no body, please see attachments ]'
   end
 
-  it "should load an email with funny MIME settings" do
+  it 'should load an email with funny MIME settings' do
     ActionMailer::Base.deliveries.clear
     # just send it to the holding pen
     expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(0)
-    receive_incoming_mail("humberside-police-odd-mime-type.eml",
+    receive_incoming_mail('humberside-police-odd-mime-type.eml',
                           to: 'dummy')
     expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(1)
 
@@ -1473,36 +1473,36 @@ RSpec.describe IncomingMessage, " when dealing with incoming mail" do
   it 'should handle a main body part that is just quoted content in an email that has
         no subject' do
     i = FactoryBot.build(:incoming_message)
-    allow(i).to receive(:get_main_body_text_unfolded).and_return("some quoting")
-    allow(i).to receive(:get_main_body_text_folded).and_return("FOLDED_QUOTED_SECTION")
+    allow(i).to receive(:get_main_body_text_unfolded).and_return('some quoting')
+    allow(i).to receive(:get_main_body_text_folded).and_return('FOLDED_QUOTED_SECTION')
     allow(i).to receive(:subject).and_return(nil)
     i.get_body_for_html_display
   end
 end
 
-RSpec.describe IncomingMessage, " display attachments" do
-  it "should not show slashes in filenames" do
+RSpec.describe IncomingMessage, ' display attachments' do
+  it 'should not show slashes in filenames' do
     incoming_message = FactoryBot.build(:incoming_message)
     foi_attachment = incoming_message.foi_attachments.build
     # http://www.whatdotheyknow.com/request/post_commercial_manager_librarie#incoming-17233
-    foi_attachment.filename = "FOI/09/066 RESPONSE TO FOI REQUEST RECEIVED 21st JANUARY 2009.txt"
-    expected_display_filename = foi_attachment.filename.gsub(/\//, " ")
+    foi_attachment.filename = 'FOI/09/066 RESPONSE TO FOI REQUEST RECEIVED 21st JANUARY 2009.txt'
+    expected_display_filename = foi_attachment.filename.gsub(/\//, ' ')
     expect(foi_attachment.display_filename).to eq(expected_display_filename)
   end
 
-  it "should not show slashes in subject generated filenames" do
+  it 'should not show slashes in subject generated filenames' do
     incoming_message = FactoryBot.build(:incoming_message)
     foi_attachment = incoming_message.foi_attachments.build
     # http://www.whatdotheyknow.com/request/post_commercial_manager_librarie#incoming-17233
-    foi_attachment.within_rfc822_subject = "FOI/09/066 RESPONSE TO FOI REQUEST RECEIVED 21st JANUARY 2009"
+    foi_attachment.within_rfc822_subject = 'FOI/09/066 RESPONSE TO FOI REQUEST RECEIVED 21st JANUARY 2009'
     foi_attachment.content_type = 'text/plain'
     foi_attachment.ensure_filename!
-    expected_display_filename = foi_attachment.within_rfc822_subject.gsub(/\//, " ") + ".txt"
+    expected_display_filename = foi_attachment.within_rfc822_subject.gsub(/\//, ' ') + '.txt'
     expect(foi_attachment.display_filename).to eq(expected_display_filename)
   end
 end
 
-RSpec.describe IncomingMessage, " folding quoted parts of emails" do
+RSpec.describe IncomingMessage, ' folding quoted parts of emails' do
   it 'should fold an example lotus notes quoted part converted from HTML correctly' do
     ir = info_requests(:fancy_dog_request)
     receive_incoming_mail('lotus-notes-quoting.eml',
@@ -1514,20 +1514,20 @@ RSpec.describe IncomingMessage, " folding quoted parts of emails" do
   it 'should fold a plain text lotus notes quoted part correctly' do
     text = "FOI Team\n\n\nInfo Requester <xxx@whatdotheyknow.com>=20\nSent by: Info Requester <request-bounce-xxxxx@whatdotheyknow.com>\n06/03/08 10:00\nPlease respond to\nInfo Requester <request-xxxx@whatdotheyknow.com>"
     @incoming_message = IncomingMessage.new
-    allow(@incoming_message).to receive_message_chain(:info_request, :user_name).and_return("Info Requester")
+    allow(@incoming_message).to receive_message_chain(:info_request, :user_name).and_return('Info Requester')
     expect(@incoming_message.remove_lotus_quoting(text)).to match(/FOLDED_QUOTED_SECTION/)
   end
 
   it 'should not error when trying to fold lotus notes quoted parts on a request with no user_name' do
-    text = "hello"
+    text = 'hello'
     @incoming_message = IncomingMessage.new
     allow(@incoming_message).to receive_message_chain(:info_request, :user_name).and_return(nil)
     expect(@incoming_message.remove_lotus_quoting(text)).to eq('hello')
   end
 
-  it "cope with [ in user names properly" do
+  it 'cope with [ in user names properly' do
     @incoming_message = IncomingMessage.new
-    allow(@incoming_message).to receive_message_chain(:info_request, :user_name).and_return("Sir [ Bobble")
+    allow(@incoming_message).to receive_message_chain(:info_request, :user_name).and_return('Sir [ Bobble')
     # this gives a warning if [ is in the name
     text = @incoming_message.remove_lotus_quoting("Sir [ Bobble \nSent by: \n")
     expect(text).to eq("\n\nFOLDED_QUOTED_SECTION")
@@ -1553,7 +1553,7 @@ RSpec.describe IncomingMessage, " folding quoted parts of emails" do
   end
 end
 
-RSpec.describe IncomingMessage, " when uudecoding bad messages" do
+RSpec.describe IncomingMessage, ' when uudecoding bad messages' do
   let(:raw_email) { FactoryBot.create(:raw_email) }
 
   let(:im) do
@@ -1563,7 +1563,7 @@ RSpec.describe IncomingMessage, " when uudecoding bad messages" do
   let(:to) { im.info_request.incoming_email }
   let(:from) { im.info_request.public_body.request_email }
 
-  it "decodes a valid uuencoded attachment" do
+  it 'decodes a valid uuencoded attachment' do
     populate_raw_email('simple-uuencoded-attachment.eml')
     im.extract_attachments!
 
@@ -1576,7 +1576,7 @@ RSpec.describe IncomingMessage, " when uudecoding bad messages" do
     expect(im.get_attachments_for_display.size).to eq(1)
   end
 
-  it "should be able to do it at all" do
+  it 'should be able to do it at all' do
     populate_raw_email('incoming-request-bad-uuencoding.eml')
     im.extract_attachments!
 
@@ -1600,7 +1600,7 @@ RSpec.describe IncomingMessage, " when uudecoding bad messages" do
     expect(im.get_attachments_for_display.size).to eq(1)
   end
 
-  it "should still work when parsed from the raw email" do
+  it 'should still work when parsed from the raw email' do
     mail = get_fixture_mail('inline-uuencode.eml')
     im = incoming_messages(:useless_incoming_message)
     allow(im.raw_email).to receive(:mail!).and_return(mail)
@@ -1609,15 +1609,15 @@ RSpec.describe IncomingMessage, " when uudecoding bad messages" do
     expect(attachments.size).to eq(2)
   end
 
-  it "should apply censor rules" do
+  it 'should apply censor rules' do
     populate_raw_email('incoming-request-bad-uuencoding.eml')
     ir = im.info_request
 
     @censor_rule = CensorRule.new
-    @censor_rule.text = "moo"
-    @censor_rule.replacement = "bah"
-    @censor_rule.last_edit_editor = "unknown"
-    @censor_rule.last_edit_comment = "none"
+    @censor_rule.text = 'moo'
+    @censor_rule.replacement = 'bah'
+    @censor_rule.last_edit_editor = 'unknown'
+    @censor_rule.last_edit_comment = 'none'
     ir.censor_rules << @censor_rule
     im.extract_attachments!
 
@@ -1627,7 +1627,7 @@ RSpec.describe IncomingMessage, " when uudecoding bad messages" do
   end
 end
 
-RSpec.describe IncomingMessage, "when messages are attached to messages" do
+RSpec.describe IncomingMessage, 'when messages are attached to messages' do
   let(:raw_email) { FactoryBot.create(:raw_email) }
 
   let(:im) do
@@ -1648,14 +1648,14 @@ RSpec.describe IncomingMessage, "when messages are attached to messages" do
       attachment = attachments.first
 
       expect(attachment.content_type).to eq('text/plain')
-      expect(attachment.filename).to eq("Freedom of Information request.txt")
-      expect(attachment.charset).to eq("utf-8")
-      expect(attachment.within_rfc822_subject).to eq("Freedom of Information request")
+      expect(attachment.filename).to eq('Freedom of Information request.txt')
+      expect(attachment.charset).to eq('utf-8')
+      expect(attachment.within_rfc822_subject).to eq('Freedom of Information request')
       expect(attachment.hexdigest).to eq('f10fe56e4f2287685a58b71329f09639')
     end
   end
 
-  it "should flatten all the attachments out" do
+  it 'should flatten all the attachments out' do
     populate_raw_email('incoming-request-attach-attachments.eml')
     im.extract_attachments!
 
@@ -1680,7 +1680,7 @@ RSpec.describe IncomingMessage, "when messages are attached to messages" do
   end
 end
 
-RSpec.describe IncomingMessage, "when Outlook messages are attached to messages" do
+RSpec.describe IncomingMessage, 'when Outlook messages are attached to messages' do
   let(:raw_email) { FactoryBot.create(:raw_email) }
 
   let(:im) do
@@ -1690,7 +1690,7 @@ RSpec.describe IncomingMessage, "when Outlook messages are attached to messages"
   let(:to) { im.info_request.incoming_email }
   let(:from) { im.info_request.public_body.request_email }
 
-  it "should flatten all the attachments out" do
+  it 'should flatten all the attachments out' do
     populate_raw_email('incoming-request-oft-attachments.eml')
     im.extract_attachments!
 
@@ -1701,7 +1701,7 @@ RSpec.describe IncomingMessage, "when Outlook messages are attached to messages"
   end
 end
 
-RSpec.describe IncomingMessage, "when TNEF attachments are attached to messages" do
+RSpec.describe IncomingMessage, 'when TNEF attachments are attached to messages' do
   let(:raw_email) { FactoryBot.create(:raw_email) }
 
   let(:im) do
@@ -1711,7 +1711,7 @@ RSpec.describe IncomingMessage, "when TNEF attachments are attached to messages"
   let(:to) { im.info_request.incoming_email }
   let(:from) { im.info_request.public_body.request_email }
 
-  it "should flatten all the attachments out" do
+  it 'should flatten all the attachments out' do
     populate_raw_email('incoming-request-tnef-attachments.eml')
     im.extract_attachments!
 
@@ -1731,21 +1731,21 @@ RSpec.describe IncomingMessage, "when TNEF attachments are attached to messages"
   end
 end
 
-RSpec.describe IncomingMessage, "when extracting attachments" do
+RSpec.describe IncomingMessage, 'when extracting attachments' do
   it 'handles the case where reparsing changes the body of the main part
         and the cached attachment has been deleted' do
     # original set of attachment attributes
     attachment_attributes = { url_part_number: 1,
                               within_rfc822_subject: nil,
-                              content_type: "text/plain",
+                              content_type: 'text/plain',
                               charset: nil,
                               body: "No way!\n",
-                              hexdigest: "0c8b1b0f5cb9c94ed15a180e73b5c7d1",
+                              hexdigest: '0c8b1b0f5cb9c94ed15a180e73b5c7d1',
                               filename: nil }
 
     # Make a small change in the body returned for the attachment
-    new_attachment_attributes = attachment_attributes.merge(body: "No way!",
-                                                            hexdigest: "74d2c0a41e074f9cebe49324d5b47414")
+    new_attachment_attributes = attachment_attributes.merge(body: 'No way!',
+                                                            hexdigest: '74d2c0a41e074f9cebe49324d5b47414')
 
     # Simulate parsing with the original attachments
     allow(MailHandler).to receive(:get_attachment_attributes).and_return([attachment_attributes])
@@ -1766,7 +1766,7 @@ RSpec.describe IncomingMessage, "when extracting attachments" do
 
     attachments = incoming_message.foi_attachments
     expect(attachments.size).to eq(1)
-    expect(attachments.first.hexdigest).to eq("74d2c0a41e074f9cebe49324d5b47414")
+    expect(attachments.first.hexdigest).to eq('74d2c0a41e074f9cebe49324d5b47414')
     expect(attachments.first.body).to eq('No way!')
   end
 
@@ -1814,7 +1814,7 @@ RSpec.describe IncomingMessage, 'when getting the body of a message for html dis
     expect(incoming_message.get_body_for_html_display).to eq(expected)
   end
 
-  it "interprets single line breaks as <br> tags" do
+  it 'interprets single line breaks as <br> tags' do
     body_text = "Hello,\nI am a test message\nWith multiple lines"
     allow(incoming_message).to receive(:get_main_body_text_folded).
       and_return(body_text)
@@ -1822,11 +1822,11 @@ RSpec.describe IncomingMessage, 'when getting the body of a message for html dis
       and_return(body_text)
 
     expected = "<p>Hello,\n<br />I am a test message\n<br />With " \
-               "multiple lines</p>"
+               'multiple lines</p>'
     expect(incoming_message.get_body_for_html_display).to include(expected)
   end
 
-  it "interprets double line breaks as <p> tags" do
+  it 'interprets double line breaks as <p> tags' do
     body_text = "Hello,\n\nI am a test message\n\nWith multiple lines"
     allow(incoming_message).to receive(:get_main_body_text_folded).
       and_return(body_text)
@@ -1834,11 +1834,11 @@ RSpec.describe IncomingMessage, 'when getting the body of a message for html dis
       and_return(body_text)
 
     expected = "<p>Hello,</p>\n\n<p>I am a test message</p>\n\n<p>With " \
-               "multiple lines</p>"
+               'multiple lines</p>'
     expect(incoming_message.get_body_for_html_display).to include(expected)
   end
 
-  it "removes excess linebreaks" do
+  it 'removes excess linebreaks' do
     body_text = "Line 1\n\n\n\n\n\n\n\n\n\nLine 2"
     allow(incoming_message).to receive(:get_main_body_text_folded).
       and_return(body_text)
@@ -1888,14 +1888,14 @@ RSpec.describe IncomingMessage, 'when getting the main body text' do
     before do
       @incoming_message = FactoryBot.create(:incoming_message)
       allow(@incoming_message).to receive(:get_main_body_text_internal).
-        and_return("x" * 1_000_010)
+        and_return('x' * 1_000_010)
     end
 
     it 'raises an exception' do
-      expected_text = "main body text more than 1 MB, need " \
-                      "to implement clipping like for attachment " \
-                      "text, or there is some other MIME decoding " \
-                      "problem or similar"
+      expected_text = 'main body text more than 1 MB, need ' \
+                      'to implement clipping like for attachment ' \
+                      'text, or there is some other MIME decoding ' \
+                      'problem or similar'
       expect { @incoming_message.get_main_body_text_unfolded }.
         to raise_error(RuntimeError, expected_text)
     end

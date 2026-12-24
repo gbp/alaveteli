@@ -28,7 +28,7 @@ class GeneralController < ApplicationController
 
   # Display blog entries
   def blog
-    raise(ActiveRecord::RecordNotFound, "Page not enabled") unless Blog.enabled?
+    raise(ActiveRecord::RecordNotFound, 'Page not enabled') unless Blog.enabled?
 
     medium_cache
     @blog = Blog.new
@@ -42,11 +42,11 @@ class GeneralController < ApplicationController
       @query = nil
       @page = 1
       @advanced = !params[:advanced].nil?
-      render action: "search"
+      render action: 'search'
     else
-      query_parts = @query.split("/")
+      query_parts = @query.split('/')
       if !%w[bodies requests users all].include?(query_parts[-1])
-        redirect_to search_url([@query, "all"], params)
+        redirect_to search_url([@query, 'all'], params)
       else
         redirect_to search_url(@query, params)
       end
@@ -58,7 +58,7 @@ class GeneralController < ApplicationController
     # TODO: Why is this so complicated with arrays and stuff? Look at the route
     # in config/routes.rb for comments.
 
-    combined = params[:combined].split("/")
+    combined = params[:combined].split('/')
     @sortby = nil
     @bodies = @requests = @users = true
     if combined.size > 0 && ['advanced'].include?(combined[-1])
@@ -90,12 +90,12 @@ class GeneralController < ApplicationController
         @requests = false
         @users = true
       else
-        @variety_postfix = "all"
+        @variety_postfix = 'all'
       end
     end
-    @query = combined.join("/")
+    @query = combined.join('/')
     params[:query] = @query if params[:query].nil?
-    if @variety_postfix != "all" && @requests
+    if @variety_postfix != 'all' && @requests
       @query = InfoRequestEvent.make_query_from_params(params)
     end
     @inputted_sortby = @sortby
@@ -107,7 +107,7 @@ class GeneralController < ApplicationController
         dummy_query = Search.search(@query, models: [InfoRequestEvent]).
                        results(page: 1, per_page: 1)
       rescue => e
-        redirect_to search_url(""),
+        redirect_to search_url(''),
                     error: "Your query was not quite right. #{e.message}"
         return
       end

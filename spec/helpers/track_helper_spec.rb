@@ -19,7 +19,7 @@ RSpec.describe TrackHelper do
       let(:track_thing) { FactoryBot.build(:user_track) }
 
       it 'creates an unsubscribe notice' do
-        expected = "You are no longer following " \
+        expected = 'You are no longer following ' \
                    "'#{ user_link(track_thing.tracked_user) }', a person."
         expect(unsubscribe_notice(track_thing)).to eq(expected)
       end
@@ -29,9 +29,9 @@ RSpec.describe TrackHelper do
       let(:track_thing) { FactoryBot.build(:public_body_track) }
 
       it 'creates an unsubscribe notice' do
-        expected = "You are no longer following " \
+        expected = 'You are no longer following ' \
                    "'#{ public_body_link(track_thing.public_body) }', a " \
-                   "public authority."
+                   'public authority.'
         expect(unsubscribe_notice(track_thing)).to eq(expected)
       end
     end
@@ -60,7 +60,7 @@ RSpec.describe TrackHelper do
       let(:track_thing) { FactoryBot.build(:request_update_track) }
 
       it 'creates an unsubscribe notice' do
-        expected = "You are no longer following " \
+        expected = 'You are no longer following ' \
                    "'#{ request_link(track_thing.info_request) }', a request."
         expect(unsubscribe_notice(track_thing)).to eq(expected)
       end

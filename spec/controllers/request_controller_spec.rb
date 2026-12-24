@@ -1,7 +1,7 @@
 require 'spec_helper'
 
-RSpec.describe RequestController, "when listing request categories" do
-  it "should be successful" do
+RSpec.describe RequestController, 'when listing request categories' do
+  it 'should be successful' do
     get :index
     expect(response).to be_successful
   end
@@ -17,8 +17,8 @@ RSpec.describe RequestController, "when listing request categories" do
   end
 end
 
-RSpec.describe RequestController, "when listing recent requests" do
-  it "should be successful" do
+RSpec.describe RequestController, 'when listing recent requests' do
+  it 'should be successful' do
     get :list, params: { view: 'all' }
     expect(response).to be_successful
   end
@@ -52,14 +52,14 @@ RSpec.describe RequestController, "when listing recent requests" do
     }.to raise_error(ActiveRecord::RecordNotFound)
   end
 
-  it "raise unknown format error" do
-    expect { get :list, params: { view: "all", format: :json } }.to(
+  it 'raise unknown format error' do
+    expect { get :list, params: { view: 'all', format: :json } }.to(
       raise_error ActionController::UnknownFormat
     )
   end
 
   it 'should not raise an error for a page param of less than zero, but should treat it as a param of 1' do
-    expect { get :list, params: { view: 'all', page: "-1" } }.not_to raise_error
+    expect { get :list, params: { view: 'all', page: '-1' } }.not_to raise_error
     expect(assigns[:page]).to eq(1)
   end
 
@@ -109,10 +109,10 @@ RSpec.describe RequestController, "when listing recent requests" do
   end
 end
 
-RSpec.describe RequestController, "when showing one request" do
+RSpec.describe RequestController, 'when showing one request' do
   render_views
 
-  it "should be successful" do
+  it 'should be successful' do
     get :show, params: { url_title: 'why_do_you_have_such_a_fancy_dog' }
     expect(response).to be_successful
   end
@@ -122,7 +122,7 @@ RSpec.describe RequestController, "when showing one request" do
     expect(response).to render_template('show')
   end
 
-  it "should assign the request" do
+  it 'should assign the request' do
     get :show, params: { url_title: 'why_do_you_have_such_a_fancy_dog' }
     expect(assigns[:info_request]).to eq(info_requests(:fancy_dog_request))
   end
@@ -183,13 +183,13 @@ RSpec.describe RequestController, "when showing one request" do
     end
   end
 
-  describe "livery used", feature: :alaveteli_pro do
+  describe 'livery used', feature: :alaveteli_pro do
     let(:pro_user) { FactoryBot.create(:pro_user) }
 
     before { sign_in pro_user }
 
-    context "when showing pros their own requests" do
-      context "when the request is embargoed" do
+    context 'when showing pros their own requests' do
+      context 'when the request is embargoed' do
         let(:info_request) do
           FactoryBot.create(:embargoed_request, user: pro_user)
         end
@@ -200,12 +200,12 @@ RSpec.describe RequestController, "when showing one request" do
         end
       end
 
-      context "when the request is not embargoed" do
+      context 'when the request is not embargoed' do
         let(:info_request) do
           FactoryBot.create(:info_request, user: pro_user)
         end
 
-        it "should not use the pro livery" do
+        it 'should not use the pro livery' do
           get :show, params: { url_title: info_request.url_title }
           expect(assigns[:in_pro_area]).to be false
         end
@@ -228,7 +228,7 @@ RSpec.describe RequestController, "when showing one request" do
     end
 
     context "when showing pros a someone else's request" do
-      it "should not user the pro livery" do
+      it 'should not user the pro livery' do
         get :show, params: { url_title: 'why_do_you_have_such_a_fancy_dog' }
         expect(assigns[:in_pro_area]).to be false
       end
@@ -315,7 +315,7 @@ RSpec.describe RequestController, "when showing one request" do
                    url_title: 'why_do_you_have_such_a_fancy_dog',
                    update_status: 1
                  }
-      expect(response).to render_template "request/show"
+      expect(response).to render_template 'request/show'
     end
 
     it 'should not work if logged in as not the requester' do
@@ -324,7 +324,7 @@ RSpec.describe RequestController, "when showing one request" do
                    url_title: 'why_do_you_have_such_a_fancy_dog',
                    update_status: 1
                  }
-      expect(response).to render_template "user/wrong_user"
+      expect(response).to render_template 'user/wrong_user'
     end
 
     it 'should work if logged in as an admin user' do
@@ -333,7 +333,7 @@ RSpec.describe RequestController, "when showing one request" do
                    url_title: 'why_do_you_have_such_a_fancy_dog',
                    update_status: 1
                  }
-      expect(response).to render_template "request/show"
+      expect(response).to render_template 'request/show'
     end
   end
 
@@ -344,17 +344,17 @@ RSpec.describe RequestController, "when showing one request" do
       sign_in pro_user
       get :show, params: {
                    url_title: 'why_do_you_have_such_a_fancy_dog',
-                   pro: "1"
+                   pro: '1'
                  }
     end
 
-    it "should set @in_pro_area to true" do
+    it 'should set @in_pro_area to true' do
       expect(assigns[:in_pro_area]).to be true
     end
 
-    it "should set @sidebar_template to the pro sidebar" do
+    it 'should set @sidebar_template to the pro sidebar' do
       expect(assigns[:sidebar_template]).
-        to eq("alaveteli_pro/info_requests/sidebar")
+        to eq('alaveteli_pro/info_requests/sidebar')
     end
   end
 
@@ -363,44 +363,44 @@ RSpec.describe RequestController, "when showing one request" do
       get :show, params: { url_title: 'why_do_you_have_such_a_fancy_dog' }
     end
 
-    it "should set @in_pro_area to false" do
+    it 'should set @in_pro_area to false' do
       expect(assigns[:in_pro_area]).to be false
     end
 
-    it "should set @sidebar_template to the normal sidebar" do
-      expect(assigns[:sidebar_template]).to eq("sidebar")
+    it 'should set @sidebar_template to the normal sidebar' do
+      expect(assigns[:sidebar_template]).to eq('sidebar')
     end
   end
 
-  describe "@show_top_describe_state_form" do
+  describe '@show_top_describe_state_form' do
     let(:pro_user) { FactoryBot.create(:pro_user) }
     let(:pro_request) { FactoryBot.create(:embargoed_request, user: pro_user) }
 
-    context "when @in_pro_area is true" do
-      it "is false" do
+    context 'when @in_pro_area is true' do
+      it 'is false' do
         with_feature_enabled(:alaveteli_pro) do
           sign_in pro_user
           get :show, params: {
                        url_title: pro_request.url_title,
-                       pro: "1",
-                       update_status: "1"
+                       pro: '1',
+                       update_status: '1'
                      }
           expect(assigns[:show_top_describe_state_form]).to be false
         end
       end
     end
 
-    context "when @in_pro_area is false" do
-      context "and @update_status is false" do
-        it "is false" do
+    context 'when @in_pro_area is false' do
+      context 'and @update_status is false' do
+        it 'is false' do
           info_request = info_requests(:naughty_chicken_request)
           expect(info_request.awaiting_description).to be false
           get :show, params: { url_title: info_request.url_title }
           expect(assigns[:show_top_describe_state_form]).to be false
         end
 
-        context "but the request is awaiting_description" do
-          it "is true" do
+        context 'but the request is awaiting_description' do
+          it 'is true' do
             get :show, params: {
                          url_title: 'why_do_you_have_such_a_fancy_dog'
                        }
@@ -409,23 +409,23 @@ RSpec.describe RequestController, "when showing one request" do
         end
       end
 
-      context "and @update_status is true" do
-        it "is true" do
+      context 'and @update_status is true' do
+        it 'is true' do
           sign_in users(:bob_smith_user)
           info_request = info_requests(:naughty_chicken_request)
           expect(info_request.awaiting_description).to be false
           get :show, params: {
                        url_title: info_request.url_title,
-                       update_status: "1"
+                       update_status: '1'
                      }
           expect(assigns[:show_top_describe_state_form]).to be true
         end
 
-        context "and the request is awaiting_description" do
-          it "is true" do
+        context 'and the request is awaiting_description' do
+          it 'is true' do
             get :show, params: {
                          url_title: 'why_do_you_have_such_a_fancy_dog',
-                         update_status: "1"
+                         update_status: '1'
                        }
             expect(assigns[:show_top_describe_state_form]).to be true
           end
@@ -433,8 +433,8 @@ RSpec.describe RequestController, "when showing one request" do
       end
     end
 
-    context "when there are no valid state transitions" do
-      it "is false" do
+    context 'when there are no valid state transitions' do
+      it 'is false' do
         info_request = FactoryBot.create(:info_request)
         info_request.set_described_state('not_foi')
         get :show, params: { url_title: info_request.url_title }
@@ -443,33 +443,33 @@ RSpec.describe RequestController, "when showing one request" do
     end
   end
 
-  describe "@show_bottom_describe_state_form" do
+  describe '@show_bottom_describe_state_form' do
     let(:pro_user) { FactoryBot.create(:pro_user) }
     let(:pro_request) { FactoryBot.create(:embargoed_request, user: pro_user) }
 
-    context "when @in_pro_area is true" do
-      it "is false" do
+    context 'when @in_pro_area is true' do
+      it 'is false' do
         with_feature_enabled(:alaveteli_pro) do
           sign_in pro_user
           get :show, params: {
                        url_title: pro_request.url_title,
-                       pro: "1"
+                       pro: '1'
                      }
           expect(assigns[:show_bottom_describe_state_form]).to be false
         end
       end
     end
 
-    context "when @in_pro_area is false" do
-      context "and the request is awaiting_description" do
-        it "is true" do
+    context 'when @in_pro_area is false' do
+      context 'and the request is awaiting_description' do
+        it 'is true' do
           get :show, params: { url_title: 'why_do_you_have_such_a_fancy_dog' }
           expect(assigns[:show_bottom_describe_state_form]).to be true
         end
       end
 
-      context "and the request is not awaiting_description" do
-        it "is false" do
+      context 'and the request is not awaiting_description' do
+        it 'is false' do
           info_request = info_requests(:naughty_chicken_request)
           expect(info_request.awaiting_description).to be false
           get :show, params: { url_title: info_request.url_title }
@@ -478,8 +478,8 @@ RSpec.describe RequestController, "when showing one request" do
       end
     end
 
-    context "when there are no valid state transitions" do
-      it "is false" do
+    context 'when there are no valid state transitions' do
+      it 'is false' do
         info_request = FactoryBot.create(:info_request)
         info_request.set_described_state('not_foi')
         get :show, params: { url_title: info_request.url_title }
@@ -488,78 +488,78 @@ RSpec.describe RequestController, "when showing one request" do
     end
   end
 
-  it "should set @state_transitions for the request" do
+  it 'should set @state_transitions for the request' do
     info_request = FactoryBot.create(:info_request)
     expected_transitions = {
       pending: {
-        "waiting_response" => "<strong>No response</strong> has been " \
+        'waiting_response' => '<strong>No response</strong> has been ' \
           "received <small>(maybe there's just an acknowledgement)</small>",
-        "waiting_clarification" => "<strong>Clarification</strong> has been " \
-          "requested",
-        "gone_postal" => "A response will be sent <strong>by postal " \
-          "mail</strong>"
+        'waiting_clarification' => '<strong>Clarification</strong> has been ' \
+          'requested',
+        'gone_postal' => 'A response will be sent <strong>by postal ' \
+          'mail</strong>'
       },
       complete: {
-        "not_held" => "The authority do <strong>not have</strong> the " \
-          "information <small>(maybe they say who does)</small>",
-        "partially_successful" => "<strong>Some of the information</strong> " \
-          "has been sent ",
-        "successful" => "<strong>All the information</strong> has been sent",
-        "rejected" => "The request has been <strong>refused</strong>"
+        'not_held' => 'The authority do <strong>not have</strong> the ' \
+          'information <small>(maybe they say who does)</small>',
+        'partially_successful' => '<strong>Some of the information</strong> ' \
+          'has been sent ',
+        'successful' => '<strong>All the information</strong> has been sent',
+        'rejected' => 'The request has been <strong>refused</strong>'
       },
       other: {
-        "error_message" => "An <strong>error message</strong> has been received"
+        'error_message' => 'An <strong>error message</strong> has been received'
       }
     }
     get :show, params: { url_title: info_request.url_title }
     expect(assigns(:state_transitions)).to eq(expected_transitions)
   end
 
-  describe "showing update status actions" do
+  describe 'showing update status actions' do
     let(:user) { FactoryBot.create(:user) }
 
     before do
       sign_in user
     end
 
-    context "when the request is old and unclassified" do
+    context 'when the request is old and unclassified' do
       let(:info_request) { FactoryBot.create(:old_unclassified_request) }
 
-      it "@show_owner_update_status_action should be false" do
+      it '@show_owner_update_status_action should be false' do
         expect(info_request.is_old_unclassified?).to be true
         get :show, params: { url_title: info_request.url_title }
         expect(assigns[:show_owner_update_status_action]).to be false
       end
 
-      it "@show_other_user_update_status_action should be true" do
+      it '@show_other_user_update_status_action should be true' do
         expect(info_request.is_old_unclassified?).to be true
         get :show, params: { url_title: info_request.url_title }
         expect(assigns[:show_other_user_update_status_action]).to be true
       end
     end
 
-    context "when the request is not old and unclassified" do
+    context 'when the request is not old and unclassified' do
       let(:info_request) { FactoryBot.create(:info_request) }
 
-      it "@show_owner_update_status_action should be true" do
+      it '@show_owner_update_status_action should be true' do
         get :show, params: { url_title: info_request.url_title }
         expect(assigns[:show_owner_update_status_action]).to be true
       end
 
-      it "@show_other_user_update_status_action should be false" do
+      it '@show_other_user_update_status_action should be false' do
         get :show, params: { url_title: info_request.url_title }
         expect(assigns[:show_other_user_update_status_action]).to be false
       end
     end
 
-    context "when there are no state_transitions" do
+    context 'when there are no state_transitions' do
       let(:info_request) { FactoryBot.create(:info_request) }
 
       before do
         info_request.set_described_state('not_foi')
       end
 
-      it "should hide all status update options" do
+      it 'should hide all status update options' do
         get :show, params: { url_title: info_request.url_title }
         expect(assigns[:show_owner_update_status_action]).to be false
         expect(assigns[:show_other_user_update_status_action]).to be false
@@ -667,18 +667,18 @@ end
 #    response.headers["Status"].should == "404 Not Found"
 #  end
 
-RSpec.describe RequestController, "when searching for an authority" do
+RSpec.describe RequestController, 'when searching for an authority' do
   # Whether or not sign-in is required for this step is configurable,
   # so we make sure we're logged in, just in case
   before do
     @user = users(:bob_smith_user)
   end
 
-  it "should return matching bodies" do
+  it 'should return matching bodies' do
     sign_in @user
     body = public_bodies(:geraldine_public_body)
     stub_typeahead_results(items: [body], total: 1)
-    get :select_authority, params: { query: "Quango" }
+    get :select_authority, params: { query: 'Quango' }
 
     expect(response).to render_template('select_authority')
     expect(assigns[:request_results].results.size).to eq(1)
@@ -697,7 +697,7 @@ RSpec.describe RequestController, "when searching for an authority" do
     end
   end
 
-  it "remembers the search params" do
+  it 'remembers the search params' do
     sign_in @user
     search_params = {
       'query'  => 'Quango',
@@ -712,41 +712,41 @@ RSpec.describe RequestController, "when searching for an authority" do
   end
 
   describe 'when params[:pro] is true' do
-    context "and a pro user is logged in " do
+    context 'and a pro user is logged in ' do
       let(:pro_user) { FactoryBot.create(:pro_user) }
 
       before do
         sign_in pro_user
       end
 
-      it "should set @in_pro_area to true" do
-        get :select_authority, params: { pro: "1" }
+      it 'should set @in_pro_area to true' do
+        get :select_authority, params: { pro: '1' }
         expect(assigns[:in_pro_area]).to be true
       end
 
-      it "should not redirect pros to the info request form for pros" do
+      it 'should not redirect pros to the info request form for pros' do
         with_feature_enabled(:alaveteli_pro) do
           public_body = FactoryBot.create(:public_body)
-          get :select_authority, params: { pro: "1" }
+          get :select_authority, params: { pro: '1' }
           expect(response).to be_successful
         end
       end
     end
 
-    context "and a pro user is not logged in" do
+    context 'and a pro user is not logged in' do
       before do
         sign_in nil
       end
 
-      it "should set @in_pro_area to false" do
-        get :select_authority, params: { pro: "1" }
+      it 'should set @in_pro_area to false' do
+        get :select_authority, params: { pro: '1' }
         expect(assigns[:in_pro_area]).to be false
       end
 
-      it "should not redirect users to the info request form for pros" do
+      it 'should not redirect users to the info request form for pros' do
         with_feature_enabled(:alaveteli_pro) do
           public_body = FactoryBot.create(:public_body)
-          get :select_authority, params: { pro: "1" }
+          get :select_authority, params: { pro: '1' }
           expect(response).to be_successful
         end
       end
@@ -754,12 +754,12 @@ RSpec.describe RequestController, "when searching for an authority" do
   end
 
   describe 'when params[:pro] is not set' do
-    it "should set @in_pro_area to false" do
+    it 'should set @in_pro_area to false' do
       get :select_authority
       expect(assigns[:in_pro_area]).to be false
     end
 
-    it "should redirect pros to the info request form for pros" do
+    it 'should redirect pros to the info request form for pros' do
       with_feature_enabled(:alaveteli_pro) do
         pro_user = FactoryBot.create(:pro_user)
         public_body = FactoryBot.create(:public_body)
@@ -771,7 +771,7 @@ RSpec.describe RequestController, "when searching for an authority" do
   end
 end
 
-RSpec.describe RequestController, "when creating a new request" do
+RSpec.describe RequestController, 'when creating a new request' do
   render_views
 
   before do
@@ -779,19 +779,19 @@ RSpec.describe RequestController, "when creating a new request" do
     @body = public_bodies(:geraldine_public_body)
   end
 
-  it "should redirect to front page if no public body specified" do
+  it 'should redirect to front page if no public body specified' do
     get :new
     expect(response).to redirect_to(controller: 'general', action: 'frontpage')
   end
 
-  it "should redirect to front page if no public body specified, when logged in" do
+  it 'should redirect to front page if no public body specified, when logged in' do
     sign_in @user
     get :new
     expect(response).to redirect_to(controller: 'general', action: 'frontpage')
   end
 
   it "should redirect 'bad request' page when a body has no email address" do
-    @body.request_email = ""
+    @body.request_email = ''
     @body.save!
     get :new, params: { public_body_id: @body.id }
     expect(response).to render_template('new_bad_contact')
@@ -802,15 +802,15 @@ RSpec.describe RequestController, "when creating a new request" do
     expect(response.headers['X-Robots-Tag']).to eq 'noindex, nofollow'
   end
 
-  context "the outgoing message includes an email address" do
-    context "there is no logged in user" do
-      it "displays a flash error message without escaping the HTML" do
+  context 'the outgoing message includes an email address' do
+    context 'there is no logged in user' do
+      it 'displays a flash error message without escaping the HTML' do
         post :new, params: {
                      info_request: {
                        public_body_id: @body.id,
-                       title: "Test Request"
+                       title: 'Test Request'
                      },
-                     outgoing_message: { body: "me@here.com" },
+                     outgoing_message: { body: 'me@here.com' },
                      submitted_new_request: 1,
                      preview: 1
                    }
@@ -822,14 +822,14 @@ RSpec.describe RequestController, "when creating a new request" do
       end
     end
 
-    context "the user is logged in" do
-      it "displays a flash error message without escaping the HTML" do
+    context 'the user is logged in' do
+      it 'displays a flash error message without escaping the HTML' do
         sign_in @user
         post :new, params: {
                      info_request: {
                        public_body_id: @body.id,
-                       title: "Test Request" },
-                     outgoing_message: { body: "me@here.com" },
+                       title: 'Test Request' },
+                     outgoing_message: { body: 'me@here.com' },
                      submitted_new_request: 1,
                      preview: 1
                    }
@@ -842,14 +842,14 @@ RSpec.describe RequestController, "when creating a new request" do
     end
   end
 
-  context "the outgoing message includes a postcode" do
+  context 'the outgoing message includes a postcode' do
     it 'displays an error message warning about the postcode' do
       post :new, params: {
                    info_request: {
                      public_body_id: @body.id,
-                     title: "Test Request"
+                     title: 'Test Request'
                    },
-                   outgoing_message: { body: "SW1A 1AA" },
+                   outgoing_message: { body: 'SW1A 1AA' },
                    submitted_new_request: 1,
                    preview: 1
                  }
@@ -881,7 +881,7 @@ RSpec.describe RequestController, "when creating a new request" do
     it_behaves_like 'NetworkSendErrors'
   end
 
-  it "should redirect pros to the pro version" do
+  it 'should redirect pros to the pro version' do
     with_feature_enabled(:alaveteli_pro) do
       pro_user = FactoryBot.create(:pro_user)
       public_body = FactoryBot.create(:public_body)
@@ -893,7 +893,7 @@ RSpec.describe RequestController, "when creating a new request" do
     end
   end
 
-  it "should accept a public body parameter" do
+  it 'should accept a public body parameter' do
     get :new, params: { public_body_id: @body.id }
     expect(assigns[:info_request].public_body).to eq(@body)
     expect(response).to render_template('new')
@@ -912,7 +912,7 @@ RSpec.describe RequestController, "when creating a new request" do
   end
 
   it 'allows the default text to be set via the default_letter param' do
-    get :new, params: { url_name: @body.url_name, default_letter: "test" }
+    get :new, params: { url_name: @body.url_name, default_letter: 'test' }
     default_message = <<-EOF.strip_heredoc
     Dear Geraldine Quango,
 
@@ -926,7 +926,7 @@ RSpec.describe RequestController, "when creating a new request" do
   it 'should display one meaningful error message when no message body is added' do
     post :new, params: {
                  info_request: { public_body_id: @body.id },
-                 outgoing_message: { body: "" },
+                 outgoing_message: { body: '' },
                  submitted_new_request: 1,
                  preview: 1
                }
@@ -941,7 +941,7 @@ RSpec.describe RequestController, "when creating a new request" do
          params: {
            info_request: { public_body_id: @body.id },
            outgoing_message: {
-             body: "This is a silly letter. It is too short to be interesting."
+             body: 'This is a silly letter. It is too short to be interesting.'
            },
            submitted_new_request: 1,
            preview: 1
@@ -950,14 +950,14 @@ RSpec.describe RequestController, "when creating a new request" do
     expect(response).to render_template('new')
   end
 
-  it "should redirect to sign in page when input is good and nobody is logged in" do
+  it 'should redirect to sign in page when input is good and nobody is logged in' do
     params = {
       info_request: {
         public_body_id: @body.id,
-        title: "Why is your quango called Geraldine?", tag_string: ""
+        title: 'Why is your quango called Geraldine?', tag_string: ''
       },
       outgoing_message: {
-        body: "This is a silly letter. It is too short to be interesting."
+        body: 'This is a silly letter. It is too short to be interesting.'
       },
       submitted_new_request: 1, preview: 0
     }
@@ -983,16 +983,16 @@ RSpec.describe RequestController, "when creating a new request" do
     expect(response).to redirect_to frontpage_url
   end
 
-  it "should show preview when input is good" do
+  it 'should show preview when input is good' do
     sign_in @user
     post :new, params: {
       info_request: {
         public_body_id: @body.id,
-        title: "Why is your quango called Geraldine?",
-        tag_string: ""
+        title: 'Why is your quango called Geraldine?',
+        tag_string: ''
       },
       outgoing_message: {
-        body: "This is a silly letter. It is too short to be interesting."
+        body: 'This is a silly letter. It is too short to be interesting.'
       },
       submitted_new_request: 1,
       preview: 1
@@ -1000,63 +1000,63 @@ RSpec.describe RequestController, "when creating a new request" do
     expect(response).to render_template('preview')
   end
 
-  it "should allow re-editing of a request" do
+  it 'should allow re-editing of a request' do
     post :new, params: {
       info_request: {
         public_body_id: @body.id,
-        title: "Why is your quango called Geraldine?",
-        tag_string: ""
+        title: 'Why is your quango called Geraldine?',
+        tag_string: ''
       },
       outgoing_message: {
-        body: "This is a silly letter. It is too short to be interesting."
+        body: 'This is a silly letter. It is too short to be interesting.'
       },
       submitted_new_request: 1,
       preview: 0,
-      reedit: "Re-edit this request"
+      reedit: 'Re-edit this request'
     }
     expect(response).to render_template('new')
   end
 
-  it "re-editing preserves the message body" do
+  it 're-editing preserves the message body' do
     post :new, params: {
       info_request: {
         public_body_id: @body.id,
-        title: "Why is your quango called Geraldine?",
-        tag_string: ""
+        title: 'Why is your quango called Geraldine?',
+        tag_string: ''
       },
       outgoing_message: {
-        body: "This is a silly letter. It is too short to be interesting."
+        body: 'This is a silly letter. It is too short to be interesting.'
       },
       submitted_new_request: 1,
       preview: 0,
-      reedit: "Re-edit this request"
+      reedit: 'Re-edit this request'
     }
     expect(assigns[:outgoing_message].body).
       to include('This is a silly letter. It is too short to be interesting.')
   end
 
-  it "should create the request and outgoing message, and send the outgoing message by email, and redirect to request page when input is good and somebody is logged in" do
+  it 'should create the request and outgoing message, and send the outgoing message by email, and redirect to request page when input is good and somebody is logged in' do
     sign_in @user
     post :new, params: {
       info_request: {
         public_body_id: @body.id,
-        title: "Why is your quango called Geraldine?",
-        tag_string: ""
+        title: 'Why is your quango called Geraldine?',
+        tag_string: ''
       },
       outgoing_message: {
-        body: "This is a silly letter. It is too short to be interesting."
+        body: 'This is a silly letter. It is too short to be interesting.'
       },
       submitted_new_request: 1,
       preview: 0
     }
 
-    ir_array = InfoRequest.where(title: "Why is your quango called Geraldine?")
+    ir_array = InfoRequest.where(title: 'Why is your quango called Geraldine?')
     expect(ir_array.size).to eq(1)
     ir = ir_array[0]
     expect(ir.outgoing_messages.size).to eq(1)
     om = ir.outgoing_messages[0]
     expect(om.body).
-      to eq("This is a silly letter. It is too short to be interesting.")
+      to eq('This is a silly letter. It is too short to be interesting.')
 
     deliveries = ActionMailer::Base.deliveries
     expect(deliveries.size).to eq(1)
@@ -1067,16 +1067,16 @@ RSpec.describe RequestController, "when creating a new request" do
     expect(response).to redirect_to show_request_url(ir.url_title)
   end
 
-  it "sets the request_sent flash to true if successful" do
+  it 'sets the request_sent flash to true if successful' do
     sign_in @user
     post :new, params: {
       info_request: {
         public_body_id: @body.id,
-        title: "Why is your quango called Geraldine?",
-        tag_string: ""
+        title: 'Why is your quango called Geraldine?',
+        tag_string: ''
       },
       outgoing_message: {
-        body: "This is a silly letter. It is too short to be interesting."
+        body: 'This is a silly letter. It is too short to be interesting.'
       },
       submitted_new_request: 1,
       preview: 0
@@ -1085,7 +1085,7 @@ RSpec.describe RequestController, "when creating a new request" do
     expect(flash[:request_sent]).to be true
   end
 
-  it "should give an error if the same request is submitted twice" do
+  it 'should give an error if the same request is submitted twice' do
     sign_in @user
 
     # We use raw_body here, so white space is the same
@@ -1112,17 +1112,17 @@ RSpec.describe RequestController, "when creating a new request" do
       InfoRequest.creation_rate_limits = old
     end
 
-    it "should let you submit another request with the same title" do
+    it 'should let you submit another request with the same title' do
       sign_in @user
 
       post :new, params: {
         info_request: {
           public_body_id: @body.id,
-          title: "Why is your quango called Geraldine?",
-          tag_string: ""
+          title: 'Why is your quango called Geraldine?',
+          tag_string: ''
         },
         outgoing_message: {
-          body: "This is a silly letter. It is too short to be interesting."
+          body: 'This is a silly letter. It is too short to be interesting.'
         },
         submitted_new_request: 1,
         preview: 0
@@ -1131,17 +1131,17 @@ RSpec.describe RequestController, "when creating a new request" do
       post :new, params: {
         info_request: {
           public_body_id: @body.id,
-          title: "Why is your quango called Geraldine?",
-          tag_string: ""
+          title: 'Why is your quango called Geraldine?',
+          tag_string: ''
         },
         outgoing_message: {
-          body: "This is a sensible letter. It is too long to be boring."
+          body: 'This is a sensible letter. It is too long to be boring.'
         },
         submitted_new_request: 1,
         preview: 0
       }
 
-      ir_array = InfoRequest.where(title: "Why is your quango called Geraldine?").
+      ir_array = InfoRequest.where(title: 'Why is your quango called Geraldine?').
         order(:id)
       expect(ir_array.size).to eq(2)
 
@@ -1161,11 +1161,11 @@ RSpec.describe RequestController, "when creating a new request" do
       post :new, params: {
         info_request: {
           public_body_id: @body.id,
-          title: "What is the answer to the ultimate question?",
-          tag_string: ""
+          title: 'What is the answer to the ultimate question?',
+          tag_string: ''
         },
         outgoing_message: {
-          body: "Please supply the answer from your files."
+          body: 'Please supply the answer from your files.'
         },
         submitted_new_request: 1,
         preview: 0
@@ -1177,11 +1177,11 @@ RSpec.describe RequestController, "when creating a new request" do
       post :new, params: {
         info_request: {
           public_body_id: @body.id,
-          title: "Why did the chicken cross the road?",
-          tag_string: ""
+          title: 'Why did the chicken cross the road?',
+          tag_string: ''
         },
         outgoing_message: {
-          body: "Please send me all the relevant documents you hold."
+          body: 'Please send me all the relevant documents you hold.'
         },
         submitted_new_request: 1,
         preview: 0
@@ -1194,11 +1194,11 @@ RSpec.describe RequestController, "when creating a new request" do
         info_request: {
           public_body_id: @body.id,
           title: "What's black and white and red all over?",
-          tag_string: ""
+          tag_string: ''
         },
         outgoing_message: {
-          body: "Please send all minutes of meetings and email records " \
-                  "that address this question."
+          body: 'Please send all minutes of meetings and email records ' \
+                  'that address this question.'
         },
         submitted_new_request: 1,
         preview: 0
@@ -1216,11 +1216,11 @@ RSpec.describe RequestController, "when creating a new request" do
       post :new, params: {
         info_request: {
           public_body_id: @body.id,
-          title: "What is the answer to the ultimate question?",
-          tag_string: ""
+          title: 'What is the answer to the ultimate question?',
+          tag_string: ''
         },
         outgoing_message: {
-          body: "Please supply the answer from your files."
+          body: 'Please supply the answer from your files.'
         },
         submitted_new_request: 1,
         preview: 0
@@ -1232,11 +1232,11 @@ RSpec.describe RequestController, "when creating a new request" do
       post :new, params: {
         info_request: {
           public_body_id: @body.id,
-          title: "Why did the chicken cross the road?",
-          tag_string: ""
+          title: 'Why did the chicken cross the road?',
+          tag_string: ''
         },
         outgoing_message: {
-          body: "Please send me all the relevant documents you hold."
+          body: 'Please send me all the relevant documents you hold.'
         },
         submitted_new_request: 1,
         preview: 0
@@ -1249,11 +1249,11 @@ RSpec.describe RequestController, "when creating a new request" do
         info_request: {
           public_body_id: @body.id,
           title: "What's black and white and red all over?",
-          tag_string: ""
+          tag_string: ''
         },
         outgoing_message: {
-          body: "Please send all minutes of meetings and email records " \
-                  "that address this question."
+          body: 'Please send all minutes of meetings and email records ' \
+                  'that address this question.'
         },
         submitted_new_request: 1,
         preview: 0
@@ -1276,9 +1276,9 @@ RSpec.describe RequestController, "when creating a new request" do
           info_request: {
             public_body_id: @body.id,
             title: "What's black and white and red all over?",
-            tag_string: ""
+            tag_string: ''
           },
-          outgoing_message: { body: "Please send info" },
+          outgoing_message: { body: 'Please send info' },
           submitted_new_request: 1,
           preview: 0
         }
@@ -1297,9 +1297,9 @@ RSpec.describe RequestController, "when creating a new request" do
           info_request: {
             public_body_id: @body.id,
             title: "What's black and white and red all over?",
-            tag_string: ""
+            tag_string: ''
           },
-          outgoing_message: { body: "Please send info" },
+          outgoing_message: { body: 'Please send info' },
           submitted_new_request: 1,
           preview: 0
         }
@@ -1313,9 +1313,9 @@ RSpec.describe RequestController, "when creating a new request" do
           info_request: {
             public_body_id: @body.id,
             title: "What's black and white and red all over?",
-            tag_string: ""
+            tag_string: ''
           },
-          outgoing_message: { body: "Please send info" },
+          outgoing_message: { body: 'Please send info' },
           submitted_new_request: 1,
           preview: 0
         }
@@ -1329,9 +1329,9 @@ RSpec.describe RequestController, "when creating a new request" do
           info_request: {
             public_body_id: @body.id,
             title: "What's black and white and red all over?",
-            tag_string: ""
+            tag_string: ''
           },
-          outgoing_message: { body: "Please send info" },
+          outgoing_message: { body: 'Please send info' },
           submitted_new_request: 1,
           preview: 0
         }
@@ -1352,11 +1352,11 @@ RSpec.describe RequestController, "when creating a new request" do
           post :new, params: {
             info_request: {
               public_body_id: body.id,
-              title: "Some request text",
-              tag_string: ""
+              title: 'Some request text',
+              tag_string: ''
             },
             outgoing_message: {
-              body: "Please supply the answer from your files."
+              body: 'Please supply the answer from your files.'
             },
             submitted_new_request: 1,
             preview: 0
@@ -1370,16 +1370,16 @@ RSpec.describe RequestController, "when creating a new request" do
           post :new, params: {
             info_request: {
               public_body_id: body.id,
-              title: "Some request text",
-              tag_string: ""
+              title: 'Some request text',
+              tag_string: ''
             },
             outgoing_message: {
-              body: "Please supply the answer from your files."
+              body: 'Please supply the answer from your files.'
             },
             submitted_new_request: 1,
             preview: 0
           }
-          expect(response).to render_template("new")
+          expect(response).to render_template('new')
         end
 
         it 'allows the request if the user is confirmed not spam' do
@@ -1389,11 +1389,11 @@ RSpec.describe RequestController, "when creating a new request" do
           post :new, params: {
             info_request: {
               public_body_id: body.id,
-              title: "Some request text",
-              tag_string: ""
+              title: 'Some request text',
+              tag_string: ''
             },
             outgoing_message: {
-              body: "Please supply the answer from your files."
+              body: 'Please supply the answer from your files.'
             },
             submitted_new_request: 1,
             preview: 0
@@ -1416,15 +1416,15 @@ RSpec.describe RequestController, "when creating a new request" do
         allow(AlaveteliConfiguration).to receive(:block_spam_requests).
           and_return(true)
         sign_in user
-        title = "▩█ -Free Ɓrazzers Password Hăck Premium Account List 2017 ᒬᒬ"
+        title = '▩█ -Free Ɓrazzers Password Hăck Premium Account List 2017 ᒬᒬ'
         post :new, params: {
           info_request: {
             public_body_id: body.id,
             title: title,
-            tag_string: ""
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer."
+            body: 'Please supply the answer.'
           },
           submitted_new_request: 1,
           preview: 0
@@ -1449,11 +1449,11 @@ RSpec.describe RequestController, "when creating a new request" do
              params: {
                info_request: {
                  public_body_id: body.id,
-                 title: "[HD] Watch Jason Bourne Online free MOVIE Full-HD",
-                 tag_string: ""
+                 title: '[HD] Watch Jason Bourne Online free MOVIE Full-HD',
+                 tag_string: ''
                },
                outgoing_message: {
-                 body: "Please supply the answer."
+                 body: 'Please supply the answer.'
                },
                submitted_new_request: 1,
                preview: 0
@@ -1473,11 +1473,11 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "[HD] Watch Jason Bourne Online free MOVIE Full-HD",
-            tag_string: ""
+            title: '[HD] Watch Jason Bourne Online free MOVIE Full-HD',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
@@ -1491,18 +1491,18 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "[HD] Watch Jason Bourne Online free MOVIE Full-HD",
-            tag_string: ""
+            title: '[HD] Watch Jason Bourne Online free MOVIE Full-HD',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
         }
         expect(flash[:error]).to eq(
           "Sorry, we're currently unable to send your request. " \
-          "Please try again later."
+          'Please try again later.'
         )
       end
 
@@ -1511,16 +1511,16 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "[HD] Watch Jason Bourne Online free MOVIE Full-HD",
-            tag_string: ""
+            title: '[HD] Watch Jason Bourne Online free MOVIE Full-HD',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
         }
-        expect(response).to render_template("new")
+        expect(response).to render_template('new')
       end
 
       it 'allows the request if the user is confirmed not spam' do
@@ -1531,11 +1531,11 @@ RSpec.describe RequestController, "when creating a new request" do
              params: {
                info_request: {
                  public_body_id: body.id,
-                 title: "[HD] Watch Jason Bourne Online free MOVIE Full-HD",
-                 tag_string: ""
+                 title: '[HD] Watch Jason Bourne Online free MOVIE Full-HD',
+                 tag_string: ''
                },
                outgoing_message: {
-                 body: "Please supply the answer from your files."
+                 body: 'Please supply the answer from your files.'
                },
                submitted_new_request: 1,
                preview: 0
@@ -1556,11 +1556,11 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "[HD] Watch Jason Bourne Online free MOVIE Full-HD",
-            tag_string: ""
+            title: '[HD] Watch Jason Bourne Online free MOVIE Full-HD',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
@@ -1575,11 +1575,11 @@ RSpec.describe RequestController, "when creating a new request" do
              params: {
                info_request: {
                  public_body_id: body.id,
-                 title: "[HD] Watch Jason Bourne Online free MOVIE Full-HD",
-                 tag_string: ""
+                 title: '[HD] Watch Jason Bourne Online free MOVIE Full-HD',
+                 tag_string: ''
                },
                outgoing_message: {
-                 body: "Please supply the answer from your files."
+                 body: 'Please supply the answer from your files.'
                },
                submitted_new_request: 1,
                preview: 0
@@ -1608,11 +1608,11 @@ RSpec.describe RequestController, "when creating a new request" do
       post :new, params: {
         info_request: {
           public_body_id: body.id,
-          title: "Some request content",
-          tag_string: ""
+          title: 'Some request content',
+          tag_string: ''
         },
         outgoing_message: {
-          body: "Please supply the answer from your files."
+          body: 'Please supply the answer from your files.'
         },
         submitted_new_request: 1,
         preview: 0
@@ -1646,11 +1646,11 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "Some request content",
-            tag_string: ""
+            title: 'Some request content',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
@@ -1665,18 +1665,18 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "Some request content",
-            tag_string: ""
+            title: 'Some request content',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
         }
         expect(flash[:error]).to eq(
           "Sorry, we're currently unable to send your request. " \
-          "Please try again later."
+          'Please try again later.'
         )
       end
 
@@ -1685,16 +1685,16 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "Some request content",
-            tag_string: ""
+            title: 'Some request content',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
         }
-        expect(response).to render_template("new")
+        expect(response).to render_template('new')
       end
 
       it 'allows the request if the user is confirmed not spam' do
@@ -1704,11 +1704,11 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "Some request content",
-            tag_string: ""
+            title: 'Some request content',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
@@ -1730,11 +1730,11 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "Some request content",
-            tag_string: ""
+            title: 'Some request content',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
@@ -1749,11 +1749,11 @@ RSpec.describe RequestController, "when creating a new request" do
         post :new, params: {
           info_request: {
             public_body_id: body.id,
-            title: "Some request content",
-            tag_string: ""
+            title: 'Some request content',
+            tag_string: ''
           },
           outgoing_message: {
-            body: "Please supply the answer from your files."
+            body: 'Please supply the answer from your files.'
           },
           submitted_new_request: 1,
           preview: 0
@@ -1768,33 +1768,33 @@ end
 
 # These go with the previous set, but use mocks instead of fixtures.
 # TODO harmonise these
-RSpec.describe RequestController, "when making a new request" do
+RSpec.describe RequestController, 'when making a new request' do
   before do
     @user = mock_model(User, id: 3481, name: 'Testy').as_null_object
     allow(@user).to receive(:get_undescribed_requests).and_return([])
     allow(@user).to receive(:suspended?).and_return(false)
     allow(@user).to receive(:exceeded_request_limits?).and_return(false)
-    allow(@user).to receive(:locale).and_return("en")
+    allow(@user).to receive(:locale).and_return('en')
     allow(@user).to receive(:login_token).and_return('abc')
     allow(User).to receive(:authenticate_from_session).and_return(@user)
     @body = FactoryBot.create(:public_body, name: 'Test Quango')
   end
 
-  it "should allow you to have one undescribed request" do
+  it 'should allow you to have one undescribed request' do
     allow(@user).to receive(:get_undescribed_requests).and_return([ 1 ])
     sign_in @user
     get :new, params: { public_body_id: @body.id }
     expect(response).to render_template('new')
   end
 
-  it "should fail if more than one request undescribed" do
+  it 'should fail if more than one request undescribed' do
     allow(@user).to receive(:get_undescribed_requests).and_return([ 1, 2 ])
     sign_in @user
     get :new, params: { public_body_id: @body.id }
     expect(response).to render_template('new_please_describe')
   end
 
-  it "should fail if user is banned" do
+  it 'should fail if user is banned' do
     allow(@user).to receive(:suspended?).and_return(true)
     expect(@user).to receive(:can_fail_html).and_return('FAIL!')
     sign_in @user
@@ -1803,30 +1803,30 @@ RSpec.describe RequestController, "when making a new request" do
   end
 end
 
-RSpec.describe RequestController, "when viewing comments" do
+RSpec.describe RequestController, 'when viewing comments' do
   render_views
 
-  it "should link to the user who submitted it" do
+  it 'should link to the user who submitted it' do
     sign_in users(:bob_smith_user)
     get :show, params: { url_title: 'why_do_you_have_such_a_fancy_dog' }
-    expect(response.body).to have_css("div#comment-1 h2") do |s|
+    expect(response.body).to have_css('div#comment-1 h2') do |s|
       expect(s).to have_text(/Silly.*left an annotation/m)
       expect(s).not_to have_text(/You.*left an annotation/m)
     end
   end
 
-  it "should link to the user who submitted to it, even if it is you" do
+  it 'should link to the user who submitted to it, even if it is you' do
     sign_in users(:silly_name_user)
     get :show, params: { url_title: 'why_do_you_have_such_a_fancy_dog' }
-    expect(response.body).to have_css("div#comment-1 h2") do |s|
+    expect(response.body).to have_css('div#comment-1 h2') do |s|
       expect(s).to have_text(/Silly.*left an annotation/m)
       expect(s).not_to have_text(/You.*left an annotation/m)
     end
   end
 end
 
-RSpec.describe RequestController, "when showing JSON version for API" do
-  it "should return data in JSON form" do
+RSpec.describe RequestController, 'when showing JSON version for API' do
+  it 'should return data in JSON form' do
     get :show, params: {
       url_title: 'why_do_you_have_such_a_fancy_dog',
       format: 'json'
@@ -1841,7 +1841,7 @@ RSpec.describe RequestController, "when showing JSON version for API" do
   end
 end
 
-RSpec.describe RequestController, "when doing type ahead searches" do
+RSpec.describe RequestController, 'when doing type ahead searches' do
   it 'can filter search results by public body' do
     get :search_typeahead, params: { q: 'boring', requested_from: 'dfh' }
     expect(assigns[:query]).to eq('requested_from:dfh boring')
@@ -1858,19 +1858,19 @@ RSpec.describe RequestController, "when doing type ahead searches" do
   end
 end
 
-RSpec.describe RequestController, "when the site is in read_only mode" do
+RSpec.describe RequestController, 'when the site is in read_only mode' do
   before do
     allow(AlaveteliConfiguration).
       to receive(:read_only).
-      and_return("Down for maintenance")
+      and_return('Down for maintenance')
   end
 
-  it "redirects to the frontpage_url" do
+  it 'redirects to the frontpage_url' do
     get :new
     expect(response).to redirect_to frontpage_url
   end
 
-  it "shows a flash message to alert the user" do
+  it 'shows a flash message to alert the user' do
     get :new
     expect(flash[:notice]).to match(/Down for maintenance/)
   end
@@ -2076,7 +2076,7 @@ RSpec.describe RequestController do
   end
 
   describe 'GET #search_typeahead' do
-    it "does not raise an error if there are no params" do
+    it 'does not raise an error if there are no params' do
       expect {
         get :search_typeahead
       }.not_to raise_error

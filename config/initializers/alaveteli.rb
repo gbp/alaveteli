@@ -3,11 +3,11 @@ $LOAD_PATH.push(File.join(File.dirname(__FILE__), '../../commonlib/rblib'))
 # ... if these fail to include, you need the commonlib submodule from git
 # (type "git submodule update --init" in the whatdotheyknow directory)
 
-load "validate.rb"
-load "config.rb"
-load "format.rb"
-load "debug_helpers.rb"
-load "util.rb"
+load 'validate.rb'
+load 'config.rb'
+load 'format.rb'
+load 'debug_helpers.rb'
+load 'util.rb'
 
 # Application version
 ALAVETELI_VERSION = '0.47.0.0'

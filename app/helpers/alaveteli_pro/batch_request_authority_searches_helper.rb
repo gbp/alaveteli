@@ -25,8 +25,8 @@ module AlaveteliPro
       count_text = '{{count}}' if count_override
       count_text ||= count
 
-      n_("{{count}} of {{limit}} authorities",
-         "{{count}} of {{limit}} authorities",
+      n_('{{count}} of {{limit}} authorities',
+         '{{count}} of {{limit}} authorities',
          count, count: count_text, limit: limit)
     end
   end

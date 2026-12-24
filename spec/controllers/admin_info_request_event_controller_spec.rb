@@ -124,7 +124,7 @@ RSpec.describe AdminInfoRequestEventController do
           commit: 'Was clarification request'
         }
       }.to raise_error(RuntimeError,
-                       "can only mark responses as requires clarification")
+                       'can only mark responses as requires clarification')
     end
   end
 

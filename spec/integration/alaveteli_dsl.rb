@@ -16,8 +16,8 @@ module AlaveteliDsl
     within(:css, '.body_listing') do
       find_link('Make a request').click
     end
-    fill_in 'Summary', with: "Why is your quango called Geraldine?"
-    fill_in 'Your request', with: "This is a silly letter. It is too short to be interesting."
+    fill_in 'Summary', with: 'Why is your quango called Geraldine?'
+    fill_in 'Your request', with: 'This is a silly letter. It is too short to be interesting.'
 
     find_button('Next Step: Preview your public request').click
     find_button('Send and publish request').click
@@ -32,9 +32,9 @@ module AlaveteliDsl
       # Now log in as an unconfirmed user.
       visit signin_path token: get_last_post_redirect.token
       within '#signup_form' do
-        fill_in "Your name:", with: user.name
-        fill_in "Your e-mail:", with: user.email
-        click_button "Sign up"
+        fill_in 'Your name:', with: user.name
+        fill_in 'Your e-mail:', with: user.email
+        click_button 'Sign up'
       end
       expect(page).to have_content('Now check your email!')
     end
@@ -47,23 +47,23 @@ module AlaveteliDsl
   # Note: you'll need to be logged in as a pro user to access this page.
   def create_pro_request(public_body)
     visit new_alaveteli_pro_info_request_path
-    expect(page).to have_content "Make a request"
+    expect(page).to have_content 'Make a request'
 
-    fill_in "To", with: public_body.name
-    click_button "Search"
+    fill_in 'To', with: public_body.name
+    click_button 'Search'
 
-    within ".body_listing" do
+    within '.body_listing' do
       find_link('Make a request').click
     end
 
-    fill_in "Subject", with: "Does the pro request form work?"
-    fill_in "Your request", with: "A very short letter."
-    select "3 Months", from: "Privacy"
+    fill_in 'Subject', with: 'Does the pro request form work?'
+    fill_in 'Your request', with: 'A very short letter.'
+    select '3 Months', from: 'Privacy'
   end
 
   def add_body_to_pro_batch(public_body)
     within ".batch-builder__search-results li[data-body-id=\"#{public_body.id}\"]" do
-      click_button "Add"
+      click_button 'Add'
     end
   end
 end
@@ -108,8 +108,8 @@ def login(user, **params)
   alaveteli_session(u.id) do
     visit signin_path(**params)
     within '#signin_form' do
-      fill_in "user_signin_email", with: u.email
-      fill_in "user_signin_password", with: "jonespassword"
+      fill_in 'user_signin_email', with: u.email
+      fill_in 'user_signin_password', with: 'jonespassword'
       find("input[name='commit']", visible: true).click
     end
 
@@ -124,7 +124,7 @@ def login(user, **params)
 end
 
 def without_login
-  session_id = "without_login"
+  session_id = 'without_login'
   using_session session_id do
     extend AlaveteliDsl
   end

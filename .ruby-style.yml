@@ -2403,7 +2403,7 @@ Style/StringHashKeys:
   Enabled: false
 
 Style/StringLiterals:
-  Enabled: false
+  Enabled: true
   EnforcedStyle: single_quotes
   Exclude:
     - bin/rails

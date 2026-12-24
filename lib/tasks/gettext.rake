@@ -69,42 +69,42 @@ namespace :gettext do
   end
 
   Rake::Task['find'].clear
-  desc "Update pot/po files."
+  desc 'Update pot/po files.'
   task find: :environment do
     find(files: files_to_translate, root: locale_path)
   end
 
-  desc "Update pot/po files for Alaveteli Pro."
+  desc 'Update pot/po files for Alaveteli Pro.'
   task find_alaveteli_pro: :environment do
     find(files: pro_files_to_translate, root: pro_locale_path)
   end
 
-  desc "Update pot/po files for a theme."
+  desc 'Update pot/po files for a theme.'
   task find_theme: :environment do
     find(files: theme_files_to_translate, root: theme_locale_path)
   end
 
   desc 'Remove fuzzy translations'
   task :remove_fuzzy do
-    require "alaveteli_gettext/fuzzy_cleaner.rb"
+    require 'alaveteli_gettext/fuzzy_cleaner.rb'
     fuzzy_cleaner = AlaveteliGetText::FuzzyCleaner.new
 
     Dir.glob("locale/#{locale}/app.po").each do |po_file|
       lines = File.read(po_file)
       output = fuzzy_cleaner.clean_po(lines)
-      File.open(po_file, "w") { |f| f.puts(output) }
+      File.open(po_file, 'w') { |f| f.puts(output) }
     end
   end
 
   desc 'Remove fuzzy translations for Alaveteli Pro'
   task :remove_fuzzy_alaveteli_pro do
-    require "alaveteli_gettext/fuzzy_cleaner.rb"
+    require 'alaveteli_gettext/fuzzy_cleaner.rb'
     fuzzy_cleaner = AlaveteliGetText::FuzzyCleaner.new
 
     Dir.glob("locale_alaveteli_pro/#{locale}/app.po").each do |po_file|
       lines = File.read(po_file)
       output = fuzzy_cleaner.clean_po(lines)
-      File.open(po_file, "w") { |f| f.puts(output) }
+      File.open(po_file, 'w') { |f| f.puts(output) }
     end
   end
 
@@ -116,7 +116,7 @@ namespace :gettext do
       from,to = csv_line
       mappings[from] = to
     end
-    Dir.glob("locale/**/app.po").each do |po_file|
+    Dir.glob('locale/**/app.po').each do |po_file|
       lang_mappings = mappings.clone
       lines = []
       File.read(po_file).each_line do |line|
@@ -130,7 +130,7 @@ namespace :gettext do
       unless lang_mappings.empty?
         puts "Mappings unused in #{po_file}: #{lang_mappings.keys}"
       end
-      File.open(po_file, "w") { |f| f.puts(lines) }
+      File.open(po_file, 'w') { |f| f.puts(lines) }
     end
   end
 
@@ -145,7 +145,7 @@ namespace :gettext do
 
   def find_mapping_file(file)
     unless file
-      puts "Usage: Specify a csv file mapping old to new strings with MAPPING_FILE=[file name]"
+      puts 'Usage: Specify a csv file mapping old to new strings with MAPPING_FILE=[file name]'
       exit(1)
     end
     unless File.exist?(file)
@@ -171,12 +171,12 @@ namespace :gettext do
   end
 
   def pro_locale_path
-    Rails.root.join "locale_alaveteli_pro"
+    Rails.root.join 'locale_alaveteli_pro'
   end
 
   def find_theme(theme)
     unless theme
-      puts "Usage: Specify an Alaveteli-theme with THEME=[theme directory name]"
+      puts 'Usage: Specify an Alaveteli-theme with THEME=[theme directory name]'
       exit(1)
     end
     theme
@@ -189,6 +189,6 @@ namespace :gettext do
 
   def theme_locale_path
     theme = find_theme(ENV['THEME'])
-    Rails.root.join "lib", "themes", theme, "locale-theme"
+    Rails.root.join 'lib', 'themes', theme, 'locale-theme'
   end
 end

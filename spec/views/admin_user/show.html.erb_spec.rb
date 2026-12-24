@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "admin_user/show" do
+RSpec.describe 'admin_user/show' do
   before do
     info_requests = []
     allow(info_requests).to receive(:total_pages).and_return(0)

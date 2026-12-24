@@ -1,5 +1,5 @@
 require 'charlock_holmes'
-require "net/imap"
+require 'net/imap'
 
 class EncodingNormalizationError < StandardError
 end
@@ -88,13 +88,13 @@ rescue EncodingNormalizationError
 end
 
 def scrub(string)
-  string = string.force_encoding("utf-8")
-  string.valid_encoding? ? string : string.encode("utf-16le", invalid: :replace, replace: "").encode("utf-8")
+  string = string.force_encoding('utf-8')
+  string.valid_encoding? ? string : string.encode('utf-16le', invalid: :replace, replace: '').encode('utf-8')
 end
 
 def log_text_details(message, text)
   STDERR.puts "#{message}, we have text: #{text}, of class #{text.class} and encoding #{text.encoding}"
   filename = "/var/tmp/#{Digest::MD5.hexdigest(text)}.txt"
-  File.open(filename, "wb") { |f| f.write text }
+  File.open(filename, 'wb') { |f| f.write text }
   STDERR.puts "#{message}, the filename is: #{filename}"
 end

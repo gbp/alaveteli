@@ -66,7 +66,7 @@ class Comment < ApplicationRecord
             references(:embargoes)
   }
 
-  searchable index: { body: "A" }, root: :info_request
+  searchable index: { body: 'A' }, root: :info_request
 
   after_save :reindex_request_events
 
@@ -143,7 +143,7 @@ class Comment < ApplicationRecord
     if attention_requested? && user
       raw_message = message.dup
       message = "Reason: #{reason}\n\n#{message}\n\n" \
-                "The user wishes to draw attention to the " \
+                'The user wishes to draw attention to the ' \
                 "comment: #{comment_url(self)} " \
                 "\nadmin: #{edit_admin_comment_url(self)}"
 
@@ -221,6 +221,6 @@ class Comment < ApplicationRecord
     return unless existing && existing != self
 
     errors.add(:body, _('This annotation on was already made on {{date}}',
-               date: existing.created_at.strftime("%d %B %Y")))
+               date: existing.created_at.strftime('%d %B %Y')))
   end
 end

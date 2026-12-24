@@ -2,9 +2,9 @@ require 'spec_helper'
 
 RSpec.describe AdminTrackController do
   describe 'GET index' do
-    it "shows the index page" do
+    it 'shows the index page' do
       get :index
-      expect(response).to render_template("index")
+      expect(response).to render_template('index')
     end
 
     describe 'POST destroy' do

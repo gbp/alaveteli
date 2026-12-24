@@ -108,14 +108,14 @@ RSpec.describe AlaveteliExternalCommand do
   end
 end
 
-RSpec.describe "when running external commands" do
-  it "should detect a non-zero exit status" do
+RSpec.describe 'when running external commands' do
+  it 'should detect a non-zero exit status' do
     expect($stderr).to receive(:puts).with(/Error from/)
     t = AlaveteliExternalCommand.run(error_script)
     assert_nil t
   end
 
-  it "should detect when an external command crashes" do
+  it 'should detect when an external command crashes' do
     expect($stderr).to receive(:puts).with(/exited abnormally/)
     t = AlaveteliExternalCommand.run(segfault_script)
     assert_nil t

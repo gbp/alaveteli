@@ -10,10 +10,10 @@ class SearchDocument
     def call
       @relation.
         joins(
-          "LEFT OUTER JOIN embargoes embargo " \
-          "ON embargo.info_request_id = search_documents.root_id " \
+          'LEFT OUTER JOIN embargoes embargo ' \
+          'ON embargo.info_request_id = search_documents.root_id ' \
           "AND search_documents.root_type = 'InfoRequest'"
-        ).where("embargo.id is null")
+        ).where('embargo.id is null')
     end
   end
 end

@@ -1,7 +1,7 @@
 require 'spec_helper'
 
-shared_examples_for "creating a search" do
-  it "performs a search" do
+shared_examples_for 'creating a search' do
+  it 'performs a search' do
     results = assigns[:search].results
     expect(results.count).to eq 3
     expect(results.first[:model].name).to eq authority_1.name
@@ -9,19 +9,19 @@ shared_examples_for "creating a search" do
     expect(results.third[:model].name).to eq authority_3.name
   end
 
-  it "sets @query" do
+  it 'sets @query' do
     expect(assigns[:query]).to eq 'Example'
   end
 
-  it "sets @result_limit" do
+  it 'sets @result_limit' do
     expect(assigns[:result_limit]).to eq assigns[:search].matches_estimated
   end
 
-  it "sets @page" do
+  it 'sets @page' do
     expect(assigns[:page]).to eq 1
   end
 
-  it "sets @per_page" do
+  it 'sets @per_page' do
     expect(assigns[:per_page]).to eq 25
   end
 end
@@ -29,7 +29,7 @@ end
 RSpec.describe AlaveteliPro::BatchRequestAuthoritySearchesController do
   let(:pro_user) { FactoryBot.create(:pro_user) }
 
-  describe "#index" do
+  describe '#index' do
     let(:authority_1) { FactoryBot.build(:public_body) }
     let(:authority_2) { FactoryBot.build(:public_body) }
     let(:authority_3) { FactoryBot.build(:public_body) }
@@ -64,7 +64,7 @@ RSpec.describe AlaveteliPro::BatchRequestAuthoritySearchesController do
       end
     end
 
-    context "when responding to a normal request" do
+    context 'when responding to a normal request' do
       before do
         with_feature_enabled(:alaveteli_pro) do
           stub_typeahead_results(items: [authority_1, authority_2, authority_3])
@@ -72,9 +72,9 @@ RSpec.describe AlaveteliPro::BatchRequestAuthoritySearchesController do
         end
       end
 
-      it_behaves_like "creating a search"
+      it_behaves_like 'creating a search'
 
-      it "handles an empty query string" do
+      it 'handles an empty query string' do
         with_feature_enabled(:alaveteli_pro) do
           get :index
           # No need for _search_result because no results
@@ -82,11 +82,11 @@ RSpec.describe AlaveteliPro::BatchRequestAuthoritySearchesController do
         end
       end
 
-      it "renders index" do
+      it 'renders index' do
         expect(response).to render_template('index')
       end
 
-      it "raises WillPaginate::InvalidPage error for pages beyond the limit" do
+      it 'raises WillPaginate::InvalidPage error for pages beyond the limit' do
         expect {
           get :index, params: {
                         authority_query: 'Example Public Body',
@@ -96,7 +96,7 @@ RSpec.describe AlaveteliPro::BatchRequestAuthoritySearchesController do
       end
     end
 
-    context "when responding to an ajax request" do
+    context 'when responding to an ajax request' do
       before do
         with_feature_enabled :alaveteli_pro do
           stub_typeahead_results(items: [authority_1, authority_2, authority_3])
@@ -104,9 +104,9 @@ RSpec.describe AlaveteliPro::BatchRequestAuthoritySearchesController do
         end
       end
 
-      it_behaves_like "creating a search"
+      it_behaves_like 'creating a search'
 
-      it "handles an empty query string" do
+      it 'handles an empty query string' do
         with_feature_enabled(:alaveteli_pro) do
           get :index, xhr: true, params: { authority_query: '' }
           # No need for _search_result because no results
@@ -114,12 +114,12 @@ RSpec.describe AlaveteliPro::BatchRequestAuthoritySearchesController do
         end
       end
 
-      it "only renders search_results partial" do
+      it 'only renders search_results partial' do
         expect(response).to render_template '_search_results'
         expect(response).not_to render_template('new')
       end
 
-      it "raises WillPaginate::InvalidPage error for pages beyond the limit" do
+      it 'raises WillPaginate::InvalidPage error for pages beyond the limit' do
         expect {
           get :index,
               xhr: true,

@@ -22,7 +22,7 @@ class OutgoingMessage
       end
 
       def signoff(replacements = {})
-        _("Yours faithfully,", replacements)
+        _('Yours faithfully,', replacements)
       end
 
       private

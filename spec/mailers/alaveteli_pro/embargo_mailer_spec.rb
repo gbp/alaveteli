@@ -121,7 +121,7 @@ RSpec.describe AlaveteliPro::EmbargoMailer do
         expect(@message.subject).to eq expected_subject
       end
 
-      context "when the user does not use default locale" do
+      context 'when the user does not use default locale' do
         before do
           pro_user.locale = 'es'
           @message = AlaveteliPro::EmbargoMailer.
@@ -129,23 +129,23 @@ RSpec.describe AlaveteliPro::EmbargoMailer do
             message
         end
 
-        it "translates the subject" do
+        it 'translates the subject' do
           expect(@message.subject). to eq(
-            "*** Spanish missing *** 1 *** Alaveteli"
+            '*** Spanish missing *** 1 *** Alaveteli'
           )
         end
       end
 
-      it "sends the email to the user" do
+      it 'sends the email to the user' do
         expect(@message.to).to eq [pro_user.email]
       end
 
-      it "sends the email from the blackhole address" do
+      it 'sends the email from the blackhole address' do
         expect(@message.from).to eq [blackhole_email]
       end
     end
 
-    context "when there are multiple embargoes" do
+    context 'when there are multiple embargoes' do
       before do
         @message = AlaveteliPro::EmbargoMailer.
                      expiring_alert(pro_user, [expiring_1, expiring_2]).
@@ -157,7 +157,7 @@ RSpec.describe AlaveteliPro::EmbargoMailer do
         expect(@message.subject).to eq expected_subject
       end
 
-      context "when the user does not use default locale" do
+      context 'when the user does not use default locale' do
         before do
           pro_user.locale = 'es'
           @message = AlaveteliPro::EmbargoMailer.
@@ -165,29 +165,29 @@ RSpec.describe AlaveteliPro::EmbargoMailer do
             message
         end
 
-        it "translates the subject" do
+        it 'translates the subject' do
           expect(@message.subject). to eq(
-            "*** Spanish multiple missing *** 2 *** Alaveteli"
+            '*** Spanish multiple missing *** 2 *** Alaveteli'
           )
         end
       end
 
-      it "sends the email to the user" do
+      it 'sends the email to the user' do
         expect(@message.to).to eq [pro_user.email]
       end
 
-      it "sends the email from the blackhole address" do
+      it 'sends the email from the blackhole address' do
         expect(@message.from).to eq [blackhole_email]
       end
     end
 
     it "Doesn't escape characters in the site name in the subject line" do
       allow(AlaveteliConfiguration).
-        to receive(:site_name).and_return("Something & something")
+        to receive(:site_name).and_return('Something & something')
       @message = AlaveteliPro::EmbargoMailer.
         expiring_alert(pro_user, [expiring_1])
-      escaped_subject = "1 request will be made public on Something &amp; " \
-                        "something this week"
+      escaped_subject = '1 request will be made public on Something &amp; ' \
+                        'something this week'
       expect(@message.subject).not_to eq escaped_subject
     end
   end
@@ -275,7 +275,7 @@ RSpec.describe AlaveteliPro::EmbargoMailer do
         expect(@message.subject).to eq expected
       end
 
-      context "when the user does not use default locale" do
+      context 'when the user does not use default locale' do
         before do
           pro_user.locale = 'es'
           @message = AlaveteliPro::EmbargoMailer.
@@ -283,23 +283,23 @@ RSpec.describe AlaveteliPro::EmbargoMailer do
             message
         end
 
-        it "translates the subject" do
+        it 'translates the subject' do
           expect(@message.subject). to eq(
-            "*** Spanish missing *** 1 *** Alaveteli"
+            '*** Spanish missing *** 1 *** Alaveteli'
           )
         end
       end
 
-      it "sends the email to the user" do
+      it 'sends the email to the user' do
         expect(@message.to).to eq [pro_user.email]
       end
 
-      it "sends the email from the blackhole address" do
+      it 'sends the email from the blackhole address' do
         expect(@message.from).to eq [blackhole_email]
       end
     end
 
-    context "when there are multiple embargoes" do
+    context 'when there are multiple embargoes' do
       before do
         @message = AlaveteliPro::EmbargoMailer.
                      expired_alert(pro_user, [expired_1, expired_2]).
@@ -311,7 +311,7 @@ RSpec.describe AlaveteliPro::EmbargoMailer do
         expect(@message.subject).to eq expected
       end
 
-      context "when the user does not use default locale" do
+      context 'when the user does not use default locale' do
         before do
           pro_user.locale = 'es'
           @message = AlaveteliPro::EmbargoMailer.
@@ -319,18 +319,18 @@ RSpec.describe AlaveteliPro::EmbargoMailer do
             message
         end
 
-        it "translates the subject" do
+        it 'translates the subject' do
           expect(@message.subject). to eq(
-            "*** Spanish multiple missing *** 2 *** Alaveteli"
+            '*** Spanish multiple missing *** 2 *** Alaveteli'
           )
         end
       end
 
-      it "sends the email to the user" do
+      it 'sends the email to the user' do
         expect(@message.to).to eq [pro_user.email]
       end
 
-      it "sends the email from the blackhole address" do
+      it 'sends the email from the blackhole address' do
         expect(@message.from).to eq [blackhole_email]
       end
     end

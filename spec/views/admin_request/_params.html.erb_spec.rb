@@ -10,7 +10,7 @@ RSpec.describe 'when showing diffs in info_request params' do
     ire.params = { old_foo: 'this is stuff', foo: 'stuff', bar: 84 }
     do_render(ire.params_diff)
     expect(response.body.squish).to match(
-      "<em>foo:</em> this is stuff => stuff <br> <em>bar:</em> 84 <br>"
+      '<em>foo:</em> this is stuff => stuff <br> <em>bar:</em> 84 <br>'
     )
   end
 
@@ -19,8 +19,8 @@ RSpec.describe 'when showing diffs in info_request params' do
     ire.params = { old_foo: 'this\nis\nstuff', foo: 'this\nstuff', bar: 84 }
     do_render(ire.params_diff)
     expect(response.body.squish).to match(
-      "<em>foo:</em> this<br>is<br>stuff => this<br>stuff <br> <em>bar:</em> " \
-      "84 <br>"
+      '<em>foo:</em> this<br>is<br>stuff => this<br>stuff <br> <em>bar:</em> ' \
+      '84 <br>'
     )
   end
 
@@ -28,6 +28,6 @@ RSpec.describe 'when showing diffs in info_request params' do
     ire = InfoRequestEvent.new
     ire.params = { old_foo: 'this is stuff', foo: 'this is stuff', bar: 84 }
     do_render(ire.params_diff)
-    expect(response.body.squish).to match("<em>bar:</em> 84 <br>")
+    expect(response.body.squish).to match('<em>bar:</em> 84 <br>')
   end
 end

@@ -13,17 +13,17 @@ class ApiController < ApplicationController
 
     @request_data = {
       id: @request.id,
-      url: make_url("request", @request.url_title),
+      url: make_url('request', @request.url_title),
       title: @request.title,
       created_at: @request.created_at,
       updated_at: @request.updated_at,
       status: @request.calculate_status,
-      public_body_url: make_url("body", @request.public_body.url_name),
+      public_body_url: make_url('body', @request.public_body.url_name),
       request_email: @request.incoming_email,
       request_text: @request.last_event_forming_initial_request.outgoing_message.body
     }
     if @request.user
-      @request_data[:requestor_url] = make_url("user", @request.user.url_name)
+      @request_data[:requestor_url] = make_url('user', @request.user.url_name)
     end
 
     render json: @request_data
@@ -32,17 +32,17 @@ class ApiController < ApplicationController
   def create_request
     json = ActiveSupport::JSON.decode(params[:request_json])
     request = InfoRequest.new(
-      title: json["title"],
+      title: json['title'],
       public_body_id: @public_body.id,
-      described_state: "waiting_response",
-      external_user_name: json["external_user_name"],
-      external_url: json["external_url"]
+      described_state: 'waiting_response',
+      external_user_name: json['external_user_name'],
+      external_url: json['external_url']
     )
 
     outgoing_message = OutgoingMessage.new(
       status: 'ready',
       message_type: 'initial_request',
-      body: json["body"],
+      body: json['body'],
       last_sent_at: Time.zone.now,
       what_doing: 'normal_sort',
       info_request: request
@@ -72,7 +72,7 @@ class ApiController < ApplicationController
 
     # Return the URL and ID number.
     render json: {
-      'url' => make_url("request", request.url_title),
+      'url' => make_url('request', request.url_title),
       'id'  => request.id
     }
   end
@@ -81,10 +81,10 @@ class ApiController < ApplicationController
     json = ActiveSupport::JSON.decode(params[:correspondence_json])
     attachments = params[:attachments]
 
-    direction = json["direction"]
-    body = json["body"]
-    sent_at = json["sent_at"]
-    new_state = params["state"]
+    direction = json['direction']
+    body = json['body']
+    sent_at = json['sent_at']
+    new_state = params['state']
 
     errors = []
 
@@ -98,7 +98,7 @@ class ApiController < ApplicationController
       errors << "The 'body' is empty"
     end
 
-    if direction == "request" && !attachments.nil?
+    if direction == 'request' && !attachments.nil?
       errors << "You cannot attach files to messages in the 'request' direction"
     end
 
@@ -107,11 +107,11 @@ class ApiController < ApplicationController
     end
 
     unless errors.empty?
-      render json: { "errors" => errors }, status: 500
+      render json: { 'errors' => errors }, status: 500
       return
     end
 
-    if direction == "request"
+    if direction == 'request'
       # In the 'request' direction, i.e. what we (Alaveteli) regard as outgoing
 
       outgoing_message = OutgoingMessage.new(
@@ -164,12 +164,12 @@ class ApiController < ApplicationController
       end
     end
     render json: {
-      'url' => make_url("request", @request.url_title)
+      'url' => make_url('request', @request.url_title)
     }
   end
 
   def update_state
-    new_state = params["state"]
+    new_state = params['state']
 
     if InfoRequest.allowed_incoming_states.include?(new_state)
       ActiveRecord::Base.transaction do
@@ -183,14 +183,14 @@ class ApiController < ApplicationController
       end
     else
       render json: {
-        "errors" => ["'#{new_state}' is not a valid request state" ]
+        'errors' => ["'#{new_state}' is not a valid request state" ]
       },
         status: 500
       return
     end
 
     render json: {
-      'url' => make_url("request", @request.url_title)
+      'url' => make_url('request', @request.url_title)
     }
   end
 
@@ -207,21 +207,21 @@ class ApiController < ApplicationController
 
     @events = InfoRequestEvent.where(event_type_clause).
       joins(:info_request).
-        where("public_body_id = ?", @public_body.id).
+        where('public_body_id = ?', @public_body.id).
           includes([{ info_request: :user }, :outgoing_message]).
             order(created_at: :desc)
 
     if since_date_str
       begin
-        since_date = Date.strptime(since_date_str, "%Y-%m-%d")
+        since_date = Date.strptime(since_date_str, '%Y-%m-%d')
       rescue ArgumentError
-        render json: { "errors" => [
+        render json: { 'errors' => [
           "Parameter since_date must be in format yyyy-mm-dd (not '#{since_date_str}')"
         ] },
           status: 500
         return
       end
-      @events = @events.where("info_request_events.created_at >= ?", since_date)
+      @events = @events.where('info_request_events.created_at >= ?', since_date)
     end
 
     # We take a "since" parameter that allows the client
@@ -230,18 +230,18 @@ class ApiController < ApplicationController
       begin
         event = InfoRequestEvent.find(since_event_id)
       rescue ActiveRecord::RecordNotFound
-        render json: { "errors" => [
+        render json: { 'errors' => [
           "Event ID #{since_event_id} not found"
         ] },
           status: 500
         return
       end
-      @events = @events.where("info_request_events.created_at > ?", event.created_at)
+      @events = @events.where('info_request_events.created_at > ?', event.created_at)
     end
 
-    if feed_type == "atom"
-      render template: "api/request_events", formats: [:atom], layout: false
-    elsif feed_type == "json"
+    if feed_type == 'atom'
+      render template: 'api/request_events', formats: [:atom], layout: false
+    elsif feed_type == 'json'
       @event_data = []
       @events.each do |json_event|
         request = json_event.info_request
@@ -278,21 +278,21 @@ class ApiController < ApplicationController
   def check_external_request
     @request = InfoRequest.find_by_id(params[:id])
     if @request.nil?
-      render json: { "errors" => ["Could not find request #{params[:id]}"] }, status: 404
+      render json: { 'errors' => ["Could not find request #{params[:id]}"] }, status: 404
     elsif !@request.is_external?
-      render json: { "errors" => ["Request #{params[:id]} cannot be updated using the API"] }, status: 403
+      render json: { 'errors' => ["Request #{params[:id]} cannot be updated using the API"] }, status: 403
     end
   end
 
   def check_request_ownership
     if @request.public_body_id != @public_body.id
-      render json: { "errors" => ["You do not own request #{params[:id]}"] }, status: 403
+      render json: { 'errors' => ["You do not own request #{params[:id]}"] }, status: 403
     end
   end
 
   private
 
   def make_url(*args)
-    "http://" + AlaveteliConfiguration.domain + "/" + args.join("/")
+    'http://' + AlaveteliConfiguration.domain + '/' + args.join('/')
   end
 end

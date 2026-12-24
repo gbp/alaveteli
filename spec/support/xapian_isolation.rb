@@ -14,7 +14,7 @@ module XapianIsolation
       super
     end
 
-    def writable_init(_suffix = "")
+    def writable_init(_suffix = '')
       XapianIsolation.guard_xapian_access!('writable_init')
       super
     end

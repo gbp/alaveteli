@@ -18,7 +18,7 @@ begin
   $acts_as_xapian_bindings_available = true
 
 rescue LoadError
-  STDERR.puts "acts_as_xapian: No Ruby bindings for Xapian installed"
+  STDERR.puts 'acts_as_xapian: No Ruby bindings for Xapian installed'
   $acts_as_xapian_bindings_available = false
 end
 
@@ -56,7 +56,7 @@ module ActsAsXapian
   # There used to be a problem with this module being loaded more than once.
   # Keep a check here, so we can tell if the problem recurs.
   if $acts_as_xapian_class_var_init
-    raise "The acts_as_xapian module has already been loaded"
+    raise 'The acts_as_xapian module has already been loaded'
   else
     $acts_as_xapian_class_var_init = true
   end
@@ -125,11 +125,11 @@ module ActsAsXapian
     # barf if we can't figure out the environment
     environment = (ENV['RAILS_ENV'] or Rails.env)
     unless environment
-      raise "Set RAILS_ENV, so acts_as_xapian can find the right Xapian database"
+      raise 'Set RAILS_ENV, so acts_as_xapian can find the right Xapian database'
     end
 
     # check for a config file
-    config_file = Rails.root.join("config","xapian.yml")
+    config_file = Rails.root.join('config','xapian.yml')
     @@config = YAML.load_file(config_file)[environment] if config_file.exist?
     @@config ||= {}
 
@@ -157,7 +157,7 @@ module ActsAsXapian
   # but db.reopen wasn't enough by itself, so just do everything it's easier.
   def self.readable_init
     unless ActsAsXapian.bindings_available
-      raise NoXapianRubyBindingsError, "Xapian Ruby bindings not installed"
+      raise NoXapianRubyBindingsError, 'Xapian Ruby bindings not installed'
     end
     if @@init_values.empty?
       raise "acts_as_xapian hasn't been called in any models"
@@ -202,9 +202,9 @@ module ActsAsXapian
     end
 
     @@stopper = Xapian::SimpleStopper.new
-    @@stopper.add("and")
-    @@stopper.add("of")
-    @@stopper.add("&")
+    @@stopper.add('and')
+    @@stopper.add('of')
+    @@stopper.add('&')
     @@query_parser.stopper = @@stopper
 
     @@terms_by_capital = {}
@@ -215,8 +215,8 @@ module ActsAsXapian
     @@init_values.each do |_classname, options|
       # go through the various field types, and tell query parser about them,
       # and error check them - i.e. check for consistency between models
-      @@query_parser.add_boolean_prefix("model", "M")
-      @@query_parser.add_boolean_prefix("modelid", "I")
+      @@query_parser.add_boolean_prefix('model', 'M')
+      @@query_parser.add_boolean_prefix('modelid', 'I')
       init_terms(options[:terms]) if options[:terms]
       init_values(options[:values]) if options[:values]
     end
@@ -260,15 +260,15 @@ module ActsAsXapian
   def self.init_terms(terms)
     terms.each do |_method, term_code, prefix|
       unless term_code.match(/^[A-Z]$/)
-        raise "Use a single capital letter for term code"
+        raise 'Use a single capital letter for term code'
       end
-      if term_code == "M" || term_code == "I"
-        raise "M and I are reserved for use as the model/id term"
+      if term_code == 'M' || term_code == 'I'
+        raise 'M and I are reserved for use as the model/id term'
       end
-      if prefix == "model" || prefix == "modelid"
-        raise "model and modelid are reserved for use as the model/id prefixes"
+      if prefix == 'model' || prefix == 'modelid'
+        raise 'model and modelid are reserved for use as the model/id prefixes'
       end
-      raise "Z is reserved for stemming terms" if term_code == "Z"
+      raise 'Z is reserved for stemming terms' if term_code == 'Z'
 
       if @@terms_by_capital.include?(term_code) && @@terms_by_capital[term_code] != prefix
         raise "Already have code '#{term_code}' in another model but with different prefix " \
@@ -283,9 +283,9 @@ module ActsAsXapian
     end
   end
 
-  def self.writable_init(suffix = "")
+  def self.writable_init(suffix = '')
     unless ActsAsXapian.bindings_available
-      raise NoXapianRubyBindingsError, "Xapian Ruby bindings not installed"
+      raise NoXapianRubyBindingsError, 'Xapian Ruby bindings not installed'
     end
     if @@init_values.empty?
       raise "acts_as_xapian hasn't been called in any models"
@@ -326,7 +326,7 @@ module ActsAsXapian
       self.runtime = 0.0
 
       ActsAsXapian.readable_init
-      raise "ActsAsXapian not initialized" if ActsAsXapian.db.nil?
+      raise 'ActsAsXapian not initialized' if ActsAsXapian.db.nil?
     end
 
     MSET_MAX_TRIES = 5
@@ -340,7 +340,7 @@ module ActsAsXapian
         offset = offset.to_i
         limit = options[:limit]
         unless limit
-          raise "please specify maximum number of results to return with parameter :limit"
+          raise 'please specify maximum number of results to return with parameter :limit'
         end
 
         limit = limit.to_i
@@ -450,7 +450,7 @@ module ActsAsXapian
 
       # Log time taken, excluding database lookups below which will be displayed separately by ActiveRecord
       if ActiveRecord::Base.logger
-        ActiveRecord::Base.logger.add(Logger::DEBUG, format("  Xapian query (%.5fs) %s", self.runtime, self.log_description))
+        ActiveRecord::Base.logger.add(Logger::DEBUG, format('  Xapian query (%.5fs) %s', self.runtime, self.log_description))
       end
 
       # Look up without too many SQL queries
@@ -509,7 +509,7 @@ module ActsAsXapian
       model_classes = [model_classes] if model_classes.class != Array
       model_classes.each do |model_class|
         if model_class.class != Class && model_class.class != String
-          raise "pass in the model class itself, or a string containing its name"
+          raise 'pass in the model class itself, or a string containing its name'
         end
 
         model_class = model_class.constantize if model_class.class == String
@@ -524,7 +524,7 @@ module ActsAsXapian
       self.query_string = query_string
 
       # Construct query which only finds things from specified models
-      model_query = Xapian::Query.new(Xapian::Query::OP_OR, model_classes.map { |mc| "M" + mc.to_s })
+      model_query = Xapian::Query.new(Xapian::Query::OP_OR, model_classes.map { |mc| 'M' + mc.to_s })
       if user_query.nil?
         user_query = ActsAsXapian.query_parser.parse_query(
           self.query_string,
@@ -581,7 +581,7 @@ module ActsAsXapian
 
     # Text for lines in log file
     def log_description
-      "Search: " + query_string
+      'Search: ' + query_string
     end
 
     private
@@ -608,7 +608,7 @@ module ActsAsXapian
         self.query_models = query_models
 
         # Find the documents by their unique term
-        input_models_query = Xapian::Query.new(Xapian::Query::OP_OR, query_models.map { |m| "I" + m.xapian_document_term })
+        input_models_query = Xapian::Query.new(Xapian::Query::OP_OR, query_models.map { |m| 'I' + m.xapian_document_term })
         ActsAsXapian.enquire.query = input_models_query
         matches = ActsAsXapian.enquire.mset(0, 100, 100) # TODO: so this whole method will only work with 100 docs
 
@@ -638,7 +638,7 @@ module ActsAsXapian
         combined_query = Xapian::Query.new(Xapian::Query::OP_AND_NOT, similar_query, input_models_query)
 
         # Restrain to model classes
-        model_query = Xapian::Query.new(Xapian::Query::OP_OR, model_classes.map { |mc| "M" + mc.to_s })
+        model_query = Xapian::Query.new(Xapian::Query::OP_OR, model_classes.map { |mc| 'M' + mc.to_s })
         self.query = Xapian::Query.new(Xapian::Query::OP_AND, model_query, combined_query)
       }
 
@@ -648,7 +648,7 @@ module ActsAsXapian
 
     # Text for lines in log file
     def log_description
-      "Similar: " + query_models.to_s
+      'Similar: ' + query_models.to_s
     end
   end
 
@@ -719,7 +719,7 @@ module ActsAsXapian
 
       if job_model && job_model_id
         msg += "\n\n"
-        msg += "You can do this in a rails console with " \
+        msg += 'You can do this in a rails console with ' \
                "`#{job_model}.find(#{job_model_id}).xapian_mark_needs_index`."
       end
 
@@ -752,7 +752,7 @@ module ActsAsXapian
 
     ActsAsXapian.writable_init
     # Abort if full rebuild is going on
-    new_path = ActsAsXapian.db_path + ".new"
+    new_path = ActsAsXapian.db_path + '.new'
     if File.exist?(new_path)
       raise "aborting incremental index update while full index rebuild happens; found existing #{new_path}"
     end
@@ -823,11 +823,11 @@ module ActsAsXapian
   end
 
   def self._is_xapian_chert_db(path)
-    File.exist?(File.join(path, "iamchert"))
+    File.exist?(File.join(path, 'iamchert'))
   end
 
   def self._is_xapian_glass_db(path)
-    File.exist?(File.join(path, "iamglass"))
+    File.exist?(File.join(path, 'iamglass'))
   end
 
   def self._is_xapian_db(path)
@@ -854,11 +854,11 @@ module ActsAsXapian
 
     update_existing = !(terms == true && values == true && texts == true)
     # Delete any existing .new database, and open a new one which is a copy of the current one
-    new_path = ActsAsXapian.db_path + ".new"
+    new_path = ActsAsXapian.db_path + '.new'
     old_path = ActsAsXapian.db_path
     if File.exist?(new_path)
       unless ActsAsXapian._is_xapian_db(new_path)
-        raise "found existing " + new_path + " which is not Xapian chert or glass database, please delete for me"
+        raise 'found existing ' + new_path + ' which is not Xapian chert or glass database, please delete for me'
       end
 
       FileUtils.rm_r(new_path)
@@ -870,7 +870,7 @@ module ActsAsXapian
     if safe_rebuild
       _destroy_and_rebuild_index_safely(model_classes, verbose, terms, values, texts)
     else
-      @@db_path = ActsAsXapian.db_path + ".new"
+      @@db_path = ActsAsXapian.db_path + '.new'
       ActsAsXapian.writable_init
       # Save time by running the indexing in one go and in-process
       model_classes.each do |model_class|
@@ -889,11 +889,11 @@ module ActsAsXapian
     end
 
     # Rename into place
-    temp_path = old_path + ".tmp"
+    temp_path = old_path + '.tmp'
     if File.exist?(temp_path)
       @@db_path = old_path
       unless ActsAsXapian._is_xapian_db(temp_path)
-        raise "temporary database found " + temp_path + " which is not Xapian chert or glass database, please delete for me"
+        raise 'temporary database found ' + temp_path + ' which is not Xapian chert or glass database, please delete for me'
       end
 
       FileUtils.rm_r(temp_path)
@@ -905,7 +905,7 @@ module ActsAsXapian
     if File.exist?(temp_path)
       unless ActsAsXapian._is_xapian_db(temp_path)
         @@db_path = old_path
-        raise "old database now at " + temp_path + " is not Xapian chert or glass database, please delete for me"
+        raise 'old database now at ' + temp_path + ' is not Xapian chert or glass database, please delete for me'
       end
       FileUtils.rm_r(temp_path)
     end
@@ -929,13 +929,13 @@ module ActsAsXapian
         pid = Process.fork # TODO: this will only work on Unix, tough
         if pid
           Process.waitpid(pid)
-          raise "batch fork child failed, exiting also" unless $CHILD_STATUS.success?
+          raise 'batch fork child failed, exiting also' unless $CHILD_STATUS.success?
           # database connection doesn't survive a fork, rebuild it
         else
           # fully reopen the database each time (with a new object)
           # (so doc ids and so on aren't preserved across the fork)
           ActiveRecord::Base.establish_connection
-          @@db_path = ActsAsXapian.db_path + ".new"
+          @@db_path = ActsAsXapian.db_path + '.new'
           ActsAsXapian.writable_init
           if verbose
             STDOUT.puts("ActsAsXapian.destroy_and_rebuild_index: New batch. #{model_class} from #{i} to #{i + batch_size} of #{model_class_count} pid #{Process.pid}")
@@ -965,11 +965,11 @@ module ActsAsXapian
   module InstanceMethods
     # Used internally
     def xapian_document_term
-      self.class.to_s + "-" + id.to_s
+      self.class.to_s + '-' + id.to_s
     end
 
     def xapian_value(field, type = nil, index_translations = false)
-      if index_translations && respond_to?("translations")
+      if index_translations && respond_to?('translations')
         if (type == :date) || (type == :boolean)
           value = single_xapian_value(field, type = type)
         else
@@ -984,7 +984,7 @@ module ActsAsXapian
             value = values.reject(&:nil?)
           else
             values = values.reject(&:nil?)
-            value = values.join(" ")
+            value = values.join(' ')
           end
         end
       else
@@ -998,11 +998,11 @@ module ActsAsXapian
       value = send(field.to_sym) || self[field]
       if type == :date
         if value.is_a?(Time)
-          value.utc.strftime("%Y%m%d")
+          value.utc.strftime('%Y%m%d')
         elsif value.is_a?(Date)
-          value.to_time.utc.strftime("%Y%m%d")
+          value.to_time.utc.strftime('%Y%m%d')
         else
-          raise "Only Time or Date types supported by acts_as_xapian for :date fields, got " + value.class.to_s
+          raise 'Only Time or Date types supported by acts_as_xapian for :date fields, got ' + value.class.to_s
         end
       elsif type == :boolean
         value ? true : false
@@ -1025,7 +1025,7 @@ module ActsAsXapian
         end
       end
 
-      existing_query = Xapian::Query.new("I" + xapian_document_term)
+      existing_query = Xapian::Query.new('I' + xapian_document_term)
       ActsAsXapian.enquire.query = existing_query
       match = ActsAsXapian.enquire.mset(0,1,1).matches[0]
 
@@ -1034,8 +1034,8 @@ module ActsAsXapian
       else
         doc = Xapian::Document.new
         doc.data = xapian_document_term
-        doc.add_term("M" + self.class.to_s)
-        doc.add_term("I" + doc.data)
+        doc.add_term('M' + self.class.to_s)
+        doc.add_term('I' + doc.data)
       end
       # work out what to index
       # 1. Which terms to index?  We allow the user to specify particular ones
@@ -1067,14 +1067,14 @@ module ActsAsXapian
       if drop_all_terms && texts
         # as an optimisation, if we're reindexing all of both, we remove everything
         doc.clear_terms
-        doc.add_term("M" + self.class.to_s)
-        doc.add_term("I" + doc.data)
+        doc.add_term('M' + self.class.to_s)
+        doc.add_term('I' + doc.data)
       else
         term_prefixes_to_index = terms_to_index.map { |x| x[1] }
         doc.terms.each do |existing_term|
           first_letter = existing_term.term[0...1]
-          unless "MI".include?(first_letter) # it's not one of the reserved value
-            if first_letter.match("^[A-Z]+") # it's a "value" (rather than indexed text)
+          unless 'MI'.include?(first_letter) # it's not one of the reserved value
+            if first_letter.match('^[A-Z]+') # it's a "value" (rather than indexed text)
               if term_prefixes_to_index.include?(first_letter) # it's a value that we've been asked to index
                 doc.remove_term(existing_term.term)
               end
@@ -1118,12 +1118,12 @@ module ActsAsXapian
         end
       end
 
-      ActsAsXapian.writable_db.replace_document("I" + doc.data, doc)
+      ActsAsXapian.writable_db.replace_document('I' + doc.data, doc)
     end
 
     # Delete record from the Xapian database
     def xapian_destroy
-      ActsAsXapian.writable_db.delete_document("I" + xapian_document_term)
+      ActsAsXapian.writable_db.delete_document('I' + xapian_document_term)
     end
 
     # Used to mark changes needed by batch indexer
@@ -1148,7 +1148,7 @@ module ActsAsXapian
       begin
         ActiveRecord::Base.transaction(requires_new: true) do
           ActsAsXapianJob.
-            where([ "model = ? and model_id = ?", model, model_id]).
+            where([ 'model = ? and model_id = ?', model, model_id]).
               delete_all
           xapian_before_create_job_hook(action, model, model_id)
           ActsAsXapianJob.create!(model: model,

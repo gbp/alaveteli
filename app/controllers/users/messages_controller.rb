@@ -130,7 +130,7 @@ class Users::MessagesController < UserController
 
     if block_spam_user_messages?
       flash.now[:error] = _("Sorry, we're currently unable to send your " \
-                            "message. Please try again later.")
+                            'message. Please try again later.')
       render action: 'contact'
       true
     end

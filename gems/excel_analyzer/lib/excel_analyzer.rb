@@ -1,7 +1,7 @@
-require "excel_analyzer/eml_analyzer"
-require "excel_analyzer/xls_analyzer"
-require "excel_analyzer/xlsx_analyzer"
-require "excel_analyzer/railtie" if defined?(Rails)
+require 'excel_analyzer/eml_analyzer'
+require 'excel_analyzer/xls_analyzer'
+require 'excel_analyzer/xlsx_analyzer'
+require 'excel_analyzer/railtie' if defined?(Rails)
 
 ##
 # This module provides functionality to analyze Excel files, particularly to

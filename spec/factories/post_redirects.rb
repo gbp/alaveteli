@@ -31,22 +31,22 @@ FactoryBot.define do
       post_params_yaml do
         public_body = FactoryBot.create(:public_body)
         {
-          "outgoing_message" => {
-            "body" => "Dear Ministry of Defence,\r\n\r\n" \
+          'outgoing_message' => {
+            'body' => "Dear Ministry of Defence,\r\n\r\n" \
                       "This is my test\r\n\r\n\r\n" \
                       "Yours faithfully,\r\n\r\n" \
-                      "Steve Day",
-            "what_doing"=>"normal_sort"
+                      'Steve Day',
+            'what_doing'=>'normal_sort'
           },
-          "info_request" => {
-            "title" => "Testing the post redirect to pro things",
-            "public_body_id" => public_body.id.to_s
+          'info_request' => {
+            'title' => 'Testing the post redirect to pro things',
+            'public_body_id' => public_body.id.to_s
           },
-          "submitted_new_request" => "1",
-          "preview" => "0",
-          "submit" => "Send request",
-          "controller" => "request",
-          "action" => "new"
+          'submitted_new_request' => '1',
+          'preview' => '0',
+          'submit' => 'Send request',
+          'controller' => 'request',
+          'action' => 'new'
         }.to_yaml
       end
     end

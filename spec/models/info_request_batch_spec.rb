@@ -20,13 +20,13 @@ RSpec.describe InfoRequestBatch do
 
   it { is_expected.to strip_attribute(:embargo_duration) }
 
-  context "when validating" do
+  context 'when validating' do
     let(:info_request_batch) { FactoryBot.build(:info_request_batch) }
 
     it 'should require a user' do
       info_request_batch.user = nil
       expect(info_request_batch.valid?).to be false
-      expect(info_request_batch.errors[:user]).to include("must exist")
+      expect(info_request_batch.errors[:user]).to include('must exist')
     end
 
     it 'should require a body' do
@@ -123,7 +123,7 @@ RSpec.describe InfoRequestBatch do
     end
   end
 
-  context "when finding an existing batch" do
+  context 'when finding an existing batch' do
     let(:first_body) { FactoryBot.create(:public_body) }
     let(:second_body) { FactoryBot.create(:public_body) }
     let(:info_request_batch) do
@@ -243,7 +243,7 @@ RSpec.describe InfoRequestBatch do
     end
   end
 
-  context "when creating a batch" do
+  context 'when creating a batch' do
     let(:first_public_body) { FactoryBot.create(:public_body) }
     let(:second_public_body) { FactoryBot.create(:public_body) }
     let(:info_request_batch) do
@@ -283,9 +283,9 @@ RSpec.describe InfoRequestBatch do
       )
     end
 
-    it "it imposes an alphabetical sort order on associated public bodies" do
+    it 'it imposes an alphabetical sort order on associated public bodies' do
       third_public_body = FactoryBot.create(:public_body,
-                                            name: "Another Body")
+                                            name: 'Another Body')
       batch = FactoryBot.create(
         :info_request_batch,
         public_bodies: [first_public_body,
@@ -311,7 +311,7 @@ RSpec.describe InfoRequestBatch do
       expect(batch.public_bodies).to match_array([public_body])
     end
 
-    context "when embargo_duration is set" do
+    context 'when embargo_duration is set' do
       it 'should set an embargo on each request' do
         info_request_batch.embargo_duration = '3_months'
         info_request_batch.create_batch!
@@ -320,13 +320,13 @@ RSpec.describe InfoRequestBatch do
             info_request.public_body == public_body
           end
           expect(request.embargo).not_to be_nil
-          expect(request.embargo.embargo_duration).to eq "3_months"
+          expect(request.embargo.embargo_duration).to eq '3_months'
         end
       end
     end
   end
 
-  context "when sending batches" do
+  context 'when sending batches' do
     let(:first_public_body) { FactoryBot.create(:public_body) }
     let(:second_public_body) { FactoryBot.create(:public_body) }
     let!(:info_request_batch) do
@@ -389,7 +389,7 @@ RSpec.describe InfoRequestBatch do
     end
   end
 
-  describe "#from_draft" do
+  describe '#from_draft' do
     let(:first_public_body) { FactoryBot.create(:public_body) }
     let(:second_public_body) { FactoryBot.create(:public_body) }
     let(:draft) do
@@ -398,7 +398,7 @@ RSpec.describe InfoRequestBatch do
         public_bodies: [first_public_body, second_public_body])
     end
 
-    it "copies across all of the attributes from the draft" do
+    it 'copies across all of the attributes from the draft' do
       batch = InfoRequestBatch.from_draft(draft)
       expect(batch.title).to eq draft.title
       expect(batch.body).to eq draft.body
@@ -426,16 +426,16 @@ RSpec.describe InfoRequestBatch do
     end
   end
 
-  describe "#example_request" do
+  describe '#example_request' do
     let(:first_public_body) { FactoryBot.create(:public_body) }
     let(:second_public_body) { FactoryBot.create(:public_body) }
 
-    context "when the batch has an embargo duration" do
+    context 'when the batch has an embargo duration' do
       let(:info_request_batch) do
         FactoryBot.create(
           :info_request_batch,
           public_bodies: [first_public_body, second_public_body],
-          embargo_duration: "3_months")
+          embargo_duration: '3_months')
       end
       let(:example) { info_request_batch.example_request }
 
@@ -443,24 +443,24 @@ RSpec.describe InfoRequestBatch do
         expect(example.persisted?).to be false
       end
 
-      it "copies the title from the batch into the request" do
+      it 'copies the title from the batch into the request' do
         expect(example.title).to eq info_request_batch.title
       end
 
-      it "fills out the salutation in the body with the public body name" do
+      it 'fills out the salutation in the body with the public body name' do
         info_request_batch.body = "Dear [Authority name],\n\nSome request"
         info_request_batch.save!
         expected_body = info_request_batch.body.gsub(
-          "[Authority name]",
+          '[Authority name]',
           info_request_batch.public_bodies.first.name)
         expect(example.outgoing_messages.first.body).to eq expected_body
       end
 
-      it "creates an example request for the first body in the batch" do
+      it 'creates an example request for the first body in the batch' do
         expect(example.public_body).to eq info_request_batch.public_bodies.first
       end
 
-      it "creates an example request with an embargo" do
+      it 'creates an example request with an embargo' do
         expect(example.embargo.embargo_duration).to eq '3_months'
         expect(example.embargo.persisted?).to be false
       end
@@ -478,20 +478,20 @@ RSpec.describe InfoRequestBatch do
         expect(example.persisted?).to be false
       end
 
-      it "copies the title from the batch into the request" do
+      it 'copies the title from the batch into the request' do
         expect(example.title).to eq info_request_batch.title
       end
 
-      it "fills out the salutation in the body with the public body name" do
+      it 'fills out the salutation in the body with the public body name' do
         info_request_batch.body = "Dear [Authority name],\n\nSome request"
         info_request_batch.save!
         expected_body = info_request_batch.body.gsub(
-          "[Authority name]",
+          '[Authority name]',
           info_request_batch.public_bodies.first.name)
         expect(example.outgoing_messages.first.body).to eq expected_body
       end
 
-      it "creates an example request for the first body in the batch" do
+      it 'creates an example request for the first body in the batch' do
         expect(example.public_body).to eq info_request_batch.public_bodies.first
       end
 
@@ -501,7 +501,7 @@ RSpec.describe InfoRequestBatch do
     end
   end
 
-  it_behaves_like "RequestSummaries"
+  it_behaves_like 'RequestSummaries'
 
   describe '#embargoed?' do
     subject { batch.embargoed? }
@@ -519,7 +519,7 @@ RSpec.describe InfoRequestBatch do
     end
   end
 
-  describe "#embargo_expiring?" do
+  describe '#embargo_expiring?' do
     let(:first_public_body) { FactoryBot.create(:public_body) }
     let(:second_public_body) { FactoryBot.create(:public_body) }
     let(:info_request_batch) do
@@ -533,14 +533,14 @@ RSpec.describe InfoRequestBatch do
       info_request_batch.create_batch!
     end
 
-    context "when requests have an embargoes which are expiring" do
+    context 'when requests have an embargoes which are expiring' do
       before do
         info_request_batch.info_requests.each do |request|
           FactoryBot.create(:expiring_embargo, info_request: request)
         end
       end
 
-      it "returns true" do
+      it 'returns true' do
         expect(info_request_batch.embargo_expiring?).to be true
       end
     end
@@ -552,13 +552,13 @@ RSpec.describe InfoRequestBatch do
         end
       end
 
-      it "returns false" do
+      it 'returns false' do
         expect(info_request_batch.embargo_expiring?).to be false
       end
     end
 
-    context "when no requests have embargoes" do
-      it "returns false" do
+    context 'when no requests have embargoes' do
+      it 'returns false' do
         expect(info_request_batch.embargo_expiring?).to be false
       end
     end
@@ -578,7 +578,7 @@ RSpec.describe InfoRequestBatch do
     end
   end
 
-  describe "#request_phases" do
+  describe '#request_phases' do
     let(:public_bodies) { FactoryBot.create_list(:public_body, 3) }
     let(:info_request_batch) do
       FactoryBot.create(:info_request_batch, public_bodies: public_bodies)
@@ -592,15 +592,15 @@ RSpec.describe InfoRequestBatch do
       info_request_batch.info_requests.first.set_described_state('successful')
     end
 
-    context "when there are requests" do
-      it "returns their phases" do
+    context 'when there are requests' do
+      it 'returns their phases' do
         expected = [:complete, :awaiting_response]
         expect(info_request_batch.request_phases).to match_array(expected)
       end
     end
   end
 
-  describe "#request_phases_summary" do
+  describe '#request_phases_summary' do
     let(:public_bodies) { FactoryBot.create_list(:public_body, 10) }
     let(:info_request_batch) do
       FactoryBot.create(:info_request_batch, public_bodies: public_bodies)
@@ -622,7 +622,7 @@ RSpec.describe InfoRequestBatch do
       requests.last.set_described_state('gone_postal')
     end
 
-    it "returns summarised counts of each request phase grouping" do
+    it 'returns summarised counts of each request phase grouping' do
       expected = {
         in_progress: {
           label: _('In progress'),
@@ -756,7 +756,7 @@ RSpec.describe InfoRequestBatch do
     end
   end
 
-  describe "#log_event" do
+  describe '#log_event' do
     let(:public_bodies) { FactoryBot.create_list(:public_body, 3) }
     let(:info_request_batch) do
       FactoryBot.create(:info_request_batch, public_bodies: public_bodies)

@@ -1,7 +1,7 @@
 require 'spec_helper'
 require 'integration/alaveteli_dsl'
 
-RSpec.describe "When administering the site" do
+RSpec.describe 'When administering the site' do
   let(:admin_user) { FactoryBot.create(:admin_user) }
   let(:bob_smith_user) { FactoryBot.create(:user, name: 'Bob Smith') }
   let(:robin_user) { FactoryBot.create(:user, name: 'Robin') }
@@ -11,7 +11,7 @@ RSpec.describe "When administering the site" do
     @admin = login(:admin_user)
   end
 
-  it "allows an admin to log in as another user" do
+  it 'allows an admin to log in as another user' do
     using_session(@admin) do
       visit admin_user_path bob_smith_user
       find_link('Log in as Bob Smith (also confirms their email)').click
@@ -28,7 +28,7 @@ RSpec.describe "When administering the site" do
     end
   end
 
-  it "allows redelivery of an incoming message to a closed request" do
+  it 'allows redelivery of an incoming message to a closed request' do
     # close request
     info_request = FactoryBot.create(:info_request_with_incoming)
     close_request(info_request)
@@ -41,7 +41,7 @@ RSpec.describe "When administering the site" do
     # it gets bounced to the holding pen
     receive_incoming_mail('incoming-request-plain.eml',
                           to: info_request.incoming_email,
-                          from: "frob@nowhere.com")
+                          from: 'frob@nowhere.com')
     expect(holding_pen_messages.length).to eq(1)
     new_message = holding_pen_messages.first
     expect(info_request.incoming_messages.length).to eq(1)
@@ -60,7 +60,7 @@ RSpec.describe "When administering the site" do
     expect(holding_pen_messages.length).to eq(0)
   end
 
-  it "allows redelivery of an incoming message to more than one request" do
+  it 'allows redelivery of an incoming message to more than one request' do
     # close request
     info_request = FactoryBot.create(:info_request_with_incoming)
     close_request(info_request)
@@ -76,7 +76,7 @@ RSpec.describe "When administering the site" do
     # it gets bounced to the holding pen
     receive_incoming_mail('incoming-request-plain.eml',
                           to: info_request.incoming_email,
-                          from: "frob@nowhere.com")
+                          from: 'frob@nowhere.com')
     expect(holding_pen_messages.length).to eq(1)
     new_message = holding_pen_messages.first
 
@@ -95,15 +95,15 @@ RSpec.describe "When administering the site" do
     expect(holding_pen_messages.length).to eq(0)
   end
 
-  describe "the debug page" do
-    it "should show the current user name" do
+  describe 'the debug page' do
+    it 'should show the current user name' do
       using_session(@admin) do
         visit admin_debug_index_path
-        expect(page).to have_content "joe_admin"
+        expect(page).to have_content 'joe_admin'
       end
     end
 
-    it "should show the current Alaveteli version" do
+    it 'should show the current Alaveteli version' do
       using_session(@admin) do
         visit admin_debug_index_path
         expect(page).to have_content ALAVETELI_VERSION
@@ -112,16 +112,16 @@ RSpec.describe "When administering the site" do
   end
 
   describe 'when administering the holding pen' do
-    it "shows a rejection reason for an incoming message from an invalid address" do
+    it 'shows a rejection reason for an incoming message from an invalid address' do
       info_request = FactoryBot.create(:info_request,
                                        allow_new_responses_from: 'authority_only',
                                        handle_rejected_responses: 'holding_pen')
       receive_incoming_mail('incoming-request-plain.eml',
                             to: info_request.incoming_email,
-                            from: "frob@nowhere.com")
+                            from: 'frob@nowhere.com')
       using_session(@admin) do
         visit admin_raw_email_path last_holding_pen_mail
-        expect(page).to have_content "Only the authority can reply to this request"
+        expect(page).to have_content 'Only the authority can reply to this request'
       end
     end
   end
@@ -140,7 +140,7 @@ RSpec.describe "When administering the site" do
 
         message = "Send \"#{authority_name}\" <#{authority_email}> " \
                   "this URL: #{url} - it will log them in and let " \
-                  "them upload a response to this request."
+                  'them upload a response to this request.'
 
         expect(page).to have_link(authority_email,
                                   href: "mailto:#{authority_email}")
@@ -151,7 +151,7 @@ RSpec.describe "When administering the site" do
   end
 
   describe 'hide and notify' do
-    let(:user) { FactoryBot.create(:user, name: "Awkward > Name") }
+    let(:user) { FactoryBot.create(:user, name: 'Awkward > Name') }
     let(:request) { FactoryBot.create(:info_request, user: user) }
 
     it 'sets the prominence of the request to requester_only' do

@@ -39,7 +39,7 @@ class ThemeReconciler
       reconcile_file(theme_file)
     rescue UserAbortError
       puts "\nReconciliation paused. Press Enter to continue with next file, " \
-           "or Ctrl+C to exit"
+           'or Ctrl+C to exit'
       $stdin.gets
     end
   ensure
@@ -51,8 +51,8 @@ class ThemeReconciler
   class UserAbortError < StandardError; end
 
   def detect_diff_command
-    nvim_exists, = Open3.capture2e("which nvim")
-    nvim_exists.empty? ? "vimdiff" : "nvim -d"
+    nvim_exists, = Open3.capture2e('which nvim')
+    nvim_exists.empty? ? 'vimdiff' : 'nvim -d'
   end
 
   def validate_ref(ref)
@@ -106,7 +106,7 @@ class ThemeReconciler
     core_file = File.join(@core_repo_path, core_relative_path)
     theme_file = File.join(@theme_repo_path, theme_relative_path)
 
-    placeholder = "Placeholder to be overridden by theme"
+    placeholder = 'Placeholder to be overridden by theme'
 
     # Skip if core file contains placeholder text
     if File.read(core_file).strip.include?(placeholder)
@@ -162,10 +162,10 @@ class ThemeReconciler
   end
 
   def apply_patch(theme_file, patch_content)
-    patch_file = File.join(@temp_dir, "changes.patch")
+    patch_file = File.join(@temp_dir, 'changes.patch')
     File.write(patch_file, patch_content)
 
-    _, status = Open3.capture2e("patch -f --no-backup-if-mismatch " \
+    _, status = Open3.capture2e('patch -f --no-backup-if-mismatch ' \
                                 "#{theme_file} #{patch_file}")
     status.success?
   end
@@ -180,7 +180,7 @@ class ThemeReconciler
       raise UserAbortError, "User aborted at #{theme_file}"
     end
 
-    puts "Please check the changes and make sure they are correct"
+    puts 'Please check the changes and make sure they are correct'
   end
 end
 
@@ -188,8 +188,8 @@ end
 if __FILE__ == $PROGRAM_NAME
   if ARGV.length != 2
     puts "Usage: #{$PROGRAM_NAME} refs theme_repo_path"
-    puts "  Run from the core repository directory"
-    puts "  refs: Git ref representing start point (or start..end range)"
+    puts '  Run from the core repository directory'
+    puts '  refs: Git ref representing start point (or start..end range)'
     exit 1
   end
 

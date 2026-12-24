@@ -1,7 +1,7 @@
 require 'spec_helper'
 
-RSpec.describe("notification_mailer/info_requests/messages/_overdue") do
-  let!(:public_body) { FactoryBot.create(:public_body, name: "One & Two") }
+RSpec.describe('notification_mailer/info_requests/messages/_overdue') do
+  let!(:public_body) { FactoryBot.create(:public_body, name: 'One & Two') }
   let!(:info_request) do
     FactoryBot.create(:overdue_request, public_body: public_body)
   end
@@ -13,7 +13,7 @@ RSpec.describe("notification_mailer/info_requests/messages/_overdue") do
                        info_request_event: info_request_event)
   end
   let(:template) do
-    "notification_mailer/info_requests/messages/overdue"
+    'notification_mailer/info_requests/messages/overdue'
   end
 
   before do
@@ -24,16 +24,16 @@ RSpec.describe("notification_mailer/info_requests/messages/_overdue") do
   end
 
   it "doesn't escape HTMLEntities in the public_body name" do
-    expect(response).to include("One & Two")
-    expect(response).not_to include("One &amp; Two")
+    expect(response).to include('One & Two')
+    expect(response).not_to include('One &amp; Two')
   end
 
   it "doesn't escape HTMLEntities in the law used" do
-    expect(response).to include("FOI & EIR")
-    expect(response).not_to include("FOI &amp; EIR")
+    expect(response).to include('FOI & EIR')
+    expect(response).not_to include('FOI &amp; EIR')
   end
 
-  it "prints a link for the request" do
+  it 'prints a link for the request' do
     target = respond_to_last_path(info_request)
     expected_url = signin_url(r: target)
     expect(response).to have_text(expected_url)

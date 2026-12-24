@@ -14,20 +14,20 @@ require 'spec_helper'
 RSpec.describe AlaveteliPro::EmbargoExtension do
   let(:embargo_extension) { FactoryBot.create(:embargo_extension) }
 
-  it "has an embargo" do
+  it 'has an embargo' do
     expect(embargo_extension.embargo).to be_a AlaveteliPro::Embargo
   end
 
-  it "has an extension_duration" do
+  it 'has an extension_duration' do
     expect(embargo_extension.extension_duration).to be_a String
   end
 
-  it "requires an embargo" do
+  it 'requires an embargo' do
     embargo_extension.embargo = nil
     expect(embargo_extension).not_to be_valid
   end
 
-  it "requires an extension duration" do
+  it 'requires an extension duration' do
     embargo_extension.extension_duration = nil
     expect(embargo_extension).not_to be_valid
   end
@@ -37,7 +37,7 @@ RSpec.describe AlaveteliPro::EmbargoExtension do
       embargo_extension.extension_duration = duration
       expect(embargo_extension).to be_valid
     end
-    embargo_extension.extension_duration = "not_in_list"
+    embargo_extension.extension_duration = 'not_in_list'
     expect(embargo_extension).not_to be_valid
   end
 end

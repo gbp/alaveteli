@@ -33,17 +33,17 @@ RSpec.describe HolidayImport do
   it 'validates that the source is either "feed" or "suggestions"' do
     holiday_import = HolidayImport.new(source: 'something')
     expect(holiday_import.valid?).to be false
-    expect(holiday_import.errors[:source]).to eq(["is not included in the list"])
+    expect(holiday_import.errors[:source]).to eq(['is not included in the list'])
   end
 
   it 'validates that all holidays create from attributes are valid' do
     holiday_import = HolidayImport.new(source: 'suggestions',
-                                       holidays_attributes: { "0" => { :description => '',
-                                                                        "day(1i)"=>"",
-                                                                        "day(2i)"=>"",
-                                                                        "day(3i)"=>"" } })
+                                       holidays_attributes: { '0' => { :description => '',
+                                                                        'day(1i)'=>'',
+                                                                        'day(2i)'=>'',
+                                                                        'day(3i)'=>'' } })
     expect(holiday_import.valid?).to be false
-    expect(holiday_import.errors[:base]).to eq(["These holidays could not be imported"])
+    expect(holiday_import.errors[:base]).to eq(['These holidays could not be imported'])
   end
 
   it 'validates that all holidays to import are valid' do

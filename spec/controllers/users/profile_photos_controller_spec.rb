@@ -6,7 +6,7 @@ RSpec.describe Users::ProfilePhotosController do
       before(:each) do
         @user = FactoryBot.create(:user, ban_text: 'Causing trouble')
         sign_in @user
-        @uploadedfile = fixture_file_upload("parrot.png")
+        @uploadedfile = fixture_file_upload('parrot.png')
 
         post :set_profile_photo, params: {
                                    id: @user.id,
@@ -28,14 +28,14 @@ RSpec.describe Users::ProfilePhotosController do
   end
 end
 
-RSpec.describe Users::ProfilePhotosController, "when using profile photos" do
+RSpec.describe Users::ProfilePhotosController, 'when using profile photos' do
   render_views
 
   before do
     @user = users(:bob_smith_user)
 
-    @uploadedfile = fixture_file_upload("parrot.png")
-    @uploadedfile_2 = fixture_file_upload("parrot.png")
+    @uploadedfile = fixture_file_upload('parrot.png')
+    @uploadedfile_2 = fixture_file_upload('parrot.png')
   end
 
   it "should not let you change profile photo if you're not logged in as the user" do
@@ -47,7 +47,7 @@ RSpec.describe Users::ProfilePhotosController, "when using profile photos" do
                              }
   end
 
-  it "should return a 404 not a 500 when a profile photo has not been set" do
+  it 'should return a 404 not a 500 when a profile photo has not been set' do
     expect(@user.profile_photo).to be_nil
     expect {
       get :get_profile_photo, params: { url_name: @user.url_name }
@@ -68,7 +68,7 @@ RSpec.describe Users::ProfilePhotosController, "when using profile photos" do
     expect(response).to redirect_to(
       controller: '/user',
       action: 'show',
-      url_name: "bob_smith"
+      url_name: 'bob_smith'
     )
     expect(flash[:notice]).to match(/Thank you for updating your profile photo/)
 
@@ -87,11 +87,11 @@ RSpec.describe Users::ProfilePhotosController, "when using profile photos" do
       post :set_profile_photo, params: { submitted_crop_profile_photo: 1 }
 
       expect(flash[:notice][:partial]).
-        to eq("users/profile_photos/update_profile_photo")
+        to eq('users/profile_photos/update_profile_photo')
     end
   end
 
-  it "should let you change profile photo twice" do
+  it 'should let you change profile photo twice' do
     expect(@user.profile_photo).to be_nil
     sign_in @user
 
@@ -104,7 +104,7 @@ RSpec.describe Users::ProfilePhotosController, "when using profile photos" do
     expect(response).to redirect_to(
       controller: '/user',
       action: 'show',
-      url_name: "bob_smith"
+      url_name: 'bob_smith'
     )
     expect(flash[:notice]).to match(/Thank you for updating your profile photo/)
 
@@ -117,7 +117,7 @@ RSpec.describe Users::ProfilePhotosController, "when using profile photos" do
     expect(response).to redirect_to(
       controller: '/user',
       action: 'show',
-      url_name: "bob_smith"
+      url_name: 'bob_smith'
     )
     expect(flash[:notice]).to match(/Thank you for updating your profile photo/)
 

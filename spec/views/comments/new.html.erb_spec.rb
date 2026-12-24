@@ -1,7 +1,7 @@
 require 'spec_helper'
 
-RSpec.describe "comments/new" do
-  context "when the request is embargoed" do
+RSpec.describe 'comments/new' do
+  context 'when the request is embargoed' do
     let(:info_request) { FactoryBot.create(:embargoed_request) }
     let(:comment) { info_request.comments.new }
     let(:track_thing) { TrackThing.create_track_for_request(info_request) }
@@ -14,21 +14,21 @@ RSpec.describe "comments/new" do
       render
     end
 
-    it "says the comment will be public when the embargo expires" do
-      expected_content = "When your request is made public on Alaveteli, any " \
-                         "annotations you add will also be public. However, " \
-                         "they are not sent to " \
+    it 'says the comment will be public when the embargo expires' do
+      expected_content = 'When your request is made public on Alaveteli, any ' \
+                         'annotations you add will also be public. However, ' \
+                         'they are not sent to ' \
                          "#{info_request.public_body.name}."
       expect(rendered).to have_content(expected_content)
     end
 
-    it "renders the professional comment suggestions" do
+    it 'renders the professional comment suggestions' do
       expect(view).
-        to render_template(partial: "alaveteli_pro/comments/_suggestions")
+        to render_template(partial: 'alaveteli_pro/comments/_suggestions')
     end
   end
 
-  context "when the request is not embargoed" do
+  context 'when the request is not embargoed' do
     let(:info_request) { FactoryBot.create(:info_request) }
     let(:comment) { info_request.comments.new }
     let(:track_thing) { TrackThing.create_track_for_request(info_request) }
@@ -41,14 +41,14 @@ RSpec.describe "comments/new" do
       render
     end
 
-    it "says the comment will be public" do
-      expected_content = "Annotations will be posted publicly here, and " \
+    it 'says the comment will be public' do
+      expected_content = 'Annotations will be posted publicly here, and ' \
                          "are not sent to #{info_request.public_body.name}."
       expect(rendered).to have_content(expected_content)
     end
 
-    it "renders the normal comment suggestions" do
-      expect(view).to render_template(partial: "comments/_suggestions")
+    it 'renders the normal comment suggestions' do
+      expect(view).to render_template(partial: 'comments/_suggestions')
     end
   end
 end

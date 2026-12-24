@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "notification_mailer/daily_summary" do
+RSpec.describe 'notification_mailer/daily_summary' do
   let(:notifications) { FactoryBot.create_list(:notification, 5) }
   let(:grouped_notifications) do
     notifications.group_by { |n| n.info_request_event.info_request }
@@ -11,7 +11,7 @@ RSpec.describe "notification_mailer/daily_summary" do
       and_return("l'Information")
   end
 
-  it "does not add HTMLEntities to the site name" do
+  it 'does not add HTMLEntities to the site name' do
     assign(:grouped_notifications, grouped_notifications)
     render
     expect(response).to match("the l'Information team")

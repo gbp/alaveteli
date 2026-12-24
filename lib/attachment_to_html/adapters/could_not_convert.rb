@@ -6,8 +6,8 @@ module AttachmentToHTML
       private
 
       def parse_body
-        "<p>Sorry, we were unable to convert this file to HTML. " \
-          "Please use the download link at the top right.</p>"
+        '<p>Sorry, we were unable to convert this file to HTML. ' \
+          'Please use the download link at the top right.</p>'
       end
     end
   end

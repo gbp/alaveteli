@@ -87,7 +87,7 @@ RSpec.describe PublicBodyHelper do
         FactoryBot.create(
           :category, :public_body,
           category_tag: "spec_#{i}",
-          description: i.even? ? "spec category #{i}" : ""
+          description: i.even? ? "spec category #{i}" : ''
         )
       end
       public_body = FactoryBot.create(

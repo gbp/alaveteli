@@ -4,7 +4,7 @@ class AlaveteliPro::PublicBodiesController < AlaveteliPro::BaseController
   skip_before_action :html_response
 
   def index
-    query = params[:query] || ""
+    query = params[:query] || ''
     search_results = typeahead_search(query, model: PublicBody,
                                       exclude_tags: %w[defunct not_apply])
     results = search_results.results

@@ -19,7 +19,7 @@ class OutgoingMessage
 
       def salutation(replacements = {})
         if replacements[:public_body_name]
-          _("Dear {{public_body_name}},", replacements)
+          _('Dear {{public_body_name}},', replacements)
         else
           self.class.placeholder_salutation
         end
@@ -34,7 +34,7 @@ class OutgoingMessage
       end
 
       def signoff(replacements = {})
-        _("Yours faithfully,", replacements)
+        _('Yours faithfully,', replacements)
       end
 
       private

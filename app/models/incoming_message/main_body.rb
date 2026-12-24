@@ -120,19 +120,19 @@ module IncomingMessage::MainBody
 
     # add a helpful link to email addresses and mobile numbers removed
     # by apply_masks
-    email_pattern = Regexp.escape(_("email address"))
-    mobile_pattern = Regexp.escape(_("mobile number"))
+    email_pattern = Regexp.escape(_('email address'))
+    mobile_pattern = Regexp.escape(_('mobile number'))
     text.gsub!(/\[(#{email_pattern}|#{mobile_pattern})\]/,
                '[<a href="/help/officers#mobiles">\1</a>]')
 
     if collapse_quoted_sections
       text =
-        text.gsub(/(\s*FOLDED_QUOTED_SECTION\s*)+/m, "FOLDED_QUOTED_SECTION")
+        text.gsub(/(\s*FOLDED_QUOTED_SECTION\s*)+/m, 'FOLDED_QUOTED_SECTION')
       text.strip!
 
       # if there is nothing but quoted stuff, then show the subject
-      if text == "FOLDED_QUOTED_SECTION"
-        text = "[Subject only] " + CGI.escapeHTML(safe_subject || '') + text
+      if text == 'FOLDED_QUOTED_SECTION'
+        text = '[Subject only] ' + CGI.escapeHTML(safe_subject || '') + text
       end
 
       # and display link for quoted stuff
@@ -172,9 +172,9 @@ module IncomingMessage::MainBody
   def get_body_for_quoting # rubocop:disable Naming/AccessorMethodName
     # Get the body text with emails and quoted sections removed
     text = get_main_body_text_folded.dup
-    text.gsub!("FOLDED_QUOTED_SECTION", " ")
+    text.gsub!('FOLDED_QUOTED_SECTION', ' ')
     text.strip!
-    raise "internal error" if text.nil?
+    raise 'internal error' if text.nil?
 
     text
   end
@@ -189,7 +189,7 @@ module IncomingMessage::MainBody
     # Strip the uudecode parts from main text
     # - this also effectively does a .dup as well, so text mods don't alter
     # original
-    text = text.split(/^begin.+^`\n^end\n/m).join(" ")
+    text = text.split(/^begin.+^`\n^end\n/m).join(' ')
 
     if text.size > 1_000_000 # 1 MB ish
       raise 'main body text more than 1 MB, need to implement clipping like ' \
@@ -216,7 +216,7 @@ module IncomingMessage::MainBody
   # Given a main text part, converts it to text
   def _convert_part_body_to_text(part)
     if part.nil?
-      text = "[ Email has no body, please see attachments ]"
+      text = '[ Email has no body, please see attachments ]'
     else
       # whatever kind of attachment it is, get the UTF-8 encoded text
       text = part.body_as_text.string
@@ -233,7 +233,7 @@ module IncomingMessage::MainBody
     # Add an annotation if the text had to be scrubbed
     if part && part.body_as_text.scrubbed?
       text += _("\n\n[ {{site_name}} note: The above text was badly " \
-                "encoded, and has had strange characters removed. ]",
+                'encoded, and has had strange characters removed. ]',
                 site_name: site_name)
     end
     # Fix DOS style linefeeds to Unix style ones (or other later regexps won't
@@ -243,6 +243,6 @@ module IncomingMessage::MainBody
     # Compress extra spaces down to save space, and to stop regular expressions
     # breaking in strange extreme cases. e.g. for
     # http://www.whatdotheyknow.com/request/spending_on_consultants
-    text.gsub(/ +/, " ")
+    text.gsub(/ +/, ' ')
   end
 end

@@ -10,8 +10,8 @@ module InfoRequest::MagicEmail
     def magic_email_for_id(prefix_part, id)
       magic_email = AlaveteliConfiguration.incoming_email_prefix
       magic_email += prefix_part + id.to_s
-      magic_email += "-" + InfoRequest.hash_from_id(id)
-      magic_email += "@" + AlaveteliConfiguration.incoming_email_domain
+      magic_email += '-' + InfoRequest.hash_from_id(id)
+      magic_email += '@' + AlaveteliConfiguration.incoming_email_domain
       magic_email
     end
 
@@ -83,7 +83,7 @@ module InfoRequest::MagicEmail
     def _clean_idhash(hash)
       return unless hash
 
-      hash.gsub(/l/, "1").gsub(/o/, "0")
+      hash.gsub(/l/, '1').gsub(/o/, '0')
     end
   end
 
@@ -91,13 +91,13 @@ module InfoRequest::MagicEmail
   # the format PREFIXrequest-ID-HASH@DOMAIN. Here ID is the id of the
   # FOI request, and HASH is a signature for that id.
   def incoming_email
-    magic_email("request-")
+    magic_email('request-')
   end
 
   # Called by incoming_email - and used to be called to generate separate
   # envelope from address until we abandoned it.
   def magic_email(prefix_part)
-    raise "id required to create a magic email" unless id
+    raise 'id required to create a magic email' unless id
 
     InfoRequest.magic_email_for_id(prefix_part, id)
   end

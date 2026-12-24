@@ -154,7 +154,7 @@ RSpec.describe PasswordChangesController do
 
       it 'warns the user of an invalid email format' do
         msg = "That doesn't look like a valid email address. Please check " \
-              "you have typed it correctly."
+              'you have typed it correctly.'
         post :create, params: {
           password_change_user: { email: 'invalid-email' }
         }
@@ -554,9 +554,9 @@ RSpec.describe PasswordChangesController do
           password_change_user: params
         }
 
-        msg = "Your password has been changed. " \
+        msg = 'Your password has been changed. ' \
               "You also have a new one time passcode which you'll " \
-              "need next time you want to change your password"
+              'need next time you want to change your password'
         expect(flash[:notice]).to eq(msg)
       end
 

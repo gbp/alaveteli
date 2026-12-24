@@ -40,7 +40,7 @@ RSpec.describe RequestClassification do
     end
 
     it 'applies a conditions param' do
-      league_table = RequestClassification.league_table(1, ["user_id = ?", @user_two])
+      league_table = RequestClassification.league_table(1, ['user_id = ?', @user_two])
       expect(league_table.length).to eq(1)
       expect(league_table.first.user_id).to eq(@user_two.id)
       expect(league_table.first.cnt).to eq(1)

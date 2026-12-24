@@ -1,12 +1,12 @@
 require 'spec_helper'
 
 RSpec.describe(
-  "notification_mailer/info_request_batches/messages/_response") do
-  let!(:public_body_1) { FactoryBot.create(:public_body, name: "One & Two") }
+  'notification_mailer/info_request_batches/messages/_response') do
+  let!(:public_body_1) { FactoryBot.create(:public_body, name: 'One & Two') }
   let!(:public_body_2) { FactoryBot.create(:public_body) }
   let!(:batch_request) do
     batch = FactoryBot.create(:info_request_batch,
-                              title: "Something & something else",
+                              title: 'Something & something else',
                               public_bodies: [public_body_1, public_body_2])
     batch.create_batch!
     batch
@@ -36,7 +36,7 @@ RSpec.describe(
     notifications
   end
   let(:template) do
-    "notification_mailer/info_request_batches/messages/response"
+    'notification_mailer/info_request_batches/messages/response'
   end
 
   before do
@@ -45,11 +45,11 @@ RSpec.describe(
   end
 
   it "doesn't escape HTMLEntities in public body names" do
-    expect(response).to include("One & Two")
-    expect(response).not_to include("One &amp; Two")
+    expect(response).to include('One & Two')
+    expect(response).not_to include('One &amp; Two')
   end
 
-  it "prints a link for each notification" do
+  it 'prints a link for each notification' do
     batch_notifications.each do |notification|
       info_request = notification.info_request_event.info_request
       public_body_name = info_request.public_body.name
@@ -60,21 +60,21 @@ RSpec.describe(
     end
   end
 
-  context "when there are multiple responses" do
-    it "prints pluralised messages" do
-      expect(response).to have_text("2 requests had new responses:")
-      expect(response).to have_text("You can see the responses with the " \
-                                    "following links:")
+  context 'when there are multiple responses' do
+    it 'prints pluralised messages' do
+      expect(response).to have_text('2 requests had new responses:')
+      expect(response).to have_text('You can see the responses with the ' \
+                                    'following links:')
     end
   end
 
   context "when there's just one response" do
-    it "prints singular messages" do
+    it 'prints singular messages' do
       response = render partial: template,
                         locals: { notifications: [batch_notifications.first] }
-      expect(response).to have_text("1 request had a new response:")
-      expect(response).to have_text("You can see the response with the " \
-                                    "following link:")
+      expect(response).to have_text('1 request had a new response:')
+      expect(response).to have_text('You can see the response with the ' \
+                                    'following link:')
     end
   end
 end

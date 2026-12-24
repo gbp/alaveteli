@@ -14,18 +14,18 @@ RSpec.describe AlaveteliFeatures::Helpers do
     AlaveteliFeatures.backend = old_backend
   end
 
-  describe "#feature_enabled?" do
-    it "should respond true when a feature is enabled" do
+  describe '#feature_enabled?' do
+    it 'should respond true when a feature is enabled' do
       AlaveteliFeatures.backend.enable(:test_feature)
       expect(instance.feature_enabled?(:test_feature)).to eq true
     end
 
-    it "should respond false when a feature is disabled" do
+    it 'should respond false when a feature is disabled' do
       AlaveteliFeatures.backend.disable(:test_feature)
       expect(instance.feature_enabled?(:test_feature)).to eq false
     end
 
-    it "should pass on other arguments to the backend" do
+    it 'should pass on other arguments to the backend' do
       user1 = MockUser.new(1)
 
       expect(AlaveteliFeatures.backend).to(

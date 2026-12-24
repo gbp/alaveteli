@@ -21,7 +21,7 @@ module OutgoingMessage::Erasable
   end
 
   def erase!(editor:, reason:)
-    raise ErasedError, "OutgoingMessage has already been erased" if erased?
+    raise ErasedError, 'OutgoingMessage has already been erased' if erased?
 
     transaction do
       update!(

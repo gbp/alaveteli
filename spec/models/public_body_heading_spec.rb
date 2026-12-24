@@ -23,7 +23,7 @@ RSpec.describe PublicBodyHeading do
       heading = FactoryBot.create(:public_body_heading)
       new_heading = PublicBodyHeading.new(name: heading.name)
       expect(new_heading).not_to be_valid
-      expect(new_heading.errors[:name]).to eq(["Name is already taken"])
+      expect(new_heading.errors[:name]).to eq(['Name is already taken'])
     end
 
     it 'should set a default display order based on the next available display order' do

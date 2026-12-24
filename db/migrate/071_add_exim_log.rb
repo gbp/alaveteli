@@ -20,9 +20,9 @@ class AddEximLog < ActiveRecord::Migration[4.2] # 2.1
     end
     add_index :exim_log_dones, :last_stat
 
-    if ActiveRecord::Base.connection.adapter_name == "PostgreSQL"
-      execute "ALTER TABLE exim_logs ADD CONSTRAINT fk_exim_log_info_request FOREIGN KEY (info_request_id) REFERENCES info_requests(id)"
-      execute "ALTER TABLE exim_logs ADD CONSTRAINT fk_exim_log_done FOREIGN KEY (exim_log_done_id) REFERENCES exim_log_dones(id)"
+    if ActiveRecord::Base.connection.adapter_name == 'PostgreSQL'
+      execute 'ALTER TABLE exim_logs ADD CONSTRAINT fk_exim_log_info_request FOREIGN KEY (info_request_id) REFERENCES info_requests(id)'
+      execute 'ALTER TABLE exim_logs ADD CONSTRAINT fk_exim_log_done FOREIGN KEY (exim_log_done_id) REFERENCES exim_log_dones(id)'
     end
   end
 

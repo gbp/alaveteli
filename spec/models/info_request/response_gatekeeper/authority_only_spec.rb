@@ -63,7 +63,7 @@ RSpec.describe InfoRequest::ResponseGatekeeper::AuthorityOnly do
         EOF
         mail = Mail.from_source(inbound_email)
         reason = "Only the authority can reply to this request, and I don't " \
-                 "recognise the address this reply was sent from"
+                 'recognise the address this reply was sent from'
         gatekeeper = described_class.new(FactoryBot.build(:info_request))
         gatekeeper.allow?(mail)
         expect(gatekeeper.reason).to eq(reason)

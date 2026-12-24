@@ -13,13 +13,13 @@ RSpec.describe AlaveteliPro::ToDoList::ExpiringEmbargo do
 
   describe '#description' do
     it 'gives a description for one expiring embargo' do
-       expect(@expiring_embargo.description).to eq "1 request will be made public this week."
+       expect(@expiring_embargo.description).to eq '1 request will be made public this week.'
     end
 
     it 'gives a description for multiple expiring embargoes' do
       embargo2 = FactoryBot.create(:expiring_embargo, user: user)
       AlaveteliPro::RequestSummary.create_or_update_from(embargo2.info_request)
-      expect(@expiring_embargo.description).to eq "2 requests will be made public this week."
+      expect(@expiring_embargo.description).to eq '2 requests will be made public this week.'
     end
   end
 

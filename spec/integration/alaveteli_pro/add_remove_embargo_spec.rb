@@ -6,7 +6,7 @@ RSpec.describe 'Adding/removing embargoes from requests', :xapian do
   let(:user) { FactoryBot.create(:user) }
   let!(:user_session) { login(user) }
 
-  describe "adding an embargo to a request" do
+  describe 'adding an embargo to a request' do
     let!(:info_request) do
       FactoryBot.create(:info_request, user: pro_user,
                                        title: 'My awesome request')
@@ -17,8 +17,8 @@ RSpec.describe 'Adding/removing embargoes from requests', :xapian do
 
       using_session(user_session) do
         visit frontpage_path
-        fill_in "navigation_search_button", with: 'awesome'
-        click_button "Search"
+        fill_in 'navigation_search_button', with: 'awesome'
+        click_button 'Search'
         expect(page).to have_content(info_request.title)
       end
 
@@ -29,8 +29,8 @@ RSpec.describe 'Adding/removing embargoes from requests', :xapian do
 
       using_session(user_session) do
         visit frontpage_path
-        fill_in "navigation_search_button", with: 'awesome'
-        click_button "Search"
+        fill_in 'navigation_search_button', with: 'awesome'
+        click_button 'Search'
         expect(page).not_to have_content(info_request.title)
       end
     end
@@ -49,8 +49,8 @@ RSpec.describe 'Adding/removing embargoes from requests', :xapian do
 
       using_session(user_session) do
         visit frontpage_path
-        fill_in "navigation_search_button", with: 'embargoed'
-        click_button "Search"
+        fill_in 'navigation_search_button', with: 'embargoed'
+        click_button 'Search'
         expect(page).not_to have_content(info_request.title)
       end
 
@@ -61,8 +61,8 @@ RSpec.describe 'Adding/removing embargoes from requests', :xapian do
 
       using_session(user_session) do
         visit frontpage_path
-        fill_in "navigation_search_button", with: 'embargoed'
-        click_button "Search"
+        fill_in 'navigation_search_button', with: 'embargoed'
+        click_button 'Search'
         expect(page).to have_content(info_request.title)
       end
     end

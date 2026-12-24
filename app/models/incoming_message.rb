@@ -92,18 +92,18 @@ class IncomingMessage < ApplicationRecord
 
   searchable(
     index: {
-      subject: "A",
+      subject: 'A',
       # get_body_for_indexing does not exactly match the censorship
       # applied on the public view.
       # We index the body of the email here instead of on FoiAttachment,
       # as most people think of it as part of the message rather than as
       # an attachment.
-      ".get_body_for_indexing": "A",
-      prominence_reason: "D"
+      ".get_body_for_indexing": 'A',
+      prominence_reason: 'D'
     },
     admin_index: {
-      from_email: "D",
-      ".main_body_text_uncensored_for_indexing": "A"
+      from_email: 'D',
+      ".main_body_text_uncensored_for_indexing": 'A'
     },
     root: :info_request
   )

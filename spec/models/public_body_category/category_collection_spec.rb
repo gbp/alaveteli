@@ -1,11 +1,11 @@
 require 'spec_helper'
 
 RSpec.describe PublicBodyCategory::CategoryCollection do
-  context "requesting data" do
+  context 'requesting data' do
     before do
-      data = [ "Local and regional",
-               [ "local_council", "Local councils", "a local council" ],
-               "Miscellaneous",
+      data = [ 'Local and regional',
+               [ 'local_council', 'Local councils', 'a local council' ],
+               'Miscellaneous',
                %w[other Miscellaneous miscellaneous] ]
       @categories = PublicBodyCategory::CategoryCollection.new
       data.each { |item| @categories << item }
@@ -21,10 +21,10 @@ RSpec.describe PublicBodyCategory::CategoryCollection do
       it 'should return a list of headings as plain strings, each followed by n tag specifications as
                 lists in the form:
                 ["tag_to_use_as_category", "Sub category title", "Instance description"]' do
-        expected_categories = ["Local and regional", ["local_council",
-                                                      "Local councils",
-                                                      "a local council"],
-                               "Miscellaneous", %w[other
+        expected_categories = ['Local and regional', ['local_council',
+                                                      'Local councils',
+                                                      'a local council'],
+                               'Miscellaneous', %w[other
                                                    Miscellaneous
                                                    miscellaneous]]
         expect(@categories.with_headings).to eq(expected_categories)
@@ -42,8 +42,8 @@ RSpec.describe PublicBodyCategory::CategoryCollection do
       it 'should return a list of tag specifications as lists in the form:
                 ["tag_to_use_as_category", "Sub category title", "Instance description"]' do
         expected_categories = [
-          ["local_council", "Local councils", "a local council"],
-          ["other", "Miscellaneous", "miscellaneous"]
+          ['local_council', 'Local councils', 'a local council'],
+          ['other', 'Miscellaneous', 'miscellaneous']
         ]
         expect(@categories.with_description).to eq(expected_categories)
       end
@@ -58,8 +58,8 @@ RSpec.describe PublicBodyCategory::CategoryCollection do
     describe 'when asked for categories by tag' do
       it 'should return a hash of categories keyed by tag' do
         expect(@categories.by_tag).to eq({
-          "local_council" => "Local councils",
-          "other" => "Miscellaneous"
+          'local_council' => 'Local councils',
+          'other' => 'Miscellaneous'
         })
       end
     end
@@ -67,8 +67,8 @@ RSpec.describe PublicBodyCategory::CategoryCollection do
     describe 'when asked for singular_by_tag' do
       it 'should return a hash of category descriptions keyed by tag' do
         expect(@categories.singular_by_tag).to eq({
-          "local_council" => "a local council",
-          "other" => "miscellaneous"
+          'local_council' => 'a local council',
+          'other' => 'miscellaneous'
         })
       end
     end

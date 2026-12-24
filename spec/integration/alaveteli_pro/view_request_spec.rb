@@ -2,7 +2,7 @@ require 'spec_helper'
 require 'integration/alaveteli_dsl'
 require 'support/shared_examples_for_viewing_requests'
 
-RSpec.describe "viewing requests in alaveteli_pro" do
+RSpec.describe 'viewing requests in alaveteli_pro' do
   let(:pro_user) { FactoryBot.create(:pro_user) }
   let(:info_request) { FactoryBot.create(:info_request, user: pro_user) }
   let!(:pro_user_session) { login(pro_user) }
@@ -21,28 +21,28 @@ RSpec.describe "viewing requests in alaveteli_pro" do
       it 'shows the privacy sidebar' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).to have_css("h2", text: "Privacy")
+          expect(page).to have_css('h2', text: 'Privacy')
         end
       end
 
       it 'does not show an embargo end date' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).not_to have_content "Private until"
+          expect(page).not_to have_content 'Private until'
         end
       end
 
       it 'does not prompt the user to publish their request' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).not_to have_content "Publish request"
+          expect(page).not_to have_content 'Publish request'
         end
       end
 
       it 'shows the option to add an embargo' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).to have_content "Keep private for"
+          expect(page).to have_content 'Keep private for'
         end
       end
 
@@ -54,14 +54,14 @@ RSpec.describe "viewing requests in alaveteli_pro" do
         it 'does not show the privacy sidebar' do
           using_pro_session(pro_user_session) do
             browse_pro_request(info_request.url_title)
-            expect(page).not_to have_css("h2", text: "Privacy")
+            expect(page).not_to have_css('h2', text: 'Privacy')
           end
         end
 
         it 'does not show the option to add an embargo' do
           using_pro_session(pro_user_session) do
             browse_pro_request(info_request.url_title)
-            expect(page).not_to have_content "Keep private for"
+            expect(page).not_to have_content 'Keep private for'
           end
         end
       end
@@ -75,21 +75,21 @@ RSpec.describe "viewing requests in alaveteli_pro" do
       it 'shows the privacy sidebar' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).to have_css("h2", text: "Privacy")
+          expect(page).to have_css('h2', text: 'Privacy')
         end
       end
 
       it 'does not show the option to add an embargo' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).not_to have_content "Keep private for"
+          expect(page).not_to have_content 'Keep private for'
         end
       end
 
       it 'does not allow the user to link to individual messages' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).not_to have_content("Link to this")
+          expect(page).not_to have_content('Link to this')
         end
       end
 
@@ -116,16 +116,16 @@ RSpec.describe "viewing requests in alaveteli_pro" do
             browse_pro_request(info_request.url_title)
             old_publish_at = embargo.publish_at
             expect(page).
-              to have_content("This request is private until " \
+              to have_content('This request is private until ' \
                               "#{old_publish_at.strftime('%-d %B %Y')}")
-            select "3 Months", from: "Keep private for a further:"
-            within ".update-embargo" do
-              click_button("Update")
+            select '3 Months', from: 'Keep private for a further:'
+            within '.update-embargo' do
+              click_button('Update')
             end
             expected = old_publish_at + AlaveteliPro::Embargo::THREE_MONTHS
             expect(embargo.reload.publish_at).to eq(expected)
             expect(page).
-              to have_content("This request is private until " \
+              to have_content('This request is private until ' \
                               "#{expected.strftime('%-d %B %Y')}")
           end
         end
@@ -139,7 +139,7 @@ RSpec.describe "viewing requests in alaveteli_pro" do
             using_pro_session(pro_user_session) do
               browse_pro_request(info_request.url_title)
               expect(page).
-                to have_content("This request is private until " \
+                to have_content('This request is private until ' \
                                 "#{embargo.publish_at.strftime('%-d %B %Y')}")
               expect(page).not_to have_content('Keep private for a further:')
             end
@@ -153,7 +153,7 @@ RSpec.describe "viewing requests in alaveteli_pro" do
             browse_pro_request(info_request.url_title)
             expect(page).not_to have_content('Keep private for a further:')
             expect(page).
-              to have_content("This request is private until " \
+              to have_content('This request is private until ' \
                               "#{embargo.publish_at.strftime('%-d %B %Y')}")
           end
         end
@@ -164,8 +164,8 @@ RSpec.describe "viewing requests in alaveteli_pro" do
                                       embargo.calculate_expiring_notification_at
             browse_pro_request(info_request.url_title)
             expect(page).
-              to have_content("You will be able to extend this privacy " \
-                              "period from " \
+              to have_content('You will be able to extend this privacy ' \
+                              'period from ' \
                               "#{expiring_notification.strftime('%-d %B %Y')}")
           end
         end
@@ -183,7 +183,7 @@ RSpec.describe "viewing requests in alaveteli_pro" do
                                             strftime('%-d %B %Y')
               browse_pro_request(info_request.url_title)
               expect(page).
-                to_not have_content("You will be able to extend this privacy " \
+                to_not have_content('You will be able to extend this privacy ' \
                                     "period from #{expiring_notification}")
             end
           end

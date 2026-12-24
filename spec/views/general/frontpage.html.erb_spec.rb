@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "general/frontpage" do
+RSpec.describe 'general/frontpage' do
   before do
     @pb = mock_model(PublicBody,
       name: 'Test Quango',
@@ -31,18 +31,18 @@ RSpec.describe "general/frontpage" do
     assign(:recent_requests, [])
   end
 
-  it "should be successful" do
+  it 'should be successful' do
     render
     expect(controller.response).to be_successful
   end
 
   it "should show the body's name" do
     render
-    expect(response).to have_css('a', text: "Test Quango")
+    expect(response).to have_css('a', text: 'Test Quango')
   end
 
-  it "should show total number visible of requests" do
+  it 'should show total number visible of requests' do
     render
-    expect(response).to match "3 requests"
+    expect(response).to match '3 requests'
   end
 end

@@ -60,10 +60,10 @@ RSpec.describe AlaveteliPro::EmbargoesController do
       end
     end
 
-    context "when the user is not allowed to update the embargo" do
+    context 'when the user is not allowed to update the embargo' do
       let(:other_user) { FactoryBot.create(:pro_user) }
 
-      it "raises a CanCan::AccessDenied error" do
+      it 'raises a CanCan::AccessDenied error' do
         expect do
           with_feature_enabled(:alaveteli_pro) do
             sign_in other_user
@@ -78,7 +78,7 @@ RSpec.describe AlaveteliPro::EmbargoesController do
       end
     end
 
-    context "when the info_request is part of a batch request" do
+    context 'when the info_request is part of a batch request' do
       let(:info_request_batch) { FactoryBot.create(:info_request_batch) }
 
       before do
@@ -86,7 +86,7 @@ RSpec.describe AlaveteliPro::EmbargoesController do
         info_request.save!
       end
 
-      it "raises a CanCan::AccessDenied error" do
+      it 'raises a CanCan::AccessDenied error' do
         expect do
           with_feature_enabled(:alaveteli_pro) do
             sign_in pro_user
@@ -102,9 +102,9 @@ RSpec.describe AlaveteliPro::EmbargoesController do
     end
   end
 
-  describe "#destroy" do
-    context "when the user is allowed to remove the embargo" do
-      context "because they are the owner" do
+  describe '#destroy' do
+    context 'when the user is allowed to remove the embargo' do
+      context 'because they are the owner' do
         before do
           with_feature_enabled(:alaveteli_pro) do
             sign_in pro_user
@@ -112,7 +112,7 @@ RSpec.describe AlaveteliPro::EmbargoesController do
           end
         end
 
-        it "destroys the embargo" do
+        it 'destroys the embargo' do
           expect { AlaveteliPro::Embargo.find(embargo.id) }.
             to raise_error(ActiveRecord::RecordNotFound)
         end
@@ -134,7 +134,7 @@ RSpec.describe AlaveteliPro::EmbargoesController do
         end
       end
 
-      context "because they are an admin" do
+      context 'because they are an admin' do
         before do
           with_feature_enabled(:alaveteli_pro) do
             sign_in admin
@@ -142,7 +142,7 @@ RSpec.describe AlaveteliPro::EmbargoesController do
           end
         end
 
-        it "destroys the embargo" do
+        it 'destroys the embargo' do
           expect(admin.is_pro_admin?).to be true
           expect { AlaveteliPro::Embargo.find(embargo.id) }.
             to raise_error(ActiveRecord::RecordNotFound)
@@ -155,10 +155,10 @@ RSpec.describe AlaveteliPro::EmbargoesController do
       end
     end
 
-    context "when the user is not allowed to update the embargo" do
+    context 'when the user is not allowed to update the embargo' do
       let(:other_user) { FactoryBot.create(:pro_user) }
 
-      it "raises a CanCan::AccessDenied error" do
+      it 'raises a CanCan::AccessDenied error' do
         expect do
           with_feature_enabled(:alaveteli_pro) do
             sign_in other_user
@@ -168,7 +168,7 @@ RSpec.describe AlaveteliPro::EmbargoesController do
       end
     end
 
-    context "when the info_request is part of a batch request" do
+    context 'when the info_request is part of a batch request' do
       let(:info_request_batch) { FactoryBot.create(:info_request_batch) }
 
       before do
@@ -176,7 +176,7 @@ RSpec.describe AlaveteliPro::EmbargoesController do
         info_request.save!
       end
 
-      it "raises a PermissionDenied error" do
+      it 'raises a PermissionDenied error' do
         expect do
           with_feature_enabled(:alaveteli_pro) do
             sign_in pro_user
@@ -187,19 +187,19 @@ RSpec.describe AlaveteliPro::EmbargoesController do
     end
   end
 
-  describe "#destroy_batch" do
+  describe '#destroy_batch' do
     let(:info_request_batch) do
       batch = FactoryBot.create(
         :info_request_batch,
-        embargo_duration: "3_months",
+        embargo_duration: '3_months',
         user: pro_user,
         public_bodies: FactoryBot.create_list(:public_body, 2))
       batch.create_batch!
       batch
     end
 
-    context "when the user is allowed to update the batch" do
-      context "because they are the owner" do
+    context 'when the user is allowed to update the batch' do
+      context 'because they are the owner' do
         before do
           with_feature_enabled(:alaveteli_pro) do
             sign_in pro_user
@@ -209,13 +209,13 @@ RSpec.describe AlaveteliPro::EmbargoesController do
           end
         end
 
-        it "destroys all the embargoes" do
+        it 'destroys all the embargoes' do
           info_request_batch.info_requests.each do |info_request|
             expect(info_request.reload.embargo).to be_nil
           end
         end
 
-        it "sets embargo_duration to nil on the batch" do
+        it 'sets embargo_duration to nil on the batch' do
           expect(info_request_batch.reload.embargo_duration).to be_nil
         end
 
@@ -226,19 +226,19 @@ RSpec.describe AlaveteliPro::EmbargoesController do
           end
         end
 
-        it "shows a flash message" do
-          expected_message = "Your requests are now public!"
+        it 'shows a flash message' do
+          expected_message = 'Your requests are now public!'
           expect(flash[:notice]).to eq expected_message
         end
 
-        it "redirects to the batch request page" do
+        it 'redirects to the batch request page' do
           expected_path = show_alaveteli_pro_batch_request_path(
             info_request_batch)
           expect(response).to redirect_to(expected_path)
         end
       end
 
-      context "because they are an admin" do
+      context 'because they are an admin' do
         before do
           with_feature_enabled(:alaveteli_pro) do
             sign_in admin
@@ -248,13 +248,13 @@ RSpec.describe AlaveteliPro::EmbargoesController do
           end
         end
 
-        it "destroys all the embargoes" do
+        it 'destroys all the embargoes' do
           info_request_batch.info_requests.each do |info_request|
             expect(info_request.reload.embargo).to be_nil
           end
         end
 
-        it "sets embargo_duration to nil on the batch" do
+        it 'sets embargo_duration to nil on the batch' do
           expect(info_request_batch.reload.embargo_duration).to be_nil
         end
 
@@ -265,12 +265,12 @@ RSpec.describe AlaveteliPro::EmbargoesController do
           end
         end
 
-        it "shows a flash message" do
-          expected_message = "Your requests are now public!"
+        it 'shows a flash message' do
+          expected_message = 'Your requests are now public!'
           expect(flash[:notice]).to eq expected_message
         end
 
-        it "redirects to the batch request page" do
+        it 'redirects to the batch request page' do
           expected_path = show_alaveteli_pro_batch_request_path(
             info_request_batch)
           expect(response).to redirect_to(expected_path)
@@ -278,10 +278,10 @@ RSpec.describe AlaveteliPro::EmbargoesController do
       end
     end
 
-    context "when the user is not allowed to update the batch" do
+    context 'when the user is not allowed to update the batch' do
       let(:other_user) { FactoryBot.create(:pro_user) }
 
-      it "raises a CanCan::AccessDenied error" do
+      it 'raises a CanCan::AccessDenied error' do
         expect do
           with_feature_enabled(:alaveteli_pro) do
             sign_in other_user
@@ -293,7 +293,7 @@ RSpec.describe AlaveteliPro::EmbargoesController do
       end
     end
 
-    context "when an info_request_id is supplied" do
+    context 'when an info_request_id is supplied' do
       before do
         with_feature_enabled(:alaveteli_pro) do
           sign_in admin
@@ -305,7 +305,7 @@ RSpec.describe AlaveteliPro::EmbargoesController do
         end
       end
 
-      it "redirects to that request, not the batch" do
+      it 'redirects to that request, not the batch' do
         expected_path = show_request_path(
             url_title: info_request_batch.info_requests.first.url_title)
         expect(response).to redirect_to(expected_path)

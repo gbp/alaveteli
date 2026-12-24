@@ -16,7 +16,7 @@ RSpec.describe TranslatableParams do
           en: {
             locale: 'en',
             name: 'Other name',
-            bad: "value"
+            bad: 'value'
           }
         }
       }
@@ -86,7 +86,7 @@ RSpec.describe TranslatableParams::WhitelistedParams do
           en: {
             locale: 'en',
             name: 'Other name',
-            bad: "value"
+            bad: 'value'
           }
         }
       }

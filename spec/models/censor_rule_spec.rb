@@ -376,14 +376,14 @@ RSpec.describe CensorRule do
       rule = FactoryBot.build(:censor_rule, text: 'sécret')
       text = 'Some sécret text'
       text.force_encoding('UTF-8')
-      expect(rule.apply_to_binary(text)).to eq("Some xxxxxxx text")
+      expect(rule.apply_to_binary(text)).to eq('Some xxxxxxx text')
     end
 
     it 'handles a UTF-8 rule and ASCII-8BIT text' do
       rule = FactoryBot.build(:censor_rule, text: 'sécret')
       text = 'Some sécret text'
       text.force_encoding('ASCII-8BIT')
-      expect(rule.apply_to_binary(text)).to eq("Some xxxxxxx text")
+      expect(rule.apply_to_binary(text)).to eq('Some xxxxxxx text')
     end
 
     it "replaces the regexp with the same number of 'x' characters as the text
@@ -699,9 +699,9 @@ RSpec.describe 'when validating rules' do
 
     describe 'if a regexp error is produced' do
       it 'should add an error message to the text field with the regexp error message' do
-        allow(Regexp).to receive(:new).and_raise(RegexpError.new("very bad regexp"))
+        allow(Regexp).to receive(:new).and_raise(RegexpError.new('very bad regexp'))
         expect(@censor_rule.valid?).to eq(false)
-        expect(@censor_rule.errors[:text]).to eq(["very bad regexp"])
+        expect(@censor_rule.errors[:text]).to eq(['very bad regexp'])
       end
     end
 

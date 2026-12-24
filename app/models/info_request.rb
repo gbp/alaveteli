@@ -93,7 +93,7 @@ class InfoRequest < ApplicationRecord
              inverse_of: :info_requests,
              optional: true
 
-  validates_presence_of :public_body, message: N_("Please select an authority")
+  validates_presence_of :public_body, message: N_('Please select an authority')
 
   has_many :info_request_events,
            -> { order(:created_at, :id) },
@@ -218,13 +218,13 @@ class InfoRequest < ApplicationRecord
   after_destroy :notify_associations, :update_counter_cache
 
   searchable index: {
-               "title": "A",
-               "url_title": "B"
+               "title": 'A',
+               "url_title": 'B'
              },
              admin_index: {
-               "external_user_name": "A",
-               "external_url": "A",
-               "prominence_reason": "D"
+               "external_user_name": 'A',
+               "external_url": 'A',
+               "prominence_reason": 'D'
              }
 
   # Subset of states accepted via the API
@@ -330,7 +330,7 @@ class InfoRequest < ApplicationRecord
   end
 
   def self.download_zip_dir
-    File.join(Rails.root, "cache", "zips", Rails.env)
+    File.join(Rails.root, 'cache', 'zips', Rails.env)
   end
 
   def self.reject_incoming_at_mta(options)
@@ -474,12 +474,12 @@ class InfoRequest < ApplicationRecord
 
   # Possible reasons that a request could be reported for administrator attention
   def report_reasons
-    [_("Contains defamatory material"),
-     _("Not a valid request"),
-     _("Request for personal information"),
-     _("Contains personal information"),
-     _("Vexatious"),
-     _("Other")]
+    [_('Contains defamatory material'),
+     _('Not a valid request'),
+     _('Request for personal information'),
+     _('Contains personal information'),
+     _('Vexatious'),
+     _('Other')]
   end
 
   # Public: Overrides the ActiveRecord attribute accessor
@@ -520,10 +520,10 @@ class InfoRequest < ApplicationRecord
     # allows a request to be created by a non-logged-in user.
     if user_id
       unless external_user_name.nil?
-        errors.add(:external_user_name, "must be null for an internal request")
+        errors.add(:external_user_name, 'must be null for an internal request')
       end
       unless external_url.nil?
-        errors.add(:external_url, "must be null for an internal request")
+        errors.add(:external_url, 'must be null for an internal request')
       end
     end
   end
@@ -557,18 +557,18 @@ class InfoRequest < ApplicationRecord
   def user_name_slug
     if is_external?
       if external_user_name.nil?
-        fake_slug = "anonymous"
+        fake_slug = 'anonymous'
       else
         fake_slug = MySociety::Format.simplify_url_part(external_user_name, 'external_user', 32)
       end
-      (public_body.url_name || "") + "_" + fake_slug
+      (public_body.url_name || '') + '_' + fake_slug
     else
       user.url_name
     end
   end
 
   def user_json_for_api
-    is_external? ? { name: user_name || _("Anonymous user") } : user.json_for_api
+    is_external? ? { name: user_name || _('Anonymous user') } : user.json_for_api
   end
 
   @@custom_states_loaded = false
@@ -783,7 +783,7 @@ class InfoRequest < ApplicationRecord
 
     info_request_events.
       where.not(described_state: states).
-      where("id < ?", last_report_event.id).
+      where('id < ?', last_report_event.id).
       reverse.
       first
   end
@@ -812,7 +812,7 @@ class InfoRequest < ApplicationRecord
   # change status, including for last event for later historical purposes
   # described_state should always indicate the current state of the request, as described
   # by the request owner (or, in some other cases an admin or other user)
-  def set_described_state(new_state, set_by = nil, message = "")
+  def set_described_state(new_state, set_by = nil, message = '')
     old_described_state = described_state
     ActiveRecord::Base.transaction do
       self.awaiting_description = false
@@ -852,12 +852,12 @@ class InfoRequest < ApplicationRecord
 
   def base_calculate_status
     return 'waiting_classification' if awaiting_description
-    return described_state unless described_state == "waiting_response"
+    return described_state unless described_state == 'waiting_response'
     # Compare by date, so only overdue on next day, not if 1 second late
     return 'waiting_response_very_overdue' if
-    Time.zone.now.strftime("%Y-%m-%d") > date_very_overdue_after.strftime("%Y-%m-%d")
+    Time.zone.now.strftime('%Y-%m-%d') > date_very_overdue_after.strftime('%Y-%m-%d')
     return 'waiting_response_overdue' if
-    Time.zone.now.strftime("%Y-%m-%d") > date_response_required_by.strftime("%Y-%m-%d")
+    Time.zone.now.strftime('%Y-%m-%d') > date_response_required_by.strftime('%Y-%m-%d')
 
     'waiting_response'
   end
@@ -930,7 +930,7 @@ class InfoRequest < ApplicationRecord
     end
 
     if last_sent.nil?
-      raise "internal error, last_event_forming_initial_request gets nil for " \
+      raise 'internal error, last_event_forming_initial_request gets nil for ' \
             "request #{ id } outgoing messages count " \
             "#{ outgoing_messages.size } all events: " \
             "#{ info_request_events.to_yaml }"
@@ -1067,7 +1067,7 @@ class InfoRequest < ApplicationRecord
   def recipient_name_and_email
     # TRANSLATORS: Please don't use double quotes (") in this translation
     # or it will break the site's ability to send emails to authorities!
-    recipient_name = _("{{law_used_short}} requests at {{public_body}}",
+    recipient_name = _('{{law_used_short}} requests at {{public_body}}',
                        law_used_short: legislation,
                        public_body: public_body.short_or_long_name)
 
@@ -1169,7 +1169,7 @@ class InfoRequest < ApplicationRecord
   def foi_fragment_cache_directories
     # return stub path so admin can expire it
     directories = []
-    path = File.join("request", request_dirs)
+    path = File.join('request', request_dirs)
     foi_cache_path = File.expand_path(File.join(Rails.root, 'cache', 'views'))
     directories << File.join(foi_cache_path, path)
     AlaveteliLocalization.available_locales.each do |locale|
@@ -1181,11 +1181,11 @@ class InfoRequest < ApplicationRecord
 
   def is_followupable?(incoming_message)
     if is_external?
-      @followup_bad_reason = "external"
+      @followup_bad_reason = 'external'
       false
     elsif !OutgoingMailer.is_followupable?(self, incoming_message)
       @followup_bad_reason = if public_body.is_requestable?
-        "unexpected followupable inconsistency"
+        'unexpected followupable inconsistency'
       else
         public_body.not_requestable_reason
       end
@@ -1218,7 +1218,7 @@ class InfoRequest < ApplicationRecord
   end
 
   def download_zip_dir
-    File.join(InfoRequest.download_zip_dir, "download", request_dirs)
+    File.join(InfoRequest.download_zip_dir, 'download', request_dirs)
   end
 
   def make_zip_cache_path(user)
@@ -1227,7 +1227,7 @@ class InfoRequest < ApplicationRecord
     # requester_only messages. We name it appropriately, so that every user
     # with the right permissions gets a file with only the right things in.
     cache_file_dir = File.join(InfoRequest.download_zip_dir,
-                               "download",
+                               'download',
                                request_dirs,
                                last_update_hash)
     cache_file_suffix = zip_cache_file_suffix(user)
@@ -1237,18 +1237,18 @@ class InfoRequest < ApplicationRecord
   def zip_cache_file_suffix(user)
     # Simple short circuit for requests where everything is public
     if all_correspondence_is_public?
-      ""
+      ''
     # If the user can view hidden things, they can view anything, so no need
     # to go any further
     elsif user&.view_hidden?
-      "_hidden"
+      '_hidden'
     # If the user can't view hidden things, but owns the request, they can
     # see more than the public, so they get requester_only
     elsif is_owning_user?(user)
-      "_requester_only"
+      '_requester_only'
     # Everyone else can only see public stuff, which is the default case
     else
-      ""
+      ''
     end
   end
 
@@ -1359,7 +1359,7 @@ class InfoRequest < ApplicationRecord
   def masks
     masks = [
       { to_replace: AlaveteliConfiguration.contact_email,
-        replacement: _("[{{site_name}} contact email]",
+        replacement: _('[{{site_name}} contact email]',
                        site_name: site_name) }
     ]
 
@@ -1370,7 +1370,7 @@ class InfoRequest < ApplicationRecord
 
     if public_body.is_followupable?
       masks << { to_replace: public_body.request_email,
-                 replacement: _("[{{public_body}} request email]",
+                 replacement: _('[{{public_body}} request email]',
                                    public_body: public_body.short_or_long_name) }
     end
   end
@@ -1553,7 +1553,7 @@ class InfoRequest < ApplicationRecord
 
   # @see RequestSummaries#request_summary_body
   def request_summary_body
-    outgoing_messages.any? ? outgoing_messages.first.body : ""
+    outgoing_messages.any? ? outgoing_messages.first.body : ''
   end
 
   # @see RequestSummaries#request_summary_public_body_names
@@ -1745,7 +1745,7 @@ class InfoRequest < ApplicationRecord
 
   def must_be_valid_state
     unless State.all.include?(described_state)
-      errors.add(:described_state, "is not a valid state")
+      errors.add(:described_state, 'is not a valid state')
     end
   end
 

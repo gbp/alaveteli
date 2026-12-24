@@ -231,11 +231,11 @@ class User < ApplicationRecord
                unless: :no_xapian_reindex
 
   searchable admin_index: {
-    "email": "A",
-    "name": "A",
-    "url_name": "A",
-    "ban_text": "A",
-    "about_me": "A"
+    "email": 'A',
+    "name": 'A',
+    "url_name": 'A',
+    "ban_text": 'A',
+    "about_me": 'A'
   }
 
   def self.legacy_search(query)
@@ -263,9 +263,9 @@ class User < ApplicationRecord
     params[:email].strip!
 
     if specific_user_login
-      auth_fail_message = _("Either the email or password was not recognised, please try again.")
+      auth_fail_message = _('Either the email or password was not recognised, please try again.')
     else
-      auth_fail_message = _("Either the email or password was not recognised, please try again. Or create a new account using the form on the left.")
+      auth_fail_message = _('Either the email or password was not recognised, please try again. Or create a new account using the form on the left.')
     end
 
     user = find_user_by_email(params[:email])
@@ -344,7 +344,7 @@ class User < ApplicationRecord
 
   def created_at_numeric
     # format it here as no datetime support in Xapian's value ranges
-    created_at.strftime("%Y%m%d%H%M%S")
+    created_at.strftime('%Y%m%d%H%M%S')
   end
 
   def variety
@@ -689,11 +689,11 @@ class User < ApplicationRecord
   private
 
   def email_and_name_are_valid
-    if email != "" && !MySociety::Validate.is_valid_email(email)
-      errors.add(:email, _("Please enter a valid email address"))
+    if email != '' && !MySociety::Validate.is_valid_email(email)
+      errors.add(:email, _('Please enter a valid email address'))
     end
     if MySociety::Validate.is_valid_email(name)
-      errors.add(:name, _("Please enter your name, not your email address, in the name field."))
+      errors.add(:name, _('Please enter your name, not your email address, in the name field.'))
     end
   end
 

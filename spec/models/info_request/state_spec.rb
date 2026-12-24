@@ -3,7 +3,7 @@ require 'spec_helper'
 RSpec.describe InfoRequest::State do
   describe :all do
     it 'includes "waiting_response"' do
-      expect(InfoRequest::State.all.include?("waiting_response"))
+      expect(InfoRequest::State.all.include?('waiting_response'))
         .to be true
     end
   end
@@ -117,13 +117,13 @@ RSpec.describe InfoRequest::State do
   describe :phase_params do
     it 'returns hyphenised versions of the phases' do
       expect(InfoRequest::State.phase_params)
-        .to eq({ awaiting_response: "awaiting-response",
-                 overdue: "overdue",
-                 very_overdue: "very-overdue",
-                 response_received: "response-received",
-                 clarification_needed: "clarification-needed",
-                 complete: "complete",
-                 other: "other" })
+        .to eq({ awaiting_response: 'awaiting-response',
+                 overdue: 'overdue',
+                 very_overdue: 'very-overdue',
+                 response_received: 'response-received',
+                 clarification_needed: 'clarification-needed',
+                 complete: 'complete',
+                 other: 'other' })
     end
   end
 end

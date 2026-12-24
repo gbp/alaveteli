@@ -37,7 +37,7 @@ namespace :geoip do
     Dir.mktmpdir('geodata') do |tmp_dir|
       downloaded_location = File.join(tmp_dir, 'geodata.tar.gz')
 
-      File.open(downloaded_location, "wb") do |saved_file|
+      File.open(downloaded_location, 'wb') do |saved_file|
         saved_file.write(fetch_url!(link))
 
       rescue FetchURLError => ex

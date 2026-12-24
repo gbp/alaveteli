@@ -37,7 +37,7 @@ class UserMailer < ApplicationMailer
 
     # Cannot send the user to mail_user - that would send to old_email.
     mail_user(user, subject: -> {
-      _("Confirm your new email address on {{site_name}}",
+      _('Confirm your new email address on {{site_name}}',
         site_name: site_name)
     })
   end
@@ -49,7 +49,7 @@ class UserMailer < ApplicationMailer
 
     # Cannot send the user to mail_user - that would send to old_email.
     mail_user(new_email, subject: -> {
-      _("Unable to change email address on {{site_name}}",
+      _('Unable to change email address on {{site_name}}',
         site_name: site_name)
     })
   end

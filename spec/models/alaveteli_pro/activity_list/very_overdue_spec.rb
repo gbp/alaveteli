@@ -14,7 +14,7 @@ RSpec.describe AlaveteliPro::ActivityList::VeryOverdue do
     end
   end
 
-  it_behaves_like "an ActivityList::Item with standard #description_urls"
+  it_behaves_like 'an ActivityList::Item with standard #description_urls'
 
   describe '#call_to_action' do
     it 'returns the text "Request an internal review"' do

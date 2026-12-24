@@ -7,8 +7,8 @@ class FactorOutRawEmail < ActiveRecord::Migration[4.2] # 2.1
     add_column :incoming_messages, :raw_email_id, :integer, null: true
     change_column :incoming_messages, :raw_data, :text, null: true
 
-    if ActiveRecord::Base.connection.adapter_name == "PostgreSQL"
-      execute "ALTER TABLE incoming_messages ADD CONSTRAINT fk_incoming_messages_raw_email FOREIGN KEY (raw_email_id) REFERENCES raw_emails(id)"
+    if ActiveRecord::Base.connection.adapter_name == 'PostgreSQL'
+      execute 'ALTER TABLE incoming_messages ADD CONSTRAINT fk_incoming_messages_raw_email FOREIGN KEY (raw_email_id) REFERENCES raw_emails(id)'
     end
 
     IncomingMessage.find_each(batch_size: 10) do |incoming_message|
@@ -30,6 +30,6 @@ class FactorOutRawEmail < ActiveRecord::Migration[4.2] # 2.1
   end
 
   def self.down
-    raise "down migration not implemented"
+    raise 'down migration not implemented'
   end
 end

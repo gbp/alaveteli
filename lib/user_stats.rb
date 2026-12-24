@@ -54,19 +54,19 @@ class UserStats
       ) AND email LIKE '%@#{domain}'
     eos
     sql += " AND created_at >= '#{start_date}'" if start_date
-    User.connection.select_all(sql).first["count"].to_i
+    User.connection.select_all(sql).first['count'].to_i
   end
 
   # Returns all the Users of a given domain who have not yet been banned
   # and do not have admin privileges
   def self.unbanned_by_domain(domain, start_date=nil)
     eligible = User.
-                 where("email LIKE ?", "%@#{domain}").
+                 where('email LIKE ?', "%@#{domain}").
                    not_banned.
                      where.not(id: User.with_role(:admin).pluck('users.id'))
 
     if start_date
-      eligible.where("created_at >= ?", start_date)
+      eligible.where('created_at >= ?', start_date)
     else
       eligible
     end

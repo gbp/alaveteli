@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "when using i18n" do
+RSpec.describe 'when using i18n' do
   it "should not complain if we're missing variables from the string" do
     result = _('Hello', dip: 'hummus')
     expect(result).to eq('Hello')
@@ -8,8 +8,8 @@ RSpec.describe "when using i18n" do
     expect(result).to eq('Hello hummus')
   end
 
-  it "should assume that simple translations are always html safe" do
-    expect(_("Hello")).to be_html_safe
+  it 'should assume that simple translations are always html safe' do
+    expect(_('Hello')).to be_html_safe
   end
 end
 
@@ -109,35 +109,35 @@ RSpec.describe 'n_' do
   end
 end
 
-RSpec.describe "gettext_interpolate" do
-  context "html unsafe string" do
-    let(:string) { "Hello {{a}}" }
+RSpec.describe 'gettext_interpolate' do
+  context 'html unsafe string' do
+    let(:string) { 'Hello {{a}}' }
 
-    it "should give an unsafe result" do
-      result = gettext_interpolate(string, a: "foo")
-      expect(result).to eq("Hello foo")
+    it 'should give an unsafe result' do
+      result = gettext_interpolate(string, a: 'foo')
+      expect(result).to eq('Hello foo')
       expect(result).not_to be_html_safe
     end
 
-    it "should give an unsafe result" do
-      result = gettext_interpolate(string, a: "foo".html_safe)
-      expect(result).to eq("Hello foo")
+    it 'should give an unsafe result' do
+      result = gettext_interpolate(string, a: 'foo'.html_safe)
+      expect(result).to eq('Hello foo')
       expect(result).not_to be_html_safe
     end
   end
 
-  context "html safe string" do
-    let(:string) { "Hello {{a}}".html_safe }
+  context 'html safe string' do
+    let(:string) { 'Hello {{a}}'.html_safe }
 
     it "should quote the input if it's unsafe" do
-      result = gettext_interpolate(string, a: "foo&")
-      expect(result).to eq("Hello foo&amp;")
+      result = gettext_interpolate(string, a: 'foo&')
+      expect(result).to eq('Hello foo&amp;')
       expect(result).to be_html_safe
     end
 
     it "should not quote the input if it's safe" do
-      result = gettext_interpolate(string, a: "foo&".html_safe)
-      expect(result).to eq("Hello foo&")
+      result = gettext_interpolate(string, a: 'foo&'.html_safe)
+      expect(result).to eq('Hello foo&')
       expect(result).to be_html_safe
     end
   end

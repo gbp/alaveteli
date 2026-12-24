@@ -1,12 +1,12 @@
-require "alaveteli_features/version"
-require "alaveteli_features/helpers"
-require "alaveteli_features/constraints"
-require "alaveteli_features/collection"
-require "alaveteli_features/feature"
-require "alaveteli_features/group"
-require "alaveteli_features/railtie" if defined?(Rails)
-require "flipper"
-require "flipper-active_record" if defined?(Rails)
+require 'alaveteli_features/version'
+require 'alaveteli_features/helpers'
+require 'alaveteli_features/constraints'
+require 'alaveteli_features/collection'
+require 'alaveteli_features/feature'
+require 'alaveteli_features/group'
+require 'alaveteli_features/railtie' if defined?(Rails)
+require 'flipper'
+require 'flipper-active_record' if defined?(Rails)
 
 module AlaveteliFeatures
   def self.features
@@ -24,11 +24,11 @@ module AlaveteliFeatures
       @backend = Flipper.new(Flipper::Adapters::ActiveRecord.new)
     else
       if defined?(Rails)
-        Rails.logger.warn "No database tables found for feature flags, you " \
-                          "might need to set a backend explicitly if you " \
+        Rails.logger.warn 'No database tables found for feature flags, you ' \
+                          'might need to set a backend explicitly if you ' \
                           "don't want them stored in a database, or run" \
-                          "rake db:migrate to create the table."
-        Rails.logger.warn "Using memory-based feature storage instead."
+                          'rake db:migrate to create the table.'
+        Rails.logger.warn 'Using memory-based feature storage instead.'
       end
       require 'flipper/adapters/memory'
       @backend = Flipper.new(Flipper::Adapters::Memory.new)

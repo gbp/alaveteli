@@ -1,7 +1,7 @@
 class CreateInfoRequestEvents < ActiveRecord::Migration[4.2] # 2.0
   def self.up
     create_table :info_request_events do |t|
-      t.column "info_request_id", :integer
+      t.column 'info_request_id', :integer
       t.column :event_type, :text
       t.column :params_yaml, :text
       t.column :created_at, :datetime

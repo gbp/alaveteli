@@ -102,7 +102,7 @@ module AlaveteliTextMasker
     temp.close
 
     AlaveteliExternalCommand.run(
-      "pdftk", temp.path, "output", "-", "uncompress"
+      'pdftk', temp.path, 'output', '-', 'uncompress'
     )
   ensure
     temp.unlink
@@ -114,17 +114,17 @@ module AlaveteliTextMasker
     temp.close
 
     if AlaveteliConfiguration.use_ghostscript_compression
-      command = ["gs",
-                 "-sDEVICE=pdfwrite",
-                 "-dCompatibilityLevel=1.4",
-                 "-dPDFSETTINGS=/screen",
-                 "-dNOPAUSE",
-                 "-dQUIET",
-                 "-dBATCH",
-                 "-sOutputFile=-",
+      command = ['gs',
+                 '-sDEVICE=pdfwrite',
+                 '-dCompatibilityLevel=1.4',
+                 '-dPDFSETTINGS=/screen',
+                 '-dNOPAUSE',
+                 '-dQUIET',
+                 '-dBATCH',
+                 '-sOutputFile=-',
                  temp.path]
     else
-      command = ["pdftk", temp.path, "output", "-", "compress"]
+      command = ['pdftk', temp.path, 'output', '-', 'compress']
     end
     AlaveteliExternalCommand.run(*command)
   ensure
@@ -150,7 +150,7 @@ module AlaveteliTextMasker
           # compression, I don't see it's a disaster in
           # these cases to save an uncompressed version?
           recompressed_text = censored_uncompressed_text
-          Rails.logger.warn "Unable to compress PDF; problem with your pdftk version?"
+          Rails.logger.warn 'Unable to compress PDF; problem with your pdftk version?'
         end
 
         if recompressed_text.blank?
@@ -177,7 +177,7 @@ module AlaveteliTextMasker
     # And replace UCS-2 ones (for Microsoft Office documents)...
     # Find emails, by finding them in parts of text that have ASCII
     # equivalents to the UCS-2
-    ascii_chars = text.gsub(/\0/, "")
+    ascii_chars = text.gsub(/\0/, '')
     emails = ascii_chars.scan(MySociety::Validate.email_find_regexp)
 
     # Convert back to UCS-2, making a mask at the same time
@@ -200,7 +200,7 @@ module AlaveteliTextMasker
       rule.apply_to_binary(t, redactable: redactable,
                               redacted_attribute: redacted_attribute)
     end
-    raise "internal error in apply_binary_masks" if text.bytesize != orig_size
+    raise 'internal error in apply_binary_masks' if text.bytesize != orig_size
 
     text
   end

@@ -1,8 +1,8 @@
 require 'spec_helper'
 require 'integration/alaveteli_dsl'
 
-RSpec.describe "When sending track alerts" do
-  it "should send alerts" do
+RSpec.describe 'When sending track alerts' do
+  it 'should send alerts' do
     info_request = FactoryBot.create(:info_request)
     user = FactoryBot.create(:user, last_daily_track_email: 3.days.ago)
     user_session = login(user)
@@ -14,7 +14,7 @@ RSpec.describe "When sending track alerts" do
     other_user_session = login(other_user)
     using_session(other_user_session) do
       visit "annotate/request/#{info_request.url_title}"
-      fill_in "comment[body]", with: 'test comment'
+      fill_in 'comment[body]', with: 'test comment'
       click_button 'Preview your annotation'
       click_button 'Post annotation'
     end
@@ -57,7 +57,7 @@ RSpec.describe "When sending track alerts" do
   end
 
   # No search stub: the whole point is that nothing consults the index.
-  it "sends alerts from the database", feature: :database_backed_alerts do
+  it 'sends alerts from the database', feature: :database_backed_alerts do
     info_request = FactoryBot.create(:info_request)
     user = FactoryBot.create(:user, last_daily_track_email: 3.days.ago)
     user_session = login(user)
@@ -69,7 +69,7 @@ RSpec.describe "When sending track alerts" do
     other_user_session = login(other_user)
     using_session(other_user_session) do
       visit "annotate/request/#{info_request.url_title}"
-      fill_in "comment[body]", with: 'database comment'
+      fill_in 'comment[body]', with: 'database comment'
       click_button 'Preview your annotation'
       click_button 'Post annotation'
     end
@@ -84,7 +84,7 @@ RSpec.describe "When sending track alerts" do
     expect(mail.body).to match(/database comment/)
   end
 
-  it "should send localised alerts" do
+  it 'should send localised alerts' do
     info_request = FactoryBot.create(:info_request)
     user = FactoryBot.create(:user, last_daily_track_email: 3.days.ago)
     user_session = login(user)
@@ -98,7 +98,7 @@ RSpec.describe "When sending track alerts" do
     other_user_session = login(other_user)
     using_session(other_user_session) do
       visit "/request/#{info_request.url_title}/annotate"
-      fill_in "comment[body]", with: 'test comment'
+      fill_in 'comment[body]', with: 'test comment'
       click_button 'Preview your annotation'
       click_button 'Post annotation'
     end

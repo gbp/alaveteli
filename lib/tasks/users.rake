@@ -8,7 +8,7 @@ namespace :users do
 
   desc 'CSV containing count of users per email domain, most popular first'
   task count_per_domain: :environment do
-    from = ENV["START_DATE"]
+    from = ENV['START_DATE']
 
     results = UserStats.list_user_domains(start_date: from)
 
@@ -19,14 +19,14 @@ namespace :users do
     end
   end
 
-  desc "Lists per domain stats"
+  desc 'Lists per domain stats'
   task stats_by_domain: :environment do
-    raise "must supply a DOMAIN value" unless ENV["DOMAIN"]
-    domain = ENV["DOMAIN"]
-    from = ENV["START_DATE"]
+    raise 'must supply a DOMAIN value' unless ENV['DOMAIN']
+    domain = ENV['DOMAIN']
+    from = ENV['START_DATE']
 
-    users = User.where("email like ?", "%@#{domain}")
-    users = users.where("created_at >= ?", from) if from
+    users = User.where('email like ?', "%@#{domain}")
+    users = users.where('created_at >= ?', from) if from
 
     total_users = users.count
     banned = users.banned.count
@@ -51,29 +51,29 @@ namespace :users do
     p "  dormant %: #{dormant} (#{dormant_percent}%)"
   end
 
-  desc "Bans all users for a specific domain"
+  desc 'Bans all users for a specific domain'
   task ban_by_domain: :environment do
-    raise "must supply a DOMAIN value" unless ENV["DOMAIN"]
-    domain = ENV["DOMAIN"]
-    from = ENV["START_DATE"]
+    raise 'must supply a DOMAIN value' unless ENV['DOMAIN']
+    domain = ENV['DOMAIN']
+    from = ENV['START_DATE']
 
-    Rake.application.invoke_task("users:stats_by_domain")
+    Rake.application.invoke_task('users:stats_by_domain')
 
-    p ""
+    p ''
 
     message = "Do you want to ban all the non-admin users for #{domain}"
     message += " created on or after #{from}" if from
-    message += "(y/N)"
+    message += '(y/N)'
     p message
     input = STDIN.gets.strip
 
-    if input.downcase == "y"
+    if input.downcase == 'y'
       to_ban = UserStats.unbanned_by_domain(domain, from)
       count = to_ban.
-        update_all(ban_text: "Banned for spamming")
+        update_all(ban_text: 'Banned for spamming')
       p "#{count} accounts banned"
     else
-      p "No action taken"
+      p 'No action taken'
     end
   end
 
@@ -154,7 +154,7 @@ namespace :users do
     end
 
     progressbar&.finish
-    puts("Updating hashed passwords completed.") if Rake.verbose
+    puts('Updating hashed passwords completed.') if Rake.verbose
   end
 
   desc 'Purge profile content from limited users'
@@ -182,7 +182,7 @@ namespace :users do
     end
 
     progressbar&.finish
-    puts("Purging limited user profiles completed.") if Rake.verbose
+    puts('Purging limited user profiles completed.') if Rake.verbose
   end
 
   desc 'Destroy user accounts that have not created any content'
@@ -194,7 +194,7 @@ namespace :users do
     count = users.count
 
     progressbar = ProgressBar.create(
-      title: "Destroying unused user accounts",
+      title: 'Destroying unused user accounts',
       total: count,
       format: '%t: %c/%C |%w>%i| %e'
     ) if Rake.verbose
@@ -212,6 +212,6 @@ namespace :users do
     end
 
     progressbar&.finish
-    puts("Destroying unused user accounts completed.") if Rake.verbose
+    puts('Destroying unused user accounts completed.') if Rake.verbose
   end
 end

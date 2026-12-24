@@ -25,7 +25,7 @@ RSpec.describe AlaveteliPro::ActivityList::List do
     it 'includes a "sent" event type' do
       expect(described_class.new(user, 1, 10).
                event_types.
-                 include?("sent")).to be true
+                 include?('sent')).to be true
     end
   end
 

@@ -32,7 +32,7 @@ RSpec.describe 'when making a zipfile available' do
     receive_incoming_mail(name, to: info_request.incoming_email)
   end
 
-  it "should update the contents of the zipfile when the request changes" do
+  it 'should update the contents of the zipfile when the request changes' do
     info_request = FactoryBot.create(:info_request_with_incoming,
                                      title: 'Example Title')
     request_owner = login(info_request.user)
@@ -296,7 +296,7 @@ RSpec.describe 'when making a zipfile available' do
 
       inspect_zip_download(non_owner, info_request) do |zip|
         expect(zip.read('2_2_hello world.txt')).to match('Second hello')
-        expect(zip.read('2_3_hello world.txt')).to match("REDACTED hello")
+        expect(zip.read('2_3_hello world.txt')).to match('REDACTED hello')
       end
     end
   end

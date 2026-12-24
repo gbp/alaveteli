@@ -9,7 +9,7 @@ class AlaveteliPro::BatchRequestAuthoritySearchesController < AlaveteliPro::Base
 
   def search
     # perform_search sets @query but typeahead_search doesn't
-    @query = params[:authority_query] || ""
+    @query = params[:authority_query] || ''
     @search = typeahead_search(
       @query,
       model: PublicBody,

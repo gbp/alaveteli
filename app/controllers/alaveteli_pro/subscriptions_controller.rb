@@ -169,7 +169,7 @@ class AlaveteliPro::SubscriptionsController < AlaveteliPro::BaseController
     return if current_user.active?
 
     flash[:error] = _("Sorry, you can't sign up to {{pro_site_name}} at this " \
-                      "time.", pro_site_name: pro_site_name)
+                      'time.', pro_site_name: pro_site_name)
     json_redirect_to pro_plans_path
   end
 

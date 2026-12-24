@@ -136,7 +136,7 @@ class AdminRequestController < AdminController
       destination_user = User.find_by_url_name(params[:user_url_name])
 
       if @info_request.move_to_user(destination_user, editor: editor)
-        flash[:notice] = "Message has been moved to new user"
+        flash[:notice] = 'Message has been moved to new user'
       else
         flash[:error] = "Couldn't find user '#{params[:user_url_name]}'"
       end
@@ -147,13 +147,13 @@ class AdminRequestController < AdminController
       )
 
       if @info_request.move_to_public_body(destination_body, editor: editor)
-        flash[:notice] = "Request has been moved to new body"
+        flash[:notice] = 'Request has been moved to new body'
       else
         flash[:error] = "Couldn't find public body '#{ params[:public_body_url_name] }'"
       end
 
     else
-      flash[:error] = "Please enter the user or authority to move the request to"
+      flash[:error] = 'Please enter the user or authority to move the request to'
     end
     redirect_to admin_request_url(@info_request)
   end
@@ -175,7 +175,7 @@ class AdminRequestController < AdminController
     end
 
     unless @info_request.public_body.is_foi_officer?(user)
-      flash[:notice] = user.email + " is not an email at the domain @" + @info_request.public_body.foi_officer_domain_required + ", so won't be able to upload."
+      flash[:notice] = user.email + ' is not an email at the domain @' + @info_request.public_body.foi_officer_domain_required + ", so won't be able to upload."
       redirect_to admin_request_url(@info_request)
       return
     end
@@ -188,7 +188,7 @@ class AdminRequestController < AdminController
     post_redirect.save!
 
     flash[:notice] = {
-      partial: "upload_email_message",
+      partial: 'upload_email_message',
       locals: {
         name: name,
         email: email,
@@ -205,7 +205,7 @@ class AdminRequestController < AdminController
 
       old_prominence = @info_request.prominence
       old_prominence_reason = @info_request.prominence_reason
-      @info_request.prominence = "requester_only"
+      @info_request.prominence = 'requester_only'
       @info_request.prominence_reason = params[:prominence_reason]
 
       @info_request.log_event(
@@ -231,16 +231,16 @@ class AdminRequestController < AdminController
             subject,
             params[:explanation].strip.html_safe
           ).deliver_now
-          flash[:notice] = _("Your message to {{recipient_user_name}} has " \
-                             "been sent",
+          flash[:notice] = _('Your message to {{recipient_user_name}} has ' \
+                             'been sent',
                              recipient_user_name: @info_request.user.
                                                        name.html_safe)
         else
-          flash[:notice] = _("The request has been hidden without messaging " \
-                             "the user")
+          flash[:notice] = _('The request has been hidden without messaging ' \
+                             'the user')
         end
       else
-        flash[:notice] = _("This external request has been hidden")
+        flash[:notice] = _('This external request has been hidden')
       end
       # expire cached files
       @info_request.expire
@@ -251,7 +251,7 @@ class AdminRequestController < AdminController
   def revert_report
     @info_request.revert_report!(editor: admin_current_user)
   rescue InfoRequest::NotReportedError
-    flash[:error] = "Cannot revert a report on a request that is not reported"
+    flash[:error] = 'Cannot revert a report on a request that is not reported'
   else
     @info_request.expire
 

@@ -6,20 +6,20 @@ RSpec.describe NotificationMailer do
 
     # Bodies
     let(:public_body_1) do
-      FactoryBot.build(:public_body, name: "Ministry of fact keeping",
-                                     short_name: "MOF")
+      FactoryBot.build(:public_body, name: 'Ministry of fact keeping',
+                                     short_name: 'MOF')
     end
 
     let(:public_body_2) do
-      FactoryBot.build(:public_body, name: "Minor infractions quango",
-                                     short_name: "MIQ")
+      FactoryBot.build(:public_body, name: 'Minor infractions quango',
+                                     short_name: 'MIQ')
     end
 
     # Requests
     let(:new_response_request_1) do
       FactoryBot.build(
         :info_request,
-        title: "The cost of paperclips",
+        title: 'The cost of paperclips',
         public_body: public_body_1
       )
     end
@@ -27,7 +27,7 @@ RSpec.describe NotificationMailer do
     let(:embargo_expiring_request_1) do
       FactoryBot.build(
         :embargo_expiring_request,
-        title: "Missing staplers",
+        title: 'Missing staplers',
         public_body: public_body_1
       )
     end
@@ -35,7 +35,7 @@ RSpec.describe NotificationMailer do
     let(:embargo_expired_request_1) do
       FactoryBot.build(
         :embargo_expired_request,
-        title: "Misdelivered letters",
+        title: 'Misdelivered letters',
         public_body: public_body_1
       )
     end
@@ -43,7 +43,7 @@ RSpec.describe NotificationMailer do
     let(:overdue_request_1) do
       FactoryBot.build(
         :overdue_request,
-        title: "Late expenses claims",
+        title: 'Late expenses claims',
         public_body: public_body_1
       )
     end
@@ -51,7 +51,7 @@ RSpec.describe NotificationMailer do
     let(:very_overdue_request_1) do
       FactoryBot.build(
         :very_overdue_request,
-        title: "Extremely late expenses claims",
+        title: 'Extremely late expenses claims',
         public_body: public_body_1
       )
     end
@@ -59,7 +59,7 @@ RSpec.describe NotificationMailer do
     let(:new_response_and_embargo_expiring_request) do
       FactoryBot.build(
         :info_request,
-        title: "Thefts of stationary",
+        title: 'Thefts of stationary',
         public_body: public_body_2
       )
     end
@@ -68,7 +68,7 @@ RSpec.describe NotificationMailer do
     let(:new_responses_batch_request) do
       batch = FactoryBot.create(
         :info_request_batch,
-        title: "Zero hours employees",
+        title: 'Zero hours employees',
         user: user,
         public_bodies: [public_body_1, public_body_2]
       )
@@ -83,7 +83,7 @@ RSpec.describe NotificationMailer do
     let(:embargo_expiring_batch_request) do
       batch = FactoryBot.create(
         :info_request_batch,
-        title: "Employees caught stealing stationary",
+        title: 'Employees caught stealing stationary',
         user: user,
         public_bodies: [public_body_1, public_body_2]
       )
@@ -98,7 +98,7 @@ RSpec.describe NotificationMailer do
     let(:embargo_expired_batch_request) do
       batch = FactoryBot.create(
         :info_request_batch,
-        title: "Employee of the month awards",
+        title: 'Employee of the month awards',
         user: user,
         public_bodies: [public_body_1, public_body_2]
       )
@@ -113,7 +113,7 @@ RSpec.describe NotificationMailer do
     let(:overdue_batch_request) do
       batch = FactoryBot.create(
         :info_request_batch,
-        title: "Late FOI requests",
+        title: 'Late FOI requests',
         user: user,
         public_bodies: [public_body_1, public_body_2]
       )
@@ -128,7 +128,7 @@ RSpec.describe NotificationMailer do
     let(:very_overdue_batch_request) do
       batch = FactoryBot.create(
         :info_request_batch,
-        title: "Ignored FOI requests",
+        title: 'Ignored FOI requests',
         user: user,
         public_bodies: [public_body_1, public_body_2]
       )
@@ -367,54 +367,54 @@ RSpec.describe NotificationMailer do
       end
     end
 
-    it "send the message to the right user" do
+    it 'send the message to the right user' do
       mail = NotificationMailer.daily_summary(user, all_notifications)
       expect(mail.to).to eq [user.email]
     end
 
-    it "send the message from the right address" do
+    it 'send the message from the right address' do
       mail = NotificationMailer.daily_summary(user, all_notifications)
       expect(mail.from).to eq [blackhole_email]
     end
 
-    it "sets the right subject line" do
+    it 'sets the right subject line' do
       mail = NotificationMailer.daily_summary(user, all_notifications)
       expect(mail.subject).
-        to eq("Your daily request summary from Alaveteli Professional")
+        to eq('Your daily request summary from Alaveteli Professional')
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
         user.locale = 'es'
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         mail = NotificationMailer.daily_summary(user, all_notifications)
         expect(mail.subject).
-          to eq("*** Spanish missing *** Alaveteli Professional")
+          to eq('*** Spanish missing *** Alaveteli Professional')
       end
     end
 
-    it "matches the expected message" do
+    it 'matches the expected message' do
       mail = NotificationMailer.daily_summary(user, all_notifications)
       expected_message = load_file_fixture(
-        "notification_mailer/daily-summary.txt", 'r:utf-8')
+        'notification_mailer/daily-summary.txt', 'r:utf-8')
       url_id_mappings.each do |key, id|
         expected_message.gsub!("$#{key}$", id.to_s)
       end
       expect(mail.body.encoded).to eq(expected_message)
     end
 
-    it "sets mail headers" do
+    it 'sets mail headers' do
       mail = NotificationMailer.daily_summary(user, all_notifications)
-      expect(mail.header["Return-Path"].value).
+      expect(mail.header['Return-Path'].value).
         to eq 'do-not-reply-to-this-address@localhost'
     end
 
-    it "sets auto-generated headers" do
+    it 'sets auto-generated headers' do
       mail = NotificationMailer.daily_summary(user, all_notifications)
-      expect(mail.header["Auto-Submitted"].value).to eq "auto-generated"
-      expect(mail.header["X-Auto-Response-Suppress"].value).to eq "OOF"
+      expect(mail.header['Auto-Submitted'].value).to eq 'auto-generated'
+      expect(mail.header['X-Auto-Response-Suppress'].value).to eq 'OOF'
     end
   end
 
@@ -434,7 +434,7 @@ RSpec.describe NotificationMailer do
     let(:info_request) do
       FactoryBot.build(:info_request,
                        public_body: public_body,
-                       title: "Here is a character that needs quoting …")
+                       title: 'Here is a character that needs quoting …')
     end
     let(:incoming_message) do
       FactoryBot.build(:incoming_message, info_request: info_request)
@@ -448,13 +448,13 @@ RSpec.describe NotificationMailer do
                         info_request_event: info_request_event)
     end
 
-    context "when the subject has characters which need quoting" do
+    context 'when the subject has characters which need quoting' do
       it 'should not error' do
         NotificationMailer.response_notification(notification)
       end
     end
 
-    context "when the subject has characters which could be HTML escaped" do
+    context 'when the subject has characters which could be HTML escaped' do
       before do
         info_request.title = "Here's a request"
         info_request.save!
@@ -467,51 +467,51 @@ RSpec.describe NotificationMailer do
       end
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        info_request.title = "A request"
+        info_request.title = 'A request'
         info_request.user.locale = 'es'
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         mail = NotificationMailer.response_notification(notification)
         expect(mail.subject).to eq(
-          "Nueva respuesta a tu solicitud de información - A request"
+          'Nueva respuesta a tu solicitud de información - A request'
         )
       end
     end
 
-    it "sends the message to the right user" do
+    it 'sends the message to the right user' do
       mail = NotificationMailer.response_notification(notification)
       expect(mail.to).to eq [info_request.user.email]
     end
 
-    it "sends the message from the right address" do
+    it 'sends the message from the right address' do
       mail = NotificationMailer.response_notification(notification)
       expect(mail.from).to eq [blackhole_email]
     end
 
-    it "sets mail headers" do
+    it 'sets mail headers' do
       mail = NotificationMailer.response_notification(notification)
-      expect(mail.header["Return-Path"].value).
+      expect(mail.header['Return-Path'].value).
         to eq 'do-not-reply-to-this-address@localhost'
     end
 
-    it "sets auto-generated headers" do
+    it 'sets auto-generated headers' do
       mail = NotificationMailer.response_notification(notification)
-      expect(mail.header["Auto-Submitted"].value).to eq "auto-generated"
-      expect(mail.header["X-Auto-Response-Suppress"].value).to eq "OOF"
+      expect(mail.header['Auto-Submitted'].value).to eq 'auto-generated'
+      expect(mail.header['X-Auto-Response-Suppress'].value).to eq 'OOF'
     end
 
     it 'should send the expected message' do
       mail = NotificationMailer.response_notification(notification)
       expected_message = load_file_fixture(
-        "notification_mailer/new_response.txt", 'r:utf-8')
+        'notification_mailer/new_response.txt', 'r:utf-8')
       expected_message.gsub!('INCOMING_MESSAGE_ID', incoming_message.id.to_s)
       expect(mail.body.encoded).to eq(expected_message)
     end
 
-    context "when the user is a pro user" do
+    context 'when the user is a pro user' do
       let(:pro_user) { FactoryBot.create(:pro_user) }
 
       before do
@@ -522,7 +522,7 @@ RSpec.describe NotificationMailer do
       it 'should send the expected message' do
         mail = NotificationMailer.response_notification(notification)
         expected_message = load_file_fixture(
-          "notification_mailer/new_response_pro.txt", 'r:utf-8')
+          'notification_mailer/new_response_pro.txt', 'r:utf-8')
         expected_message.gsub!('INCOMING_MESSAGE_ID', incoming_message.id.to_s)
         expect(mail.body.encoded).to eq(expected_message)
       end
@@ -536,7 +536,7 @@ RSpec.describe NotificationMailer do
     let(:info_request) do
       FactoryBot.build(:embargo_expiring_request,
                        public_body: public_body,
-                       title: "Here is a character that needs quoting …")
+                       title: 'Here is a character that needs quoting …')
     end
     let(:info_request_event) do
       FactoryBot.build(:embargo_expiring_event, info_request: info_request)
@@ -546,67 +546,67 @@ RSpec.describe NotificationMailer do
                         info_request_event: info_request_event)
     end
 
-    context "when the subject has characters which need quoting" do
+    context 'when the subject has characters which need quoting' do
       it 'should not error' do
         NotificationMailer.embargo_expiring_notification(notification)
       end
     end
 
-    context "when the subject has characters which could be HTML escaped" do
+    context 'when the subject has characters which could be HTML escaped' do
       before do
         info_request.title = "Here's a request"
         info_request.save!
         allow(AlaveteliConfiguration).
-          to receive(:site_name).and_return("Something & something")
+          to receive(:site_name).and_return('Something & something')
       end
 
       it 'should not create HTML entities' do
         mail = NotificationMailer.embargo_expiring_notification(notification)
         expected = "Your FOI request - Here's a request will be made " \
-                   "public on Something & something this week"
+                   'public on Something & something this week'
         expect(mail.subject).to eq expected
       end
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        info_request.title = "A request"
+        info_request.title = 'A request'
         info_request.user.locale = 'es'
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         mail = NotificationMailer.embargo_expiring_notification(notification)
         expect(mail.subject).
-          to eq("*** Spanish missing *** A request *** Alaveteli")
+          to eq('*** Spanish missing *** A request *** Alaveteli')
       end
     end
 
-    it "sends the message to the right user" do
+    it 'sends the message to the right user' do
       mail = NotificationMailer.embargo_expiring_notification(notification)
       expect(mail.to).to eq [info_request.user.email]
     end
 
-    it "sends the message from the right address" do
+    it 'sends the message from the right address' do
       mail = NotificationMailer.embargo_expiring_notification(notification)
       expect(mail.from).to eq [blackhole_email]
     end
 
-    it "sets mail headers" do
+    it 'sets mail headers' do
       mail = NotificationMailer.embargo_expiring_notification(notification)
-      expect(mail.header["Return-Path"].value).
+      expect(mail.header['Return-Path'].value).
         to eq 'do-not-reply-to-this-address@localhost'
     end
 
-    it "sets auto-generated headers" do
+    it 'sets auto-generated headers' do
       mail = NotificationMailer.embargo_expiring_notification(notification)
-      expect(mail.header["Auto-Submitted"].value).to eq "auto-generated"
-      expect(mail.header["X-Auto-Response-Suppress"].value).to eq "OOF"
+      expect(mail.header['Auto-Submitted'].value).to eq 'auto-generated'
+      expect(mail.header['X-Auto-Response-Suppress'].value).to eq 'OOF'
     end
 
     it 'should send the expected message' do
       mail = NotificationMailer.embargo_expiring_notification(notification)
       expected_message = load_file_fixture(
-        "notification_mailer/embargo_expiring.txt", 'r:utf-8')
+        'notification_mailer/embargo_expiring.txt', 'r:utf-8')
       expect(mail.body.encoded).to eq(expected_message)
     end
   end
@@ -646,21 +646,21 @@ RSpec.describe NotificationMailer do
       it 'should not create HTML entities' do
         mail = NotificationMailer.expire_embargo_notification(notification)
         expected = "Your FOI request - Here's a request has been made " \
-                   "public on Something & something"
+                   'public on Something & something'
         expect(mail.subject).to eq expected
       end
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        info_request.title = "A request"
+        info_request.title = 'A request'
         info_request.user.locale = 'es'
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         mail = NotificationMailer.expire_embargo_notification(notification)
         expect(mail.subject).
-          to eq("*** Spanish missing *** A request *** Alaveteli")
+          to eq('*** Spanish missing *** A request *** Alaveteli')
       end
     end
 
@@ -701,7 +701,7 @@ RSpec.describe NotificationMailer do
     let(:info_request) do
       FactoryBot.build(:overdue_request,
                        public_body: public_body,
-                       title: "Here is a character that needs quoting …")
+                       title: 'Here is a character that needs quoting …')
     end
     let(:info_request_event) do
       FactoryBot.build(:overdue_event, info_request: info_request)
@@ -711,13 +711,13 @@ RSpec.describe NotificationMailer do
                         info_request_event: info_request_event)
     end
 
-    context "when the subject has characters which need quoting" do
+    context 'when the subject has characters which need quoting' do
       it 'should not error' do
         NotificationMailer.overdue_notification(notification)
       end
     end
 
-    context "when the subject has characters which could be HTML escaped" do
+    context 'when the subject has characters which could be HTML escaped' do
       before do
         info_request.title = "Here's a request"
         info_request.save!
@@ -730,47 +730,47 @@ RSpec.describe NotificationMailer do
       end
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        info_request.title = "A request"
+        info_request.title = 'A request'
         info_request.user.locale = 'es'
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         mail = NotificationMailer.overdue_notification(notification)
         expect(mail.subject). to eq(
-          "Respuesta retrasada a tu solicitud de acceso a información - "\
-          "A request"
+          'Respuesta retrasada a tu solicitud de acceso a información - '\
+          'A request'
         )
       end
     end
 
-    it "sends the message to the right user" do
+    it 'sends the message to the right user' do
       mail = NotificationMailer.overdue_notification(notification)
       expect(mail.to).to eq [info_request.user.email]
     end
 
-    it "sends the message from the right address" do
+    it 'sends the message from the right address' do
       mail = NotificationMailer.overdue_notification(notification)
       expect(mail.from).to eq [blackhole_email]
     end
 
-    it "sets mail headers" do
+    it 'sets mail headers' do
       mail = NotificationMailer.overdue_notification(notification)
-      expect(mail.header["Return-Path"].value).
+      expect(mail.header['Return-Path'].value).
         to eq 'do-not-reply-to-this-address@localhost'
     end
 
-    it "sets auto-generated headers" do
+    it 'sets auto-generated headers' do
       mail = NotificationMailer.overdue_notification(notification)
-      expect(mail.header["Auto-Submitted"].value).to eq "auto-generated"
-      expect(mail.header["X-Auto-Response-Suppress"].value).to eq "OOF"
+      expect(mail.header['Auto-Submitted'].value).to eq 'auto-generated'
+      expect(mail.header['X-Auto-Response-Suppress'].value).to eq 'OOF'
     end
 
     it 'should send the expected message' do
       mail = NotificationMailer.overdue_notification(notification)
       expected_message = load_file_fixture(
-        "notification_mailer/overdue.txt", 'r:utf-8')
+        'notification_mailer/overdue.txt', 'r:utf-8')
       expected_message.gsub!(/INFO_REQUEST_URL_TITLE/, info_request.url_title)
       expect(mail.body.encoded).to eq(expected_message)
     end
@@ -783,7 +783,7 @@ RSpec.describe NotificationMailer do
     let(:info_request) do
       FactoryBot.build(:very_overdue_request,
                        public_body: public_body,
-                       title: "Here is a character that needs quoting …")
+                       title: 'Here is a character that needs quoting …')
     end
     let(:info_request_event) do
       FactoryBot.build(:very_overdue_event, info_request: info_request)
@@ -793,13 +793,13 @@ RSpec.describe NotificationMailer do
                         info_request_event: info_request_event)
     end
 
-    context "when the subject has characters which need quoting" do
+    context 'when the subject has characters which need quoting' do
       it 'should not error' do
         NotificationMailer.very_overdue_notification(notification)
       end
     end
 
-    context "when the subject has characters which could be HTML escaped" do
+    context 'when the subject has characters which could be HTML escaped' do
       before do
         info_request.title = "Here's a request"
         info_request.save!
@@ -813,53 +813,53 @@ RSpec.describe NotificationMailer do
       end
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        info_request.title = "A request"
+        info_request.title = 'A request'
         info_request.user.locale = 'es'
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         mail = NotificationMailer.very_overdue_notification(notification)
         expect(mail.subject). to eq(
-          "La respuesta a tu solicitud de información está muy retrasada - "\
-          "A request"
+          'La respuesta a tu solicitud de información está muy retrasada - '\
+          'A request'
         )
       end
     end
 
-    it "sends the message to the right user" do
+    it 'sends the message to the right user' do
       mail = NotificationMailer.very_overdue_notification(notification)
       expect(mail.to).to eq [info_request.user.email]
     end
 
-    it "sends the message from the right address" do
+    it 'sends the message from the right address' do
       mail = NotificationMailer.very_overdue_notification(notification)
       expect(mail.from).to eq [blackhole_email]
     end
 
-    it "sets mail headers" do
+    it 'sets mail headers' do
       mail = NotificationMailer.very_overdue_notification(notification)
-      expect(mail.header["Return-Path"].value).
+      expect(mail.header['Return-Path'].value).
         to eq 'do-not-reply-to-this-address@localhost'
     end
 
-    it "sets auto-generated headers" do
+    it 'sets auto-generated headers' do
       mail = NotificationMailer.very_overdue_notification(notification)
-      expect(mail.header["Auto-Submitted"].value).to eq "auto-generated"
-      expect(mail.header["X-Auto-Response-Suppress"].value).to eq "OOF"
+      expect(mail.header['Auto-Submitted'].value).to eq 'auto-generated'
+      expect(mail.header['X-Auto-Response-Suppress'].value).to eq 'OOF'
     end
 
     it 'should send the expected message' do
       mail = NotificationMailer.very_overdue_notification(notification)
       expected_message = load_file_fixture(
-        "notification_mailer/very_overdue.txt", 'r:utf-8')
+        'notification_mailer/very_overdue.txt', 'r:utf-8')
       expected_message.gsub!(/INFO_REQUEST_URL_TITLE/, info_request.url_title)
       expect(mail.body.encoded).to eq(expected_message)
     end
   end
 
-  describe ".send_daily_notifications" do
+  describe '.send_daily_notifications' do
     let(:now) { Time.zone.now }
     let!(:notification_1) do
       FactoryBot.create(:daily_notification, send_after: now)
@@ -883,7 +883,7 @@ RSpec.describe NotificationMailer do
 
     let(:expected_notifications) { [notification_1, notification_2] }
 
-    it "calls #daily_summary for each appropriate user" do
+    it 'calls #daily_summary for each appropriate user' do
       expect(NotificationMailer).
         to receive(:daily_summary).
           with(notification_1.user, [notification_1]).
@@ -895,7 +895,7 @@ RSpec.describe NotificationMailer do
       NotificationMailer.send_daily_notifications
     end
 
-    it "sends a mail for each expected user" do
+    it 'sends a mail for each expected user' do
       ActionMailer::Base.deliveries.clear
 
       NotificationMailer.send_daily_notifications
@@ -909,7 +909,7 @@ RSpec.describe NotificationMailer do
       expect(second_mail.to).to eq([notification_2.user.email])
     end
 
-    context "when a user has instant notifications as well as daily ones" do
+    context 'when a user has instant notifications as well as daily ones' do
       let(:info_request) do
         FactoryBot.build(:info_request, user: notification_1.user)
       end
@@ -941,7 +941,7 @@ RSpec.describe NotificationMailer do
       end
     end
 
-    context "when a user has seen notifications as well as unseen ones" do
+    context 'when a user has seen notifications as well as unseen ones' do
       let(:info_request) do
         FactoryBot.build(:info_request, user: notification_1.user)
       end
@@ -985,7 +985,7 @@ RSpec.describe NotificationMailer do
       end
     end
 
-    it "returns true when it has done something" do
+    it 'returns true when it has done something' do
       expect(NotificationMailer.send_daily_notifications).to be true
     end
 
@@ -994,7 +994,7 @@ RSpec.describe NotificationMailer do
       expect(NotificationMailer.send_daily_notifications).to be false
     end
 
-    context "when some notifications have expired before being sent" do
+    context 'when some notifications have expired before being sent' do
       let(:embargo_expiring_request) do
         FactoryBot.build(:embargo_expiring_request,
                          user: notification_1.user)
@@ -1033,7 +1033,7 @@ RSpec.describe NotificationMailer do
         expect(expired_notification_3.reload.seen_at).to be nil
       end
 
-      it "still marks the other notifications as having been seen" do
+      it 'still marks the other notifications as having been seen' do
         expected_notifications.each { |n| expect(n.seen_at).to be_nil }
 
         NotificationMailer.send_daily_notifications
@@ -1058,13 +1058,13 @@ RSpec.describe NotificationMailer do
       FactoryBot.create(:daily_notification)
     end
 
-    it "calls .instant_notification for each notification" do
+    it 'calls .instant_notification for each notification' do
       expect(NotificationMailer).
         to receive(:instant_notification).twice.and_call_original
       NotificationMailer.send_instant_notifications
     end
 
-    it "sends a mail for each unseen instant notification" do
+    it 'sends a mail for each unseen instant notification' do
       ActionMailer::Base.deliveries.clear
 
       NotificationMailer.send_instant_notifications
@@ -1091,7 +1091,7 @@ RSpec.describe NotificationMailer do
       expect(notification_2.seen_at).to be_within(1.second).of(Time.zone.now)
     end
 
-    it "returns true when it has done something" do
+    it 'returns true when it has done something' do
       expect(NotificationMailer.send_instant_notifications).to be true
     end
 
@@ -1100,7 +1100,7 @@ RSpec.describe NotificationMailer do
       expect(NotificationMailer.send_instant_notifications).to be false
     end
 
-    context "when some notifications have expired before being sent" do
+    context 'when some notifications have expired before being sent' do
       let(:embargo_expiring_request) do
         FactoryBot.build(:embargo_expiring_request,
                          user: notification_1.user)
@@ -1121,14 +1121,14 @@ RSpec.describe NotificationMailer do
     end
   end
 
-  describe ".send_notifications" do
-    it "calls send_daily_notifications and send_instant_notifications" do
+  describe '.send_notifications' do
+    it 'calls send_daily_notifications and send_instant_notifications' do
       expect(NotificationMailer).to receive(:send_daily_notifications)
       expect(NotificationMailer).to receive(:send_instant_notifications)
       NotificationMailer.send_notifications
     end
 
-    it "returns true if either send_xxx method returns true" do
+    it 'returns true if either send_xxx method returns true' do
       allow(NotificationMailer).
         to receive(:send_daily_notifications).and_return(true)
       allow(NotificationMailer).
@@ -1148,7 +1148,7 @@ RSpec.describe NotificationMailer do
       expect(NotificationMailer.send_notifications).to eq true
     end
 
-    it "returns false if both send_xxx method return false" do
+    it 'returns false if both send_xxx method return false' do
       allow(NotificationMailer).
         to receive(:send_daily_notifications).and_return(false)
       allow(NotificationMailer).

@@ -6,13 +6,13 @@ class AddPublicBodyTags < ActiveRecord::Migration[4.2] # 2.0
       t.column :created_at, :datetime, null: false
     end
 
-    if ActiveRecord::Base.connection.adapter_name == "PostgreSQL"
-      execute "ALTER TABLE public_body_tags ADD CONSTRAINT fk_public_body_tags_public_body FOREIGN KEY (public_body_id) REFERENCES public_bodies(id)"
+    if ActiveRecord::Base.connection.adapter_name == 'PostgreSQL'
+      execute 'ALTER TABLE public_body_tags ADD CONSTRAINT fk_public_body_tags_public_body FOREIGN KEY (public_body_id) REFERENCES public_bodies(id)'
     end
 
     # MySQL cannot index text blobs like this
     # TODO: perhaps should change :name to be a :string
-    if ActiveRecord::Base.connection.adapter_name != "MySQL"
+    if ActiveRecord::Base.connection.adapter_name != 'MySQL'
       add_index :public_body_tags, [:public_body_id, :name], unique: true
     end
   end

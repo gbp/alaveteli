@@ -111,7 +111,7 @@ RSpec.describe AdminHolidaysController do
   describe 'PUT update' do
     before do
       @holiday = FactoryBot.create(:holiday, day: Date.new(2010, 1, 1),
-                                   description: "Test Holiday")
+                                   description: 'Test Holiday')
       put :update, params: {
                      id: @holiday.id,
                      holiday: { description: 'New Test Holiday' }
@@ -165,7 +165,7 @@ RSpec.describe AdminHolidaysController do
     end
 
     it 'tells the admin the holiday has been destroyed' do
-      msg = "Holiday successfully destroyed"
+      msg = 'Holiday successfully destroyed'
       expect(flash[:notice]).to eq(msg)
     end
 

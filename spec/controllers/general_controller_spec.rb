@@ -71,11 +71,11 @@ RSpec.describe GeneralController do
   end
 end
 
-RSpec.describe GeneralController, "when showing the frontpage" do
+RSpec.describe GeneralController, 'when showing the frontpage' do
   render_views
 
   before do
-    public_body = mock_model(PublicBody, name: "Example Public Body",
+    public_body = mock_model(PublicBody, name: 'Example Public Body',
                              url_name: 'example_public_body')
     info_request = mock_model(InfoRequest, public_body: public_body,
                               title: 'Example Request',
@@ -90,7 +90,7 @@ RSpec.describe GeneralController, "when showing the frontpage" do
     allow(controller).to receive(:perform_search).and_return(search_result)
   end
 
-  it "should render the front page successfully" do
+  it 'should render the front page successfully' do
     get :frontpage
     expect(response).to be_successful
   end
@@ -102,13 +102,13 @@ RSpec.describe GeneralController, "when showing the frontpage" do
     )
   end
 
-  it "should render the front page with default language" do
+  it 'should render the front page with default language' do
     get :frontpage
     expect(response.body).to have_css('html[lang="en"]')
   end
 
-  it "should render the front page with default language" do
-    with_default_locale("es") do
+  it 'should render the front page with default language' do
+    with_default_locale('es') do
       get :frontpage
       expect(response.body).to have_css('html[lang="es"]')
     end
@@ -121,12 +121,12 @@ RSpec.describe GeneralController, "when showing the frontpage" do
     expect(successful_request_feed[:title]).to eq('Successful requests')
   end
 
-  it "should render the front page with default language and ignore the browser setting" do
+  it 'should render the front page with default language and ignore the browser setting' do
     allow(AlaveteliConfiguration).to receive(:use_default_browser_language).
       and_return(false)
-    accept_language = "en-GB,en-US;q=0.8,en;q=0.6"
+    accept_language = 'en-GB,en-US;q=0.8,en;q=0.6'
     request.env['HTTP_ACCEPT_LANGUAGE'] = accept_language
-    with_default_locale("es") do
+    with_default_locale('es') do
       get :frontpage
       expect(response.body).to have_css('html[lang="es"]')
     end
@@ -135,7 +135,7 @@ RSpec.describe GeneralController, "when showing the frontpage" do
   it "should render the front page with browser-selected language when there's no default set" do
     allow(AlaveteliConfiguration).to receive(:use_default_browser_language).
       and_return(true)
-    accept_language = "es-ES,en-GB,en-US;q=0.8,en;q=0.6"
+    accept_language = 'es-ES,en-GB,en-US;q=0.8,en;q=0.6'
     request.env['HTTP_ACCEPT_LANGUAGE'] = accept_language
     get :frontpage
     expect(response.body).to have_css('html[lang="es"]')
@@ -149,7 +149,7 @@ RSpec.describe GeneralController, "when showing the frontpage" do
   end
 
   describe 'when using locales' do
-    it "should use our test PO files rather than the application one" do
+    it 'should use our test PO files rather than the application one' do
       cookies[:locale] = 'es'
       get :frontpage
       expect(response.body).to match(/XOXO/)
@@ -181,7 +181,7 @@ RSpec.describe GeneralController, "when showing the frontpage" do
       expect(session[:user_id]).to be_nil
     end
 
-    it "should render the front page successfully with post_redirect if post_params is not set" do
+    it 'should render the front page successfully with post_redirect if post_params is not set' do
       session[:post_redirect_token] = 'orphaned_token'
       get :frontpage, params: { post_redirect: 1 }
       expect(response).to be_successful
@@ -255,63 +255,63 @@ end
 RSpec.describe GeneralController, 'when using search' do
   render_views
 
-  it "should redirect from search query URL to pretty URL" do
-    post :search_redirect, params: { query: "mouse" }
+  it 'should redirect from search query URL to pretty URL' do
+    post :search_redirect, params: { query: 'mouse' }
     expect(response).
-      to redirect_to(action: 'search', combined: "mouse", view: "all")
+      to redirect_to(action: 'search', combined: 'mouse', view: 'all')
   end
 
-  it "should redirect from query string search to URL-based page" do
-    get :search_redirect, params: { query: "bob" }
+  it 'should redirect from query string search to URL-based page' do
+    get :search_redirect, params: { query: 'bob' }
     expect(response).
-      to redirect_to(action: 'search', combined: "bob", view: "all")
+      to redirect_to(action: 'search', combined: 'bob', view: 'all')
   end
 
-  it "should not strip quotes from a quoted query" do
+  it 'should not strip quotes from a quoted query' do
     stub_search_results(has_normal_search_terms: true)
 
     post :search_redirect, params: { query: '"mouse stilton"' }
     expect(response).
       to redirect_to(action: 'search',
                      combined: '"mouse stilton"',
-                     view: "all")
+                     view: 'all')
   end
 
-  it "should populate all three assigns for /all searches" do
+  it 'should populate all three assigns for /all searches' do
     stub_search_results(has_normal_search_terms: true)
 
-    get :search, params: { combined: "bob/all" }
+    get :search, params: { combined: 'bob/all' }
 
     expect(assigns[:request_results]).to be_a(Search::Results)
     expect(assigns[:user_results]).to be_a(Search::Results)
     expect(assigns[:body_results]).to be_a(Search::Results)
   end
 
-  it "should only populate users for /users searches" do
+  it 'should only populate users for /users searches' do
     stub_search_results(items: [users(:bob_smith_user)])
 
-    get :search, params: { combined: "bob/users" }
+    get :search, params: { combined: 'bob/users' }
 
     expect(assigns[:request_results]).to be_nil
     expect(assigns[:user_results]).to be_present
     expect(assigns[:body_results]).to be_nil
   end
 
-  it "should only populate bodies for /bodies searches" do
+  it 'should only populate bodies for /bodies searches' do
     public_body = public_bodies(:geraldine_public_body)
     stub_search_results(items: [public_body])
 
-    get :search, params: { combined: "bob/bodies" }
+    get :search, params: { combined: 'bob/bodies' }
 
     expect(assigns[:request_results]).to be_nil
     expect(assigns[:user_results]).to be_nil
     expect(assigns[:body_results]).to be_present
   end
 
-  it "should only populate requests for /requests searches" do
+  it 'should only populate requests for /requests searches' do
     stub_request_search_results(items: [info_requests(:fancy_dog_request)])
 
-    get :search, params: { combined: "bob/requests" }
+    get :search, params: { combined: 'bob/requests' }
 
     expect(assigns[:request_results]).to be_present
     expect(assigns[:user_results]).to be_nil
@@ -321,15 +321,15 @@ RSpec.describe GeneralController, 'when using search' do
   it 'should render spelling suggestion when available' do
     stub_search_results(spelling_correction: 'bob')
 
-    get :search, params: { combined: "rob/users" }
+    get :search, params: { combined: 'rob/users' }
 
     expect(response.body).to include('did_you_mean')
   end
 
-  it "should show tracking links for requests-only searches" do
+  it 'should show tracking links for requests-only searches' do
     stub_request_search_results(items: [info_requests(:fancy_dog_request)])
 
-    get :search, params: { combined: "bob/requests" }
+    get :search, params: { combined: 'bob/requests' }
 
     expect(response.body).to include('Track this search')
   end
@@ -342,10 +342,10 @@ RSpec.describe GeneralController, 'when using search' do
         'Syntax: <expression> AND <expression>'
     )
 
-    get :search, params: { combined: "test AND" }
+    get :search, params: { combined: 'test AND' }
 
     expect(flash[:error]).to match(/Your query was not quite right/)
-    expect(response).to redirect_to(action: 'search', combined: "")
+    expect(response).to redirect_to(action: 'search', combined: '')
   end
 
   it 'should prioritise direct matches of public body names' do
@@ -373,23 +373,23 @@ RSpec.describe GeneralController, 'when using search' do
   end
 
   it 'should show "Browse all" link if there are no results for a search restricted to bodies' do
-    get :search, params: { combined: "noresultsshouldbefound/bodies" }
+    get :search, params: { combined: 'noresultsshouldbefound/bodies' }
     expect(response.body).to include('Browse all')
   end
 
-  it "should show help when searching for nothing" do
+  it 'should show help when searching for nothing' do
     get :search_redirect, params: { query: nil }
     expect(response).to render_template('search')
     expect(assigns[:total_hits]).to be_nil
     expect(assigns[:query]).to be_nil
   end
 
-  it "should not log a logged-in user out when searching" do
+  it 'should not log a logged-in user out when searching' do
     user = FactoryBot.create(:user)
     sign_in user
     stub_search_results(has_normal_search_terms: true)
 
-    get :search, params: { combined: "test/all" }
+    get :search, params: { combined: 'test/all' }
 
     expect(session[:user_id]).to eq(user.id)
   end
@@ -406,14 +406,14 @@ RSpec.describe GeneralController, 'when using search' do
     expect(assigns[:requests_per_page]).to eq(25)
   end
 
-  context "when passed a non-HTML request" do
-    it "raises unknown format error" do
+  context 'when passed a non-HTML request' do
+    it 'raises unknown format error' do
       expect do
         get :search, params: { combined: '"fancy dog"', format: :json }
       end.to raise_error ActionController::UnknownFormat
     end
 
-    it "does not call the search" do
+    it 'does not call the search' do
       expect(controller).not_to receive(:perform_search)
       begin
         get :search, params: { combined: '"fancy dog"', format: :json }

@@ -115,7 +115,7 @@ module IncomingMessage::Attachments
     if cached_attachment_text_clipped.nil?
       # As side effect, get_attachment_text_full makes snippet text
       attachment_text = get_attachment_text_full
-      raise "internal error" if cached_attachment_text_clipped.nil?
+      raise 'internal error' if cached_attachment_text_clipped.nil?
     end
 
     cached_attachment_text_clipped
@@ -130,7 +130,7 @@ module IncomingMessage::Attachments
     get_attachments_for_display.each do |attachment|
       ext = AlaveteliFileTypes.mimetype_to_extension(attachment.content_type)
       if ext.nil? && !attachment.filename.nil?
-        ext = File.extname(attachment.filename).gsub(/^[.]/, "")
+        ext = File.extname(attachment.filename).gsub(/^[.]/, '')
       end
       ret[ext] = 1 unless ext.nil?
     end
@@ -229,8 +229,8 @@ module IncomingMessage::Attachments
     if non_public_old_attachments.any?
       # if there are non public attachments error as we don't want to re-build
       # and lose the prominence as this will make them public
-      raise UnableToExtractAttachments, "unable to extract attachments due " \
-        "to prominence of attachments " \
+      raise UnableToExtractAttachments, 'unable to extract attachments due ' \
+        'to prominence of attachments ' \
         "(ID=#{non_public_old_attachments.map(&:id).join(', ')})"
     end
 
@@ -238,8 +238,8 @@ module IncomingMessage::Attachments
     if locked_old_attachments.any?
       # if there are locked attachments error as we don't want to re-build and
       # lose any changes made outside Alaveteli
-      raise UnableToExtractAttachments, "unable to extract attachments due " \
-        "to locked attachments " \
+      raise UnableToExtractAttachments, 'unable to extract attachments due ' \
+        'to locked attachments ' \
         "(ID=#{locked_old_attachments.map(&:id).join(', ')})"
     end
 

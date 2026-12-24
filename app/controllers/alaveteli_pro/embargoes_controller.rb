@@ -19,13 +19,13 @@ class AlaveteliPro::EmbargoesController < AlaveteliPro::BaseController
 
     @embargo = AlaveteliPro::Embargo.new(embargo_params)
     if @embargo.save
-      flash[:notice] = _("Your request will now be private on " \
-                         "{{site_name}} until {{expiry_date}}.",
+      flash[:notice] = _('Your request will now be private on ' \
+                         '{{site_name}} until {{expiry_date}}.',
                          site_name: site_name,
                          expiry_date: I18n.l(
                            @embargo.publish_at, format: '%d %B %Y'))
     else
-      flash[:error] = _("Sorry, something went wrong updating your " \
+      flash[:error] = _('Sorry, something went wrong updating your ' \
                         "request's privacy settings, please try again.")
     end
 
@@ -41,10 +41,10 @@ class AlaveteliPro::EmbargoesController < AlaveteliPro::BaseController
 
     if @embargo.destroy
       @info_request.log_event('expire_embargo', {})
-      flash[:notice] = _("Your request is now public!")
+      flash[:notice] = _('Your request is now public!')
     else
-      flash[:error] = _("Sorry, something went wrong publishing your " \
-                        "request, please try again.")
+      flash[:error] = _('Sorry, something went wrong publishing your ' \
+                        'request, please try again.')
     end
     redirect_to request_url(@info_request)
   end
@@ -59,10 +59,10 @@ class AlaveteliPro::EmbargoesController < AlaveteliPro::BaseController
       @info_request_batch.embargo_duration = nil
       @info_request_batch.save!
       @info_request_batch.log_event('expire_embargo', {})
-      flash[:notice] = _("Your requests are now public!")
+      flash[:notice] = _('Your requests are now public!')
     else
-      flash[:error] = _("Sorry, something went wrong publishing your " \
-                        "requests, please try again.")
+      flash[:error] = _('Sorry, something went wrong publishing your ' \
+                        'requests, please try again.')
     end
     if params[:info_request_id]
       @info_request = InfoRequest.find(params[:info_request_id])

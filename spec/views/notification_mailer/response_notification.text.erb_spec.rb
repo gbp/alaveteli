@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "notification_mailer/response_notification" do
+RSpec.describe 'notification_mailer/response_notification' do
   let(:notification) { FactoryBot.create(:notification) }
   let(:info_request_event) { notification.info_request_event }
   let(:incoming_message) { info_request_event.incoming_message }
@@ -11,7 +11,7 @@ RSpec.describe "notification_mailer/response_notification" do
       and_return("l'Information")
   end
 
-  it "does not add HTMLEntities to the FOI law title" do
+  it 'does not add HTMLEntities to the FOI law title' do
     allow(info_request).to receive(:legislation).and_return(
       FactoryBot.build(:legislation, full: "Test's Law")
     )
@@ -21,7 +21,7 @@ RSpec.describe "notification_mailer/response_notification" do
     expect(response).to match("the Test's Law request")
   end
 
-  it "does not add HTMLEntities to the site name" do
+  it 'does not add HTMLEntities to the site name' do
     assign(:info_request, info_request)
     assign(:incoming_message, incoming_message)
     render
