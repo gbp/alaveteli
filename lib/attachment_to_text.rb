@@ -241,14 +241,14 @@ class AttachmentToText
   end
 
   def combine_csv_files_with_sheet_names(tempfile)
-    Dir.glob("*.csv").each_with_object('') do |path, memo|
+    Dir.glob('*.csv').each_with_object('') do |path, memo|
       # Remove the .csv extension and tempfile prefix, leaving the sheet name
       sheet_name =
-        File.basename(path, ".csv").
+        File.basename(path, '.csv').
         gsub("#{File.basename(tempfile.path)}-", '')
 
       content =
-        File.read(path, encoding: "UTF-8", invalid: :replace, undef: :replace)
+        File.read(path, encoding: 'UTF-8', invalid: :replace, undef: :replace)
 
       memo << "=== #{sheet_name} ===\n\n#{content}\n"
     end.chomp
@@ -272,7 +272,7 @@ class AttachmentToText
   end
 
   def extract_zip_file(zip_file)
-    text = ""
+    text = ''
     zip_file.each do |entry|
       if entry.file?
         filename = entry.to_s

@@ -11,7 +11,7 @@ class ChangeClassificationSystem < ActiveRecord::Migration[4.2] # 2.0
     InfoRequest.update_all "awaiting_description = 't' where (select count(*) from incoming_messages where info_request_id = info_requests.id) > 0"
 
     add_column :info_requests, :described_last_incoming_message_id, :integer
-    InfoRequest.update_all "described_last_incoming_message_id = null"
+    InfoRequest.update_all 'described_last_incoming_message_id = null'
   end
 
   def self.down

@@ -8,7 +8,7 @@ RSpec.describe AlaveteliMailPoller do
     context 'if the mail retrieval config is not set to poll a POP server' do
       before do
         allow(AlaveteliConfiguration).
-        to receive(:production_mailer_retriever_method).and_return("passive")
+        to receive(:production_mailer_retriever_method).and_return('passive')
       end
 
       it 'does not create a poller' do
@@ -57,7 +57,7 @@ RSpec.describe AlaveteliMailPoller do
         before do
           allow(mockpop3.mails.first).
             to receive(:unique_id).
-              and_raise(Net::POPError.new("Error code"))
+              and_raise(Net::POPError.new('Error code'))
         end
 
         it 'sends an exception notification' do
@@ -72,7 +72,7 @@ RSpec.describe AlaveteliMailPoller do
         before do
           allow(mockpop3.mails.first).
             to receive(:pop).
-              and_raise(Net::POPError.new("Error code"))
+              and_raise(Net::POPError.new('Error code'))
         end
 
         it 'sends an exception notification' do
@@ -120,7 +120,7 @@ RSpec.describe AlaveteliMailPoller do
         before do
           allow(RequestMailer).to receive(:receive).
             with(mockpop3.mails.first.pop).
-              and_raise(ActiveRecord::StatementInvalid.new("Deadlock"))
+              and_raise(ActiveRecord::StatementInvalid.new('Deadlock'))
         end
 
         it 'stores the unique ID with a retry time of 30 minutes from now' do
@@ -149,7 +149,7 @@ RSpec.describe AlaveteliMailPoller do
         before do
           allow(mockpop3.mails.first).
             to receive(:delete).
-              and_raise(Net::POPError.new("Error code"))
+              and_raise(Net::POPError.new('Error code'))
         end
 
         it 'stores the unique ID with no retry time' do

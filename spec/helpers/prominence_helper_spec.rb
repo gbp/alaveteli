@@ -63,7 +63,7 @@ RSpec.describe ProminenceHelper do
 
     let(:reason) do
       "There are various reasons why we might have done this, sorry we can't " \
-      "be more specific here."
+      'be more specific here.'
     end
 
     let(:sign_in_message) do
@@ -106,7 +106,7 @@ RSpec.describe ProminenceHelper do
       let(:current_user) { nil }
 
       it 'returns expected message' do
-        is_expected.to include "This request has been hidden."
+        is_expected.to include 'This request has been hidden.'
         is_expected.to include reason
         is_expected.to_not include sign_in_request
         is_expected.to include contact_us
@@ -119,7 +119,7 @@ RSpec.describe ProminenceHelper do
       let(:current_user) { requester }
 
       it 'returns expected message' do
-        is_expected.to include "This request has been hidden."
+        is_expected.to include 'This request has been hidden.'
         is_expected.to include reason
         is_expected.to_not include sign_in_request
         is_expected.to include contact_us

@@ -41,15 +41,15 @@ module AlaveteliPro
     TWELVE_MONTHS = 364.days
 
     DURATIONS = {
-      "3_months" => proc { THREE_MONTHS },
-      "6_months" => proc { SIX_MONTHS },
-      "12_months" => proc { TWELVE_MONTHS }
+      '3_months' => proc { THREE_MONTHS },
+      '6_months' => proc { SIX_MONTHS },
+      '12_months' => proc { TWELVE_MONTHS }
     }.freeze
 
-    scope :expiring, -> { where("publish_at <= ?", expiring_soon_time) }
+    scope :expiring, -> { where('publish_at <= ?', expiring_soon_time) }
 
     def set_default_duration
-      self.embargo_duration ||= "3_months"
+      self.embargo_duration ||= '3_months'
     end
 
     def allowed_durations
@@ -121,7 +121,7 @@ module AlaveteliPro
                    ON ire.info_request_id = embargoes.info_request_id
                    AND ire.created_at = embargoes.expiring_notification_at
                    AND ire.event_type = 'embargo_expiring'"
-      embargoes = expiring.joins(query).where("ire.info_request_id IS NULL")
+      embargoes = expiring.joins(query).where('ire.info_request_id IS NULL')
       embargoes.find_each(batch_size: 200) do |embargo|
         info_request = embargo.info_request
         event = info_request.log_event(

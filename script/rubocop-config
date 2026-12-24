@@ -94,7 +94,7 @@ def groupings_from_config(config)
 end
 
 def write_config(config, comments)
-  yaml_groups = ["---"]
+  yaml_groups = ['---']
 
   non_cops_groupings_from_config(config).each do |g|
     yaml_groups << config.slice(g).to_yaml.sub(/---\n/, '')

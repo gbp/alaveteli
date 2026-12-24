@@ -32,14 +32,14 @@ RSpec.describe AlaveteliPro::SubscriptionMailer, feature: [:alaveteli_pro] do
       end
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
         user.locale = 'es'
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         expect(subject.subject).
-          to eq "*** Spanish missing *** Alaveteli Professional"
+          to eq '*** Spanish missing *** Alaveteli Professional'
       end
     end
   end

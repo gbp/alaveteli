@@ -27,14 +27,14 @@ RSpec.describe 'viewing requests that are part of a batch in alaveteli_pro' do
       it 'does not show an embargo end date' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).not_to have_content "Private until"
+          expect(page).not_to have_content 'Private until'
         end
       end
 
       it 'does not prompt the user to publish their request' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).not_to have_content "Publish request"
+          expect(page).not_to have_content 'Publish request'
         end
       end
 
@@ -46,7 +46,7 @@ RSpec.describe 'viewing requests that are part of a batch in alaveteli_pro' do
         it 'does not show the privacy sidebar' do
           using_pro_session(pro_user_session) do
             browse_pro_request(info_request.url_title)
-            expect(page).not_to have_css("h2", text: "Privacy")
+            expect(page).not_to have_css('h2', text: 'Privacy')
           end
         end
 
@@ -63,7 +63,7 @@ RSpec.describe 'viewing requests that are part of a batch in alaveteli_pro' do
       it 'shows the privacy sidebar' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).to have_css("h2", text: "Privacy")
+          expect(page).to have_css('h2', text: 'Privacy')
         end
       end
 
@@ -78,14 +78,14 @@ RSpec.describe 'viewing requests that are part of a batch in alaveteli_pro' do
       it 'does not show the option to add an embargo' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).not_to have_content "Keep private for"
+          expect(page).not_to have_content 'Keep private for'
         end
       end
 
       it 'does not allow the user to link to individual messages' do
         using_pro_session(pro_user_session) do
           browse_pro_request(info_request.url_title)
-          expect(page).not_to have_content("Link to this")
+          expect(page).not_to have_content('Link to this')
         end
       end
 
@@ -101,7 +101,7 @@ RSpec.describe 'viewing requests that are part of a batch in alaveteli_pro' do
         it 'shows the option to extend the embargo' do
           using_pro_session(pro_user_session) do
             browse_pro_request(info_request.url_title)
-            expect(page).to have_content "Keep private for"
+            expect(page).to have_content 'Keep private for'
           end
         end
       end
@@ -122,7 +122,7 @@ RSpec.describe 'viewing requests that are part of a batch in alaveteli_pro' do
                                           strftime('%-d %B %Y')
             browse_pro_request(info_request.url_title)
             expect(page).
-              to have_content("You will be able to extend this privacy " \
+              to have_content('You will be able to extend this privacy ' \
                               "period from #{expiring_notification}")
           end
         end
@@ -136,7 +136,7 @@ RSpec.describe 'viewing requests that are part of a batch in alaveteli_pro' do
         it 'does not show the option to extend the embargo' do
           using_pro_session(pro_user_session) do
             browse_pro_request(info_request.url_title)
-            expect(page).not_to have_content "Keep private for"
+            expect(page).not_to have_content 'Keep private for'
           end
         end
       end

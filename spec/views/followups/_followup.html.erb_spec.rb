@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "followups/_followup" do
+RSpec.describe 'followups/_followup' do
   let(:info_request) { FactoryBot.create(:info_request) }
 
   before do
@@ -11,23 +11,23 @@ RSpec.describe "followups/_followup" do
     assign :refusal_advice, RefusalAdvice.default(info_request)
   end
 
-  it "renders the normal title partial when the request is not embargoed" do
-    render partial: "followups/followup", locals: { incoming_message: nil }
+  it 'renders the normal title partial when the request is not embargoed' do
+    render partial: 'followups/followup', locals: { incoming_message: nil }
 
-    expect(view).to render_template(partial: "followups/_form_title")
+    expect(view).to render_template(partial: 'followups/_form_title')
   end
 
-  it "renders the pro title partial when the request is embargoed" do
+  it 'renders the pro title partial when the request is embargoed' do
     info_request = FactoryBot.create(:embargoed_request)
     assign :info_request, info_request
     assign :internal_review, false
     assign :outgoing_message, OutgoingMessage.new(info_request: info_request)
     assign :is_owning_user, true
 
-    render partial: "followups/followup", locals: { incoming_message: nil }
+    render partial: 'followups/followup', locals: { incoming_message: nil }
 
     expect(view).to render_template(
-      partial: "alaveteli_pro/followups/_embargoed_form_title"
+      partial: 'alaveteli_pro/followups/_embargoed_form_title'
     )
   end
 
@@ -35,7 +35,7 @@ RSpec.describe "followups/_followup" do
     context 'the authority is subject to FOI law' do
       it 'tells the user the authority should have responded by law' do
         travel_to(info_request.date_response_required_by + 2.days) do
-          render partial: "followups/followup",
+          render partial: 'followups/followup',
                  locals: { incoming_message: nil }
           expect(rendered).
             to have_content 'You can say that, by law, the authority should ' \
@@ -48,7 +48,7 @@ RSpec.describe "followups/_followup" do
       it 'tells the user the authority should have responded by law' do
         info_request.public_body.add_tag_if_not_already_present('foi_no')
         travel_to(info_request.date_response_required_by + 2.days) do
-          render partial: "followups/followup",
+          render partial: 'followups/followup',
                  locals: { incoming_message: nil }
           expect(rendered).
             to_not have_content 'You can say that, by law, the authority ' \
@@ -62,7 +62,7 @@ RSpec.describe "followups/_followup" do
     context 'the authority is subject to FOI law' do
       it 'tells the user the authority should have responded by law' do
         travel_to(info_request.date_very_overdue_after + 2.days) do
-          render partial: "followups/followup",
+          render partial: 'followups/followup',
                  locals: { incoming_message: nil }
           expect(rendered).
             to have_content 'You can say that, by law, under all ' \
@@ -76,7 +76,7 @@ RSpec.describe "followups/_followup" do
       it 'tells the user the authority should have responded by law' do
         info_request.public_body.add_tag_if_not_already_present('foi_no')
         travel_to(info_request.date_very_overdue_after + 2.days) do
-          render partial: "followups/followup",
+          render partial: 'followups/followup',
                  locals: { incoming_message: nil }
           expect(rendered).
             to_not have_content 'You can say that, by law, under all ' \
@@ -90,7 +90,7 @@ RSpec.describe "followups/_followup" do
   describe 'displaying followup contact options' do
     context 'without an incoming message' do
       it 'does not show the "other options" panel' do
-        render partial: "followups/followup", locals: { incoming_message: nil }
+        render partial: 'followups/followup', locals: { incoming_message: nil }
         expect(rendered).to_not have_content 'You can also write to'
       end
     end
@@ -101,7 +101,7 @@ RSpec.describe "followups/_followup" do
       end
 
       it 'shows the "other options" panel if the incoming message is not from the main contact address' do
-        render partial: "followups/followup",
+        render partial: 'followups/followup',
                locals: { incoming_message: incoming }
         expect(rendered).to have_content 'You can also write to'
       end
@@ -110,7 +110,7 @@ RSpec.describe "followups/_followup" do
         info_request.
           public_body.
             update_attribute(:request_email, 'bob@example.com')
-        render partial: "followups/followup",
+        render partial: 'followups/followup',
                locals: { incoming_message: incoming }
         expect(rendered).to_not have_content 'You can also write to'
       end

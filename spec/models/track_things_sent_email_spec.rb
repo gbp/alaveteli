@@ -13,5 +13,5 @@
 
 require 'spec_helper'
 
-RSpec.describe TrackThingsSentEmail, "when tracking things sent email" do
+RSpec.describe TrackThingsSentEmail, 'when tracking things sent email' do
 end

@@ -1,4 +1,4 @@
-shared_examples_for "an ActivityList::Item with standard #call_to_action" do
+shared_examples_for 'an ActivityList::Item with standard #call_to_action' do
   describe '#call_to_action' do
     it 'returns the text "View"' do
       expect(activity.call_to_action).to eq('View')
@@ -6,7 +6,7 @@ shared_examples_for "an ActivityList::Item with standard #call_to_action" do
   end
 end
 
-shared_examples_for "an ActivityList::Item with standard #description_urls" do
+shared_examples_for 'an ActivityList::Item with standard #description_urls' do
   describe '#description_urls' do
     it 'returns a hash of :public_body_name and :info_request_title' do
       expected_urls = { public_body_name:                         { text: event.info_request.public_body.name,

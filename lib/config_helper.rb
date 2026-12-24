@@ -13,6 +13,6 @@ module ConfigHelper
   end
 
   def blackhole_email
-    AlaveteliConfiguration.blackhole_prefix+"@"+AlaveteliConfiguration.incoming_email_domain
+    AlaveteliConfiguration.blackhole_prefix+'@'+AlaveteliConfiguration.incoming_email_domain
   end
 end

@@ -108,13 +108,13 @@ RSpec.describe PostRedirect do
   end
 end
 
-RSpec.describe PostRedirect, " when constructing" do
-  it "should generate a different token from email token" do
+RSpec.describe PostRedirect, ' when constructing' do
+  it 'should generate a different token from email token' do
     pr = PostRedirect.new
     expect(pr.token).not_to eq(pr.email_token)
   end
 
-  it "should generate a different token each time" do
+  it 'should generate a different token each time' do
     pr_1 = PostRedirect.new
     pr_2 = PostRedirect.new
     expect(pr_1.token).not_to be_nil
@@ -122,7 +122,7 @@ RSpec.describe PostRedirect, " when constructing" do
     expect(pr_1.token).not_to eq(pr_2.token)
   end
 
-  it "should generate a different email each time" do
+  it 'should generate a different email each time' do
     pr_1 = PostRedirect.new
     pr_2 = PostRedirect.new
     expect(pr_1.email_token).not_to be_nil
@@ -130,12 +130,12 @@ RSpec.describe PostRedirect, " when constructing" do
     expect(pr_1.email_token).not_to eq(pr_2.email_token)
   end
 
-  it "should generate a URL friendly token" do
+  it 'should generate a URL friendly token' do
     pr = PostRedirect.new
     expect(pr.token).to match(/[a-z0-9]+/)
   end
 
-  it "should generate an email friendly email token" do
+  it 'should generate an email friendly email token' do
     pr = PostRedirect.new
     expect(pr.email_token).to match(/[a-z0-9]+/)
   end
@@ -170,24 +170,24 @@ RSpec.describe PostRedirect, " when constructing" do
   end
 end
 
-RSpec.describe PostRedirect, " when accessing values" do
-  it "should convert post parameters into YAML and back successfully" do
+RSpec.describe PostRedirect, ' when accessing values' do
+  it 'should convert post parameters into YAML and back successfully' do
     pr = PostRedirect.new
-    example_post_params = { foo: 'this is stuff', bar: 83, humbug: "yikes!!!" }
+    example_post_params = { foo: 'this is stuff', bar: 83, humbug: 'yikes!!!' }
     pr.post_params = example_post_params
     expect(pr.post_params_yaml).to eq(example_post_params.to_yaml)
     expect(pr.post_params).to eq(example_post_params)
   end
 
-  it "should convert reason parameters into YAML and back successfully" do
+  it 'should convert reason parameters into YAML and back successfully' do
     pr = PostRedirect.new
-    example_reason_params = { foo: 'this is stuff', bar: 83, humbug: "yikes!!!" }
+    example_reason_params = { foo: 'this is stuff', bar: 83, humbug: 'yikes!!!' }
     pr.reason_params = example_reason_params
     expect(pr.reason_params_yaml).to eq(example_reason_params.to_yaml)
     expect(pr.reason_params).to eq(example_reason_params)
   end
 
-  it "should restore UTF8-heavy params stored under ruby 1.8 as UTF-8" do
+  it 'should restore UTF8-heavy params stored under ruby 1.8 as UTF-8' do
     pr = PostRedirect.new
     utf8_params = "--- \n:foo: !binary |\n  0KLQvtCz0LDRiCDR\n"
     pr.reason_params_yaml = utf8_params

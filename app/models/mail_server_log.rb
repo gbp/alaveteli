@@ -51,13 +51,13 @@ class MailServerLog < ApplicationRecord
   # Note: If you do use rotated log files (rather than files named by date), at some
   # point old loaded log lines will get deleted in the database.
   def self.load_file(file_name)
-    is_gz = file_name.include?(".gz")
-    file_name_db = is_gz ? file_name.gsub(".gz", "") : file_name
+    is_gz = file_name.include?('.gz')
+    file_name_db = is_gz ? file_name.gsub('.gz', '') : file_name
 
     # last_stat stores the mtime only to the microsecond
     modified = File.stat(file_name).mtime.floor(6)
     if modified.nil?
-      raise "MailServerLog.load_file: file not found " + file_name
+      raise 'MailServerLog.load_file: file not found ' + file_name
     end
 
     ActiveRecord::Base.transaction do
@@ -70,7 +70,7 @@ class MailServerLog < ApplicationRecord
         else
           # we're going to reparse the log file - clean up first
           SearchDocument.where(searchable: done.mail_server_logs).delete_all
-          MailServerLog.where("mail_server_log_done_id = ?", done.id).delete_all
+          MailServerLog.where('mail_server_log_done_id = ?', done.id).delete_all
         end
       else
         done = MailServerLogDone.new(filename: file_name_db)
@@ -130,7 +130,7 @@ class MailServerLog < ApplicationRecord
   # Returns nil if there is no queue id
   def self.extract_postfix_queue_id_from_syslog_line(line)
     # Assume the log file was written using syslog and parse accordingly
-    m = SyslogProtocol.parse("<13>" + line).content.match(/^\S+: (\S+):/)
+    m = SyslogProtocol.parse('<13>' + line).content.match(/^\S+: (\S+):/)
     m[1] if m
   end
 
@@ -158,11 +158,11 @@ class MailServerLog < ApplicationRecord
     # Look for line showing request was sent
     found = false
     ir.mail_server_logs.each do |mail_server_log|
-      test_outgoing = " <= " + ir.incoming_email + " "
+      test_outgoing = ' <= ' + ir.incoming_email + ' '
       if mail_server_log.line.include?(test_outgoing)
         # Check the from value is the same (it always will be, but may as well
         # be sure we are parsing the exim line right)
-        envelope_from = " from <" + ir.incoming_email + "> "
+        envelope_from = ' from <' + ir.incoming_email + '> '
         if !mail_server_log.line.include?(envelope_from)
           $stderr.puts("unexpected parsing of exim line: [#{mail_server_log.line.chomp}]")
         else
@@ -176,7 +176,7 @@ class MailServerLog < ApplicationRecord
   def self.request_postfix_sent?(ir)
     # dsn=2.0.0 is the magic word that says that postfix delivered the email
     # See http://tools.ietf.org/html/rfc3464
-    ir.mail_server_logs.any? { |l| l.line.include?("dsn=2.0.0") }
+    ir.mail_server_logs.any? { |l| l.line.include?('dsn=2.0.0') }
   end
 
   # Check that the last day of requests has been sent in Exim or Postfix and we got the
@@ -208,10 +208,10 @@ class MailServerLog < ApplicationRecord
         # effectively acts as a check for that.
 
         # *** don't comment out this STDERR line, it is the point of the function!
-        $stderr.puts("failed to find request sending in MTA logs for request " \
+        $stderr.puts('failed to find request sending in MTA logs for request ' \
                      "id #{info_request.id} #{info_request.url_title} (check " \
-                     "envelope from is being set to request address in Ruby, " \
-                     "and load-mail-server-logs crontab is working)")
+                     'envelope from is being set to request address in Ruby, ' \
+                     'and load-mail-server-logs crontab is working)')
         ok = false
       end
     end

@@ -20,15 +20,15 @@ require 'spec_helper'
 RSpec.describe AlaveteliPro::RequestSummary, type: :model do
   let(:public_bodies) { FactoryBot.create_list(:public_body, 3) }
   let(:public_body_names) do
-    public_bodies.sort { |x,y| x.name <=> y.name }.map(&:name).join(" ")
+    public_bodies.sort { |x,y| x.name <=> y.name }.map(&:name).join(' ')
   end
 
-  it "requires a summarisable" do
+  it 'requires a summarisable' do
     summary = FactoryBot.build(:request_summary, summarisable: nil)
     expect(summary).not_to be_valid
   end
 
-  it "validates that the summarisable is unique" do
+  it 'validates that the summarisable is unique' do
     summary = FactoryBot.create(:request_summary)
     # We specify fix_summarisable to be false so that the factory doesn't
     # try to sort out any duplication for us, as we explicitly want to test
@@ -39,24 +39,24 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
     expect(summary_2).not_to be_valid
   end
 
-  it "does not require a user" do
+  it 'does not require a user' do
     summary = FactoryBot.build(:request_summary, user: nil)
     expect(summary).to be_valid
   end
 
-  describe ".create_or_update_from" do
-    it "raises an ArgumentError if the request is of the wrong class" do
+  describe '.create_or_update_from' do
+    it 'raises an ArgumentError if the request is of the wrong class' do
       event = FactoryBot.create(:info_request_event)
       expect { AlaveteliPro::RequestSummary.create_or_update_from(event) }.
         to raise_error(ArgumentError)
     end
 
-    context "when the request already has a summary" do
-      it "updates the existing summary from a request" do
+    context 'when the request already has a summary' do
+      it 'updates the existing summary from a request' do
         summary = FactoryBot.create(:request_summary)
         request = summary.summarisable
         public_body = FactoryBot.create(:public_body)
-        request.title = "Updated title"
+        request.title = 'Updated title'
         request.public_body = public_body
         request.save!
 
@@ -78,15 +78,15 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
           to be_within(1.second).of(summary.summarisable.updated_at)
       end
 
-      it "updates the existing summary from a batch request" do
+      it 'updates the existing summary from a batch request' do
         batch = FactoryBot.create(
           :info_request_batch,
           public_bodies: public_bodies
         )
         summary = FactoryBot.create(:request_summary, summarisable: batch)
         public_body = FactoryBot.create(:public_body)
-        batch.title = "Updated title"
-        batch.body = "Updated body"
+        batch.title = 'Updated title'
+        batch.body = 'Updated body'
         batch.public_bodies << public_body
         batch.save!
         updated_summary = AlaveteliPro::RequestSummary.
@@ -111,7 +111,7 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
     end
 
     context "when the request doesn't already have a summary" do
-      it "creates a summary from an info_request" do
+      it 'creates a summary from an info_request' do
         request = FactoryBot.create(:info_request)
         summary = AlaveteliPro::RequestSummary.
           create_or_update_from(request)
@@ -131,7 +131,7 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
           to be_within(1.second).of(request.updated_at)
       end
 
-      it "creates a summary from a draft_info_request" do
+      it 'creates a summary from a draft_info_request' do
         draft = FactoryBot.create(:draft_info_request)
         summary = AlaveteliPro::RequestSummary.create_or_update_from(draft)
         expect(summary.title).to eq draft.title
@@ -150,7 +150,7 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
           to be_within(1.second).of(draft.updated_at)
       end
 
-      it "creates a summary from an info_request_batch" do
+      it 'creates a summary from an info_request_batch' do
         batch = FactoryBot.create(
           :info_request_batch,
           public_bodies: public_bodies
@@ -172,7 +172,7 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
           to be_within(1.second).of(batch.updated_at)
       end
 
-      it "creates a summary from an draft_info_request_batch" do
+      it 'creates a summary from an draft_info_request_batch' do
         draft = FactoryBot.create(
           :draft_info_request_batch,
           public_bodies: public_bodies
@@ -193,8 +193,8 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
       end
     end
 
-    describe "setting public body names" do
-      context "when the request is a draft with no public body" do
+    describe 'setting public body names' do
+      context 'when the request is a draft with no public body' do
         let(:draft) do
           FactoryBot.create(:draft_info_request, public_body: nil)
         end
@@ -202,28 +202,28 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
           AlaveteliPro::RequestSummary.create_or_update_from(draft)
         end
 
-        it "sets the public body names to nil" do
+        it 'sets the public body names to nil' do
           expect(summary.public_body_names).to be_nil
         end
       end
     end
 
-    describe "setting categories" do
-      context "when the request is a draft request" do
+    describe 'setting categories' do
+      context 'when the request is a draft request' do
         let(:draft) { FactoryBot.create(:draft_info_request) }
         let(:summary) do
           AlaveteliPro::RequestSummary.create_or_update_from(draft)
         end
 
-        it "adds the draft category" do
+        it 'adds the draft category' do
           expected_categories = [AlaveteliPro::RequestSummaryCategory.draft]
           expect(summary.request_summary_categories).
             to match_array expected_categories
         end
       end
 
-      context "when the request is a draft batch request" do
-        it "adds the draft category" do
+      context 'when the request is a draft batch request' do
+        it 'adds the draft category' do
           draft = FactoryBot.create(
             :draft_info_request_batch,
             public_bodies: public_bodies
@@ -236,14 +236,14 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
         end
       end
 
-      context "when the request has an expiring embargo" do
+      context 'when the request has an expiring embargo' do
         let(:request) { FactoryBot.create(:embargo_expiring_request) }
         let(:summary) do
           summary = AlaveteliPro::RequestSummary.
             create_or_update_from(request)
         end
 
-        it "adds the embargo_expiring category" do
+        it 'adds the embargo_expiring category' do
           expected_categories = [
             AlaveteliPro::RequestSummaryCategory.embargo_expiring,
             AlaveteliPro::RequestSummaryCategory.awaiting_response
@@ -253,7 +253,7 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
         end
       end
 
-      context "when the request is a batch with expiring embargoes" do
+      context 'when the request is a batch with expiring embargoes' do
         let(:batch) do
           FactoryBot.create(:info_request_batch,
                             public_bodies: public_bodies)
@@ -270,7 +270,7 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
           batch.reload
         end
 
-        it "adds the embargo_expiring category" do
+        it 'adds the embargo_expiring category' do
           expected_categories = [
             AlaveteliPro::RequestSummaryCategory.embargo_expiring,
             AlaveteliPro::RequestSummaryCategory.awaiting_response
@@ -280,13 +280,13 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
         end
       end
 
-      context "when the request is an InfoRequest" do
+      context 'when the request is an InfoRequest' do
         let(:request) { FactoryBot.create(:info_request) }
         let(:summary) do
           AlaveteliPro::RequestSummary.create_or_update_from(request)
         end
 
-        it "adds the phase as a category" do
+        it 'adds the phase as a category' do
           expected_categories = [
             AlaveteliPro::RequestSummaryCategory.awaiting_response
           ]
@@ -295,7 +295,7 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
         end
       end
 
-      context "when the request is an InfoRequestBatch" do
+      context 'when the request is an InfoRequestBatch' do
         let(:public_bodies) { FactoryBot.create_list(:public_body, 5) }
         let(:batch) do
           FactoryBot.create(:info_request_batch,
@@ -347,8 +347,8 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
     end
   end
 
-  describe ".category" do
-    it "returns summaries with the appropriate category" do
+  describe '.category' do
+    it 'returns summaries with the appropriate category' do
       draft = AlaveteliPro::RequestSummaryCategory.draft
       awaiting_response = AlaveteliPro::RequestSummaryCategory.
         awaiting_response
@@ -367,8 +367,8 @@ RSpec.describe AlaveteliPro::RequestSummary, type: :model do
     end
   end
 
-  describe ".not_category" do
-    it "returns summaries with the appropriate category" do
+  describe '.not_category' do
+    it 'returns summaries with the appropriate category' do
       # Make sure there aren't any random other request summaries around from
       # fixtures etc
       AlaveteliPro::RequestSummary.destroy_all

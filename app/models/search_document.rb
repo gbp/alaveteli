@@ -59,17 +59,17 @@ class SearchDocument < ApplicationRecord
                          end
     # remove some characters that postgresql is allergic to. These should never
     # reach this far though.
-    sanitized_query = query.scrub("").delete("\u0000")
+    sanitized_query = query.scrub('').delete("\u0000")
     query_values = { query: sanitized_query, language: sanitized_language }
 
     if model.nil?
-      doc_type_q = ""
+      doc_type_q = ''
     else
-      doc_type_q = "AND searchable_type = :model"
+      doc_type_q = 'AND searchable_type = :model'
       query_values[:model] = model.to_s
     end
 
-    public_q = admin_mode ? "" : "AND #{public_parent_condition}"
+    public_q = admin_mode ? '' : "AND #{public_parent_condition}"
 
     # and UNION them
     search_queries = []
@@ -99,11 +99,11 @@ class SearchDocument < ApplicationRecord
     if exact_mode
       # escape LIKE wildcards so the query text is matched literally
       query_values[:like_query] = "%#{sanitize_sql_like(sanitized_query)}%"
-      like_op = case_sensitive ? "LIKE" : "ILIKE"
+      like_op = case_sensitive ? 'LIKE' : 'ILIKE'
       if admin_mode
         adm_q = "OR raw_admin_content #{like_op} :like_query"
       else
-        adm_q = ""
+        adm_q = ''
       end
       search_queries << <<~SQL.chomp
         SELECT
@@ -213,7 +213,7 @@ class SearchDocument < ApplicationRecord
     if !model.nil? && !model.is_a?(Class)
       raise(
         ArgumentError,
-        "model should be a class, not its string representation"
+        'model should be a class, not its string representation'
       )
     end
 
@@ -225,7 +225,7 @@ class SearchDocument < ApplicationRecord
       values.
       concat(
         [
-          "simple",
+          'simple',
           nil
         ]
       )
@@ -257,10 +257,10 @@ class SearchDocument < ApplicationRecord
       SearchDocument.
         with(search_results: search_results).
         joins(
-          "JOIN search_results " \
-          "ON search_results.sd_id = search_documents.sd_id"
+          'JOIN search_results ' \
+          'ON search_results.sd_id = search_documents.sd_id'
         ).
-        order(Arel.sql("search_results.score DESC, search_documents.sd_id"))
+        order(Arel.sql('search_results.score DESC, search_documents.sd_id'))
     else
       record_id = "#{relation.quoted_table_name}." \
                   "#{relation.quoted_primary_key}"
@@ -277,7 +277,7 @@ class SearchDocument < ApplicationRecord
       relation.
         with(search_results: search_results, search_records: search_records).
         joins(
-          "JOIN search_records " \
+          'JOIN search_records ' \
           "ON search_records.searchable_type = '#{model}' " \
           "AND search_records.searchable_id = #{record_id}"
         ).

@@ -45,7 +45,7 @@ RSpec.describe InfoRequestHelper do
 
         allow(info_request).
           to receive(:calculate_status).
-          and_return("waiting_response")
+          and_return('waiting_response')
         allow(info_request).
           to receive(:date_response_required_by).
           and_return(Time.zone.now)
@@ -54,11 +54,11 @@ RSpec.describe InfoRequestHelper do
                         'title="2014-12-31 00:00:00 UTC">' \
                         'December 31, 2014</time>'
 
-        expected = "Currently <strong>waiting for a response</strong> from " \
+        expected = 'Currently <strong>waiting for a response</strong> from ' \
                    "#{ body_link }, they should respond promptly and " \
                    "normally no later than <strong>#{ response_date }" \
-                   "</strong> (<a href=\"/help/requesting#" \
-                   "quickly_response\">details</a>)."
+                   '</strong> (<a href="/help/requesting#' \
+                   'quickly_response">details</a>).'
 
         expect(status_text(info_request)).to eq(expected)
 
@@ -70,10 +70,10 @@ RSpec.describe InfoRequestHelper do
           body.add_tag_if_not_already_present('foi_no')
 
           allow(info_request).
-            to receive(:calculate_status).and_return("waiting_response")
+            to receive(:calculate_status).and_return('waiting_response')
 
-          expected = "(<a href=\"/help/requesting#authorities\">" \
-                     "details</a>)"
+          expected = '(<a href="/help/requesting#authorities">' \
+                     'details</a>)'
 
           expect(status_text(info_request)).to include(expected)
         end
@@ -90,7 +90,7 @@ RSpec.describe InfoRequestHelper do
 
         allow(info_request).
           to receive(:calculate_status).
-          and_return("waiting_response_overdue")
+          and_return('waiting_response_overdue')
         allow(info_request).
           to receive(:date_response_required_by).
           and_return(Time.zone.now)
@@ -99,11 +99,11 @@ RSpec.describe InfoRequestHelper do
                         'title="2014-12-31 00:00:00 UTC">' \
                         'December 31, 2014</time>'
 
-        expected = "Response to this request is <strong>delayed</strong>. " \
+        expected = 'Response to this request is <strong>delayed</strong>. ' \
                    "By law, #{ body_link } should normally have responded " \
-                   "<strong>promptly</strong> and by <strong>" \
+                   '<strong>promptly</strong> and by <strong>' \
                    "#{ response_date }</strong> " \
-                   "(<a href=\"/help/requesting#quickly_response\">details</a>)"
+                   '(<a href="/help/requesting#quickly_response">details</a>)'
 
         expect(status_text(info_request)).to eq(expected)
 
@@ -117,7 +117,7 @@ RSpec.describe InfoRequestHelper do
           travel_to(Time.zone.parse('2014-12-31'))
 
           allow(info_request).
-            to receive(:calculate_status).and_return("waiting_response_overdue")
+            to receive(:calculate_status).and_return('waiting_response_overdue')
           allow(info_request).
             to receive(:date_response_required_by).and_return(Time.zone.now)
 
@@ -125,12 +125,12 @@ RSpec.describe InfoRequestHelper do
                           'title="2014-12-31 00:00:00 UTC">' \
                           'December 31, 2014</time>'
 
-          expected = "Response to this request is <strong>delayed</strong>. " \
-                     "Although not legally required to do so, we would have " \
+          expected = 'Response to this request is <strong>delayed</strong>. ' \
+                     'Although not legally required to do so, we would have ' \
                      "expected #{ body_link } to have responded by " \
                      "<strong>#{ response_date }</strong> " \
-                     "(<a href=\"/help/requesting#authorities\">" \
-                     "details</a>)"
+                     '(<a href="/help/requesting#authorities">' \
+                     'details</a>)'
 
           expect(status_text(info_request)).to eq(expected)
 
@@ -149,7 +149,7 @@ RSpec.describe InfoRequestHelper do
 
         allow(info_request).
           to receive(:calculate_status).
-          and_return("waiting_response_very_overdue")
+          and_return('waiting_response_very_overdue')
         allow(info_request).
           to receive(:date_response_required_by).
           and_return(Time.zone.now)
@@ -161,11 +161,11 @@ RSpec.describe InfoRequestHelper do
         path = new_request_followup_path(
           info_request.url_title, internal_review: 1
         )
-        expected = "Response to this request is <strong>long overdue" \
-                   "</strong>. By law, under all circumstances, " \
+        expected = 'Response to this request is <strong>long overdue' \
+                   '</strong>. By law, under all circumstances, ' \
                    "#{ body_link } should have responded by now " \
-                   "(<a href=\"/help/requesting#quickly_response\">details" \
-                   "</a>). You can <strong>complain</strong> by " \
+                   '(<a href="/help/requesting#quickly_response">details' \
+                   '</a>). You can <strong>complain</strong> by ' \
                    "<a href=\"#{path}\">requesting an internal review</a>."
 
         expect(status_text(info_request)).to eq(expected)
@@ -181,7 +181,7 @@ RSpec.describe InfoRequestHelper do
 
           allow(info_request).
             to receive(:calculate_status).
-              and_return("waiting_response_very_overdue")
+              and_return('waiting_response_very_overdue')
 
           allow(info_request).
             to receive(:date_response_required_by).and_return(Time.zone.now)
@@ -193,12 +193,12 @@ RSpec.describe InfoRequestHelper do
           path = new_request_followup_path(
             info_request.url_title, internal_review: 1
           )
-          expected = "Response to this request is <strong>long overdue" \
-                     "</strong>. " \
-                     "Although not legally required to do so, we would have " \
+          expected = 'Response to this request is <strong>long overdue' \
+                     '</strong>. ' \
+                     'Although not legally required to do so, we would have ' \
                      "expected #{ body_link } to have responded by now " \
-                     "(<a href=\"/help/requesting#authorities\">details" \
-                     "</a>). You can <strong>complain</strong> by " \
+                     '(<a href="/help/requesting#authorities">details' \
+                     '</a>). You can <strong>complain</strong> by ' \
                      "<a href=\"#{path}\">requesting an internal review</a>."
 
           expect(status_text(info_request)).to eq(expected)
@@ -214,7 +214,7 @@ RSpec.describe InfoRequestHelper do
 
         allow(info_request).
           to receive(:calculate_status).
-          and_return("waiting_response_very_overdue")
+          and_return('waiting_response_very_overdue')
         allow(info_request).
           to receive(:date_response_required_by).
           and_return(Time.zone.now)
@@ -226,11 +226,11 @@ RSpec.describe InfoRequestHelper do
                         'title="2014-12-31 00:00:00 UTC">' \
                         'December 31, 2014</time>'
 
-        expected = "Response to this request is <strong>long overdue" \
-                   "</strong>. By law, under all circumstances, " \
+        expected = 'Response to this request is <strong>long overdue' \
+                   '</strong>. By law, under all circumstances, ' \
                    "#{ body_link } should have responded by now " \
-                   "(<a href=\"/help/requesting#quickly_response\">details" \
-                   "</a>)."
+                   '(<a href="/help/requesting#quickly_response">details' \
+                   '</a>).'
 
         expect(status_text(info_request)).to eq(expected)
 
@@ -242,10 +242,10 @@ RSpec.describe InfoRequestHelper do
       it 'returns a description' do
         body_link = %Q(<a href="/body/#{ body.url_name }">#{ body.name }</a>)
 
-        allow(info_request).to receive(:calculate_status).and_return("not_held")
+        allow(info_request).to receive(:calculate_status).and_return('not_held')
 
         expected = "#{ body_link } <strong>did not have</strong> the " \
-                   "information requested."
+                   'information requested.'
 
         expect(status_text(info_request)).to eq(expected)
       end
@@ -255,7 +255,7 @@ RSpec.describe InfoRequestHelper do
       it 'returns a description' do
         body_link = %Q(<a href="/body/#{ body.url_name }">#{ body.name }</a>)
 
-        allow(info_request).to receive(:calculate_status).and_return("rejected")
+        allow(info_request).to receive(:calculate_status).and_return('rejected')
 
         expected = "The request was <strong>refused</strong> by #{ body_link }."
 
@@ -268,7 +268,7 @@ RSpec.describe InfoRequestHelper do
         expected = 'The request was <strong>successful</strong>.'
         allow(info_request).
           to receive(:calculate_status).
-          and_return("successful")
+          and_return('successful')
         expect(status_text(info_request)).to eq(expected)
       end
     end
@@ -278,7 +278,7 @@ RSpec.describe InfoRequestHelper do
         expected = 'The request was <strong>partially successful</strong>.'
         allow(info_request).
           to receive(:calculate_status).
-          and_return("partially_successful")
+          and_return('partially_successful')
         expect(status_text(info_request)).to eq(expected)
       end
     end
@@ -287,7 +287,7 @@ RSpec.describe InfoRequestHelper do
       before do
         allow(info_request).
           to receive(:calculate_status).
-          and_return("waiting_clarification")
+          and_return('waiting_clarification')
       end
 
       it 'returns a description for the request owner' do
@@ -298,7 +298,7 @@ RSpec.describe InfoRequestHelper do
         path = new_request_followup_path(info_request.url_title)
         expected = "#{ body.name } is <strong>waiting for your clarification" \
                    "</strong>. Please <a href=\"#{path}\">send a follow up " \
-                   "message</a>."
+                   'message</a>.'
 
         actual = status_text(info_request, is_owning_user: true)
 
@@ -312,7 +312,7 @@ RSpec.describe InfoRequestHelper do
         sign_in_link = '<a href="/profile/sign_in?r=%2Frequest%2Fexample">' \
                        'sign in</a>'
 
-        expected = "The request is <strong>waiting for clarification" \
+        expected = 'The request is <strong>waiting for clarification' \
                    "</strong>. If you are #{ user_link }, please " \
                    "#{ sign_in_link } to send a follow up message."
 
@@ -347,7 +347,7 @@ RSpec.describe InfoRequestHelper do
       it 'returns a description' do
         allow(info_request).
           to receive(:calculate_status).
-          and_return("gone_postal")
+          and_return('gone_postal')
         expected = 'The authority would like to / has <strong>responded by ' \
                    'postal mail</strong> to this request.'
         expect(status_text(info_request)).to eq(expected)
@@ -358,10 +358,10 @@ RSpec.describe InfoRequestHelper do
       it 'returns a description' do
         allow(info_request).
           to receive(:calculate_status).
-          and_return("internal_review")
-        expected = "Waiting for an <strong>internal review</strong> by " \
+          and_return('internal_review')
+        expected = 'Waiting for an <strong>internal review</strong> by ' \
                    "<a href=\"/body/#{ body.url_name }\">#{ body.name }</a> " \
-                   "of their handling of this request."
+                   'of their handling of this request.'
         expect(status_text(info_request)).to eq(expected)
       end
     end
@@ -387,7 +387,7 @@ RSpec.describe InfoRequestHelper do
       it 'returns a description' do
         allow(info_request).
           to receive(:calculate_status).
-          and_return("requires_admin")
+          and_return('requires_admin')
         expected = 'This request has had an unusual response, and <strong>' \
                    'requires attention</strong> from the Alaveteli team.'
         expect(status_text(info_request)).to eq(expected)
@@ -398,7 +398,7 @@ RSpec.describe InfoRequestHelper do
       it 'returns a description' do
         allow(info_request).
           to receive(:calculate_status).
-          and_return("user_withdrawn")
+          and_return('user_withdrawn')
         expected = 'This request has been <strong>withdrawn</strong> by the ' \
                    'person who made it. There may be an explanation in the ' \
                    'correspondence below.'
@@ -410,7 +410,7 @@ RSpec.describe InfoRequestHelper do
       it 'returns a description' do
         allow(info_request).
           to receive(:calculate_status).
-          and_return("attention_requested")
+          and_return('attention_requested')
         expected = 'This request has been <strong>reported</strong> as ' \
                    'needing administrator attention.'
         expect(status_text(info_request)).to eq(expected)
@@ -421,7 +421,7 @@ RSpec.describe InfoRequestHelper do
       it 'returns a description' do
         allow(info_request).
           to receive(:calculate_status).
-          and_return("vexatious")
+          and_return('vexatious')
         expected = 'This request has been reviewed by an administrator ' \
                    'and is considered to be vexatious'
         expect(status_text(info_request)).to eq(expected)
@@ -430,7 +430,7 @@ RSpec.describe InfoRequestHelper do
 
     context 'not_foi' do
       it 'returns a description' do
-        allow(info_request).to receive(:calculate_status).and_return("not_foi")
+        allow(info_request).to receive(:calculate_status).and_return('not_foi')
         expected = 'This request has been reviewed by an administrator ' \
                    'and is considered not to be an FOI request'
         expect(status_text(info_request)).to eq(expected)
@@ -447,7 +447,7 @@ RSpec.describe InfoRequestHelper do
           it 'asks the user to answer the question' do
             expected = "We're waiting for " \
                        "#{user_link_for_request(info_request)} to read a " \
-                       "recent response and update the status."
+                       'recent response and update the status.'
             expect(message).to eq(expected)
           end
         end
@@ -456,7 +456,7 @@ RSpec.describe InfoRequestHelper do
           it 'asks the user to answer the question' do
             expected = "We're waiting for " \
                        "#{user_link_for_request(info_request)} to read " \
-                       "recent responses and update the status."
+                       'recent responses and update the status.'
             expect(plural_message).to eq(expected)
           end
         end
@@ -497,11 +497,11 @@ RSpec.describe InfoRequestHelper do
       context 'old, unclassified request' do
         context "when there's one new response" do
           it 'asks the user to answer the question' do
-            expected = "This request has an <strong>unknown status</strong>. " \
+            expected = 'This request has an <strong>unknown status</strong>. ' \
                        "We're waiting for someone to read a recent response " \
-                       "and update the status accordingly. Perhaps " \
-                       "<strong>you</strong> might like to help out by doing " \
-                       "that?"
+                       'and update the status accordingly. Perhaps ' \
+                       '<strong>you</strong> might like to help out by doing ' \
+                       'that?'
             actual = status_text(info_request,
                                  new_responses_count: 1,
                                  is_owning_user: false,
@@ -513,11 +513,11 @@ RSpec.describe InfoRequestHelper do
 
         context "when there's more than one new response" do
           it 'asks the user to answer the question' do
-            expected = "This request has an <strong>unknown status</strong>. " \
+            expected = 'This request has an <strong>unknown status</strong>. ' \
                        "We're waiting for someone to read recent responses " \
-                       "and update the status accordingly. Perhaps " \
-                       "<strong>you</strong> might like to help out by doing " \
-                       "that?"
+                       'and update the status accordingly. Perhaps ' \
+                       '<strong>you</strong> might like to help out by doing ' \
+                       'that?'
             actual = status_text(info_request,
                                  new_responses_count: 3,
                                  is_owning_user: false,
@@ -673,7 +673,7 @@ RSpec.describe InfoRequestHelper do
           "/request/#{incoming_message.info_request.url_title}" \
           "/response/#{incoming_message.id}/" \
           "attach/#{jpeg_attachment.url_part_number}" \
-          "/interesting.jpg?cookie_passthrough=1"
+          '/interesting.jpg?cookie_passthrough=1'
         )
       end
     end
@@ -684,7 +684,7 @@ RSpec.describe InfoRequestHelper do
           "/request/#{incoming_message.info_request.url_title}" \
           "/response/#{incoming_message.id}" \
           "/attach/html/#{jpeg_attachment.url_part_number}" \
-          "/interesting.jpg.html"
+          '/interesting.jpg.html'
         )
       end
     end
@@ -711,11 +711,11 @@ RSpec.describe InfoRequestHelper do
     context 'when given no format options' do
       it 'returns the URL to the attachment with a cookie cookie_passthrough param' do
         expect(attachment_url(jpeg_attachment)).to eq(
-          "http://test.host" \
+          'http://test.host' \
           "/request/#{incoming_message.info_request.url_title}" \
           "/response/#{incoming_message.id}" \
           "/attach/#{jpeg_attachment.url_part_number}" \
-          "/interesting.jpg?cookie_passthrough=1"
+          '/interesting.jpg?cookie_passthrough=1'
         )
       end
     end
@@ -723,11 +723,11 @@ RSpec.describe InfoRequestHelper do
     context 'when cookie_passthrough is false' do
       it 'returns the URL without a cookie_passthrough param' do
         expect(attachment_url(jpeg_attachment, cookie_passthrough: false)).to eq(
-          "http://test.host" \
+          'http://test.host' \
           "/request/#{incoming_message.info_request.url_title}" \
           "/response/#{incoming_message.id}" \
           "/attach/#{jpeg_attachment.url_part_number}" \
-          "/interesting.jpg"
+          '/interesting.jpg'
         )
       end
     end
@@ -735,11 +735,11 @@ RSpec.describe InfoRequestHelper do
     context 'when given an html format option' do
       it 'returns the URL to the HTML version of the attachment' do
         expect(attachment_url(jpeg_attachment, html: true)).to eq(
-          "http://test.host" \
+          'http://test.host' \
           "/request/#{incoming_message.info_request.url_title}" \
           "/response/#{incoming_message.id}" \
           "/attach/html/#{jpeg_attachment.url_part_number}" \
-          "/interesting.jpg.html"
+          '/interesting.jpg.html'
         )
       end
     end

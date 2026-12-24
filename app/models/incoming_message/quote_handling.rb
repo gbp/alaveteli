@@ -6,7 +6,7 @@ module IncomingMessage::QuoteHandling
     # Remove quoted sections from emails (eventually the aim would be for this
     # to do as good a job as GMail does) TODO: bet it needs a proper parser
     # TODO: and this FOLDED_QUOTED_SECTION stuff is a mess
-    def remove_quoted_sections(text, replacement = "FOLDED_QUOTED_SECTION")
+    def remove_quoted_sections(text, replacement = 'FOLDED_QUOTED_SECTION')
       text = text.dup
       replacement = "\n" + replacement + "\n"
 
@@ -74,12 +74,12 @@ module IncomingMessage::QuoteHandling
       # Some silly Microsoft XML gets into parts marked as plain text.
       # e.g. http://www.whatdotheyknow.com/request/are_traffic_wardens_paid_commiss#incoming-401
       # Don't replace with "replacement" as it's pretty messy
-      text.gsub(/<\?xml:namespace[^>]*\/>/, " ")
+      text.gsub(/<\?xml:namespace[^>]*\/>/, ' ')
     end
   end
 
   # Lotus notes quoting yeuch!
-  def remove_lotus_quoting(text, replacement = "FOLDED_QUOTED_SECTION")
+  def remove_lotus_quoting(text, replacement = 'FOLDED_QUOTED_SECTION')
     text = text.dup
     return text if info_request.user_name.nil?
 

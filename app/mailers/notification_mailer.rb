@@ -7,10 +7,10 @@
 class NotificationMailer < ApplicationMailer
   def self.send_daily_notifications
     done_something = false
-    query = "notifications.frequency = ? AND " \
-            "notifications.send_after <= ? AND " \
-            "notifications.seen_at IS NULL AND " \
-            "notifications.expired = ?"
+    query = 'notifications.frequency = ? AND ' \
+            'notifications.send_after <= ? AND ' \
+            'notifications.seen_at IS NULL AND ' \
+            'notifications.expired = ?'
     users = User.
       includes(:notifications).
         references(:notifications).
@@ -85,7 +85,7 @@ class NotificationMailer < ApplicationMailer
     mail_user(
       user,
       subject: -> {
-        _("Your daily request summary from {{pro_site_name}}",
+        _('Your daily request summary from {{pro_site_name}}',
           pro_site_name: pro_site_name)
       }
     )
@@ -104,7 +104,7 @@ class NotificationMailer < ApplicationMailer
     mail_user(
       @info_request.user,
       subject: -> {
-        _("New response to your FOI request - {{request_title}}",
+        _('New response to your FOI request - {{request_title}}',
           request_title: @info_request.title.html_safe)
       },
       template_name: 'response_notification'
@@ -118,8 +118,8 @@ class NotificationMailer < ApplicationMailer
       @info_request.user,
       subject: -> {
         _(
-          "Your FOI request - {{request_title}} will be made public on " \
-          "{{site_name}} this week",
+          'Your FOI request - {{request_title}} will be made public on ' \
+          '{{site_name}} this week',
           request_title: @info_request.title.html_safe,
           site_name: site_name.html_safe
         )
@@ -135,8 +135,8 @@ class NotificationMailer < ApplicationMailer
       @info_request.user,
       subject: -> {
         _(
-          "Your FOI request - {{request_title}} has been made public on " \
-          "{{site_name}}",
+          'Your FOI request - {{request_title}} has been made public on ' \
+          '{{site_name}}',
           request_title: @info_request.title.html_safe,
           site_name: site_name.html_safe
         )
@@ -153,7 +153,7 @@ class NotificationMailer < ApplicationMailer
       @info_request.user,
       subject: -> {
         _(
-          "Delayed response to your FOI request - {{request_title}}",
+          'Delayed response to your FOI request - {{request_title}}',
           request_title: @info_request.title.html_safe
         )
       },
@@ -170,7 +170,7 @@ class NotificationMailer < ApplicationMailer
       subject: -> {
         _(
           "You're long overdue a response to your FOI request " \
-          "- {{request_title}}",
+          '- {{request_title}}',
           request_title: @info_request.title.html_safe
         )
       },

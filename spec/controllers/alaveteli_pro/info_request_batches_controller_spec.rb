@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-shared_examples_for "an info_request_batch action" do
+shared_examples_for 'an info_request_batch action' do
   context 'if the current_user is banned' do
     before do
       user.update!(ban_text: 'banned')
@@ -15,7 +15,7 @@ shared_examples_for "an info_request_batch action" do
     end
   end
 
-  it "sets @draft_info_request_batch from the draft_id param" do
+  it 'sets @draft_info_request_batch from the draft_id param' do
     with_feature_enabled(:alaveteli_pro) do
       action
       expect(assigns[:draft_info_request_batch]).to eq draft
@@ -23,7 +23,7 @@ shared_examples_for "an info_request_batch action" do
   end
 
   context "if the specified draft doesn't exist" do
-    it "raises ActiveRecord::RecordNotFound" do
+    it 'raises ActiveRecord::RecordNotFound' do
       with_feature_enabled(:alaveteli_pro) do
         params[:draft_id] = AlaveteliPro::DraftInfoRequestBatch.
           maximum(:id).next
@@ -37,14 +37,14 @@ shared_examples_for "an info_request_batch action" do
       sign_in other_user
     end
 
-    it "raises ActiveRecord::RecordNotFound" do
+    it 'raises ActiveRecord::RecordNotFound' do
       with_feature_enabled(:alaveteli_pro) do
         expect { action }.to raise_error(ActiveRecord::RecordNotFound)
       end
     end
   end
 
-  it "sets @info_request_batch" do
+  it 'sets @info_request_batch' do
     with_feature_enabled(:alaveteli_pro) do
       action
       expect(assigns[:info_request_batch]).not_to be_nil
@@ -54,7 +54,7 @@ shared_examples_for "an info_request_batch action" do
     end
   end
 
-  it "sets @example_info_request" do
+  it 'sets @example_info_request' do
     with_feature_enabled(:alaveteli_pro) do
       action
       expect(assigns[:example_info_request]).not_to be_nil
@@ -64,7 +64,7 @@ shared_examples_for "an info_request_batch action" do
     end
   end
 
-  it "sets @outgoing_message" do
+  it 'sets @outgoing_message' do
     with_feature_enabled(:alaveteli_pro) do
       action
       expect(assigns[:outgoing_message]).not_to be_nil
@@ -73,28 +73,28 @@ shared_examples_for "an info_request_batch action" do
     end
   end
 
-  context "when an embargo_duration is set on the draft" do
+  context 'when an embargo_duration is set on the draft' do
     before do
-      draft.embargo_duration = "12_months"
+      draft.embargo_duration = '12_months'
       draft.save!
     end
 
-    it "sets @embargo to an embargo with the same embargo_duration" do
+    it 'sets @embargo to an embargo with the same embargo_duration' do
       with_feature_enabled(:alaveteli_pro) do
         action
         expect(assigns[:embargo]).not_to be_nil
-        expect(assigns[:embargo].embargo_duration).to eq "12_months"
+        expect(assigns[:embargo].embargo_duration).to eq '12_months'
       end
     end
   end
 
-  context "when the embargo_duration is set to publish immediately on the draft" do
+  context 'when the embargo_duration is set to publish immediately on the draft' do
     before do
-      draft.embargo_duration = ""
+      draft.embargo_duration = ''
       draft.save!
     end
 
-    it "does not set @embargo" do
+    it 'does not set @embargo' do
       with_feature_enabled(:alaveteli_pro) do
         action
         expect(assigns[:embargo]).to be_nil
@@ -102,13 +102,13 @@ shared_examples_for "an info_request_batch action" do
     end
   end
 
-  context "when no embargo_duration is set on the draft" do
+  context 'when no embargo_duration is set on the draft' do
     before do
       draft.embargo_duration = nil
       draft.save!
     end
 
-    it "does not set @embargo" do
+    it 'does not set @embargo' do
       with_feature_enabled(:alaveteli_pro) do
         action
         expect(assigns[:embargo]).to be_nil
@@ -148,30 +148,30 @@ RSpec.describe AlaveteliPro::InfoRequestBatchesController do
     sign_in user
   end
 
-  describe "#new" do
+  describe '#new' do
     let(:action) { get :new, params: params }
 
-    it_behaves_like "an info_request_batch action"
+    it_behaves_like 'an info_request_batch action'
 
-    it "renders alaveteli_pro/info_requests/new" do
+    it 'renders alaveteli_pro/info_requests/new' do
       with_feature_enabled(:alaveteli_pro) do
         action
-        expect(response).to render_template("alaveteli_pro/info_requests/new")
+        expect(response).to render_template('alaveteli_pro/info_requests/new')
       end
     end
   end
 
-  describe "#preview" do
+  describe '#preview' do
     let(:action) { get :preview, params: params }
 
-    it_behaves_like "an info_request_batch action"
+    it_behaves_like 'an info_request_batch action'
 
-    context "when everything is valid" do
-      it "renders alaveteli_pro/info_requests/preview" do
+    context 'when everything is valid' do
+      it 'renders alaveteli_pro/info_requests/preview' do
         with_feature_enabled(:alaveteli_pro) do
           action
           expect(response).
-            to render_template("alaveteli_pro/info_requests/preview")
+            to render_template('alaveteli_pro/info_requests/preview')
         end
       end
     end
@@ -185,14 +185,14 @@ RSpec.describe AlaveteliPro::InfoRequestBatchesController do
       end
     end
 
-    context "when the draft is not valid" do
+    context 'when the draft is not valid' do
       before do
-        draft.body = ""
-        draft.title = ""
+        draft.body = ''
+        draft.title = ''
         draft.save!
       end
 
-      it "removes duplicate errors" do
+      it 'removes duplicate errors' do
         with_feature_enabled(:alaveteli_pro) do
           action
           expect(assigns[:info_request_batch].errors).to be_empty
@@ -203,21 +203,21 @@ RSpec.describe AlaveteliPro::InfoRequestBatchesController do
         end
       end
 
-      it "renders alaveteli_pro/info_requests/new" do
+      it 'renders alaveteli_pro/info_requests/new' do
         with_feature_enabled(:alaveteli_pro) do
           action
-          expect(response).to render_template("alaveteli_pro/info_requests/new")
+          expect(response).to render_template('alaveteli_pro/info_requests/new')
         end
       end
     end
   end
 
-  describe "#create" do
+  describe '#create' do
     let(:params) { { draft_id: draft.id } }
     let(:action) { post :create, params: params }
 
-    shared_examples "when batch is created" do
-      it "creates an info_request_batch" do
+    shared_examples 'when batch is created' do
+      it 'creates an info_request_batch' do
         with_feature_enabled(:alaveteli_pro) do
           expect { action }.to change { InfoRequestBatch.count }.by(1)
           new_batch = InfoRequestBatch.order(created_at: :desc).first
@@ -228,7 +228,7 @@ RSpec.describe AlaveteliPro::InfoRequestBatchesController do
         end
       end
 
-      it "destroys the draft" do
+      it 'destroys the draft' do
         with_feature_enabled(:alaveteli_pro) do
           title = draft.title
           expect { action }.
@@ -238,14 +238,14 @@ RSpec.describe AlaveteliPro::InfoRequestBatchesController do
         end
       end
 
-      it "sets batch_sent flash" do
+      it 'sets batch_sent flash' do
         with_feature_enabled(:alaveteli_pro) do
           action
           expect(flash[:batch_sent]).to eq(true)
         end
       end
 
-      it "redirects to show the batch" do
+      it 'redirects to show the batch' do
         with_feature_enabled(:alaveteli_pro) do
           action
           new_batch = InfoRequestBatch.order(created_at: :desc).first
@@ -255,10 +255,10 @@ RSpec.describe AlaveteliPro::InfoRequestBatchesController do
       end
     end
 
-    it_behaves_like "an info_request_batch action"
+    it_behaves_like 'an info_request_batch action'
 
-    context "when everything is valid" do
-      include_examples "when batch is created"
+    context 'when everything is valid' do
+      include_examples 'when batch is created'
     end
 
     context 'when the draft is a duplicate' do
@@ -274,7 +274,7 @@ RSpec.describe AlaveteliPro::InfoRequestBatchesController do
       let(:params) { { draft_id: draft.id, ignore_existing_batch: true } }
 
       include_context 'existing batch request'
-      include_examples "when batch is created"
+      include_examples 'when batch is created'
     end
 
     context 'when a user is below the rate limit' do
@@ -306,14 +306,14 @@ RSpec.describe AlaveteliPro::InfoRequestBatchesController do
       end
     end
 
-    context "when the draft is not valid" do
+    context 'when the draft is not valid' do
       before do
-        draft.body = ""
-        draft.title = ""
+        draft.body = ''
+        draft.title = ''
         draft.save!
       end
 
-      it "removes duplicate errors" do
+      it 'removes duplicate errors' do
         with_feature_enabled(:alaveteli_pro) do
           action
           expect(assigns[:info_request_batch].errors).to be_empty
@@ -324,10 +324,10 @@ RSpec.describe AlaveteliPro::InfoRequestBatchesController do
         end
       end
 
-      it "renders alaveteli_pro/info_requests/new" do
+      it 'renders alaveteli_pro/info_requests/new' do
         with_feature_enabled(:alaveteli_pro) do
           action
-          expect(response).to render_template("alaveteli_pro/info_requests/new")
+          expect(response).to render_template('alaveteli_pro/info_requests/new')
         end
       end
     end

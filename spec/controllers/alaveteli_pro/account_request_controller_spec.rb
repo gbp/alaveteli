@@ -1,8 +1,8 @@
 require 'spec_helper'
 
 RSpec.describe AlaveteliPro::AccountRequestController do
-  describe "#index" do
-    it "renders index" do
+  describe '#index' do
+    it 'renders index' do
       get :index
       expect(response).to render_template('index')
     end
@@ -13,7 +13,7 @@ RSpec.describe AlaveteliPro::AccountRequestController do
     end
   end
 
-  describe "#create" do
+  describe '#create' do
     let(:account_request_params) { { email: 'test@localhost',
                                     reason: 'Have a look around',
                                     marketing_emails: 'yes',

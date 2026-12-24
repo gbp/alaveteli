@@ -148,7 +148,7 @@ class InfoRequestEvent < ApplicationRecord
   }
 
   before_save(if: :only_editing_prominence_to_hide?) do
-    self.event_type = "hide"
+    self.event_type = 'hide'
   end
   after_create :update_request, if: :response?
   after_create :invalidate_cached_pages, unless: :no_xapian_reindex
@@ -174,12 +174,12 @@ class InfoRequestEvent < ApplicationRecord
     # call a custom SQL function to extract the relevant bits of JSON into the index,
     # to help keep the index size manageable.
     # Doing this in SQL is a lot faster than doing the same in ruby.
-    "cleanup_jsonb_for_search(params)": "A"
+    "cleanup_jsonb_for_search(params)": 'A'
   },
   root: :info_request
 
   def self.count_of_hides_by_week
-    where(event_type: "hide").group("date(date_trunc('week', created_at))").count.sort
+    where(event_type: 'hide').group("date(date_trunc('week', created_at))").count.sort
   end
 
   # TODO: Can possibly be made private
@@ -296,7 +296,7 @@ class InfoRequestEvent < ApplicationRecord
         else
           old_params[$1.to_sym] = value
         end
-      elsif params.include?(("old_" + key).to_sym)
+      elsif params.include?(('old_' + key).to_sym)
         new_params[key.to_sym] = value
       else
         other_params[key.to_sym] = value
@@ -355,24 +355,24 @@ class InfoRequestEvent < ApplicationRecord
   def display_status
     if is_incoming_message?
       status = calculated_state
-      return status.nil? ? _("Response") : InfoRequest::State.get_status_description(status)
+      return status.nil? ? _('Response') : InfoRequest::State.get_status_description(status)
     end
 
     if is_outgoing_message?
       status = calculated_state
       if status
-        return _("Internal review request") if status == 'internal_review'
-        return _("Clarification") if status == 'waiting_response'
+        return _('Internal review request') if status == 'internal_review'
+        return _('Clarification') if status == 'waiting_response'
 
-        raise _("unknown status {{status}}", status: status)
+        raise _('unknown status {{status}}', status: status)
       end
       # TRANSLATORS: "Follow up" in this context means a further
       # message sent by the requester to the authority after
       # the initial request
-      return _("Follow up")
+      return _('Follow up')
     end
 
-    raise _("display_status only works for incoming and outgoing messages right now")
+    raise _('display_status only works for incoming and outgoing messages right now')
   end
 
   def is_sent_sort?
@@ -539,7 +539,7 @@ class InfoRequestEvent < ApplicationRecord
   def only_editing_prominence_to_hide?
     event_type == 'edit' &&
       params_diff[:new].keys == [:prominence] &&
-      params_diff[:old][:prominence] == "normal" &&
+      params_diff[:old][:prominence] == 'normal' &&
       %w(hidden requester_only backpage).include?(params_diff[:new][:prominence])
   end
 
@@ -551,21 +551,21 @@ class InfoRequestEvent < ApplicationRecord
     # (to show the search snippet). Actually, we should review if we
     # need all this data to be cached in the database at all, and
     # then we won't need this horrid workaround.
-    message = incoming_message_selective_columns("cached_attachment_text_clipped, cached_main_body_text_folded")
+    message = incoming_message_selective_columns('cached_attachment_text_clipped, cached_main_body_text_folded')
     clipped_body = message.cached_main_body_text_folded
     clipped_attachment = message.cached_attachment_text_clipped
     if clipped_body.nil? || clipped_attachment.nil?
       # we're going to have to load it anyway
       text = incoming_message.get_text_for_indexing_clipped
     else
-      text = clipped_body.gsub("FOLDED_QUOTED_SECTION", " ").strip + "\n\n" + clipped_attachment
+      text = clipped_body.gsub('FOLDED_QUOTED_SECTION', ' ').strip + "\n\n" + clipped_attachment
     end
     text + "\n\n"
   end
 
   def must_be_valid_state
     if described_state && !InfoRequest::State.all.include?(described_state)
-      errors.add(:described_state, "is not a valid state")
+      errors.add(:described_state, 'is not a valid state')
     end
   end
 
@@ -614,16 +614,16 @@ class InfoRequestEvent < ApplicationRecord
 
   def described_at_numeric
     # format it here as no datetime support in Xapian's value ranges
-    described_at.strftime("%Y%m%d%H%M%S")
+    described_at.strftime('%Y%m%d%H%M%S')
   end
 
   def created_at_numeric
     # format it here as no datetime support in Xapian's value ranges
-    created_at.strftime("%Y%m%d%H%M%S")
+    created_at.strftime('%Y%m%d%H%M%S')
   end
 
   def waiting_classification
-    info_request.awaiting_description == true ? "yes" : "no"
+    info_request.awaiting_description == true ? 'yes' : 'no'
   end
 
   def latest_variety

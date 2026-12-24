@@ -14,14 +14,14 @@ RSpec.describe AlaveteliPro::ToDoList::NewResponse do
   describe '#description' do
     it 'gives a description for one response' do
       expect(@new_response.description).
-        to eq "1 request has received a response."
+        to eq '1 request has received a response.'
     end
 
     it 'gives a description for multiple responses' do
       request = FactoryBot.create(:old_unclassified_request, user: user)
       AlaveteliPro::RequestSummary.create_or_update_from(request)
       expect(@new_response.description).
-        to eq "2 requests have received a response."
+        to eq '2 requests have received a response.'
     end
   end
 

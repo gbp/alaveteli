@@ -33,7 +33,7 @@ def fetch_url(url, timeout: 60)
       ExceptionNotifier.notify_exception(e, env: request.env)
     end
     Rails.logger.warn(e.message)
-    result = ""
+    result = ''
   end
   result
 end

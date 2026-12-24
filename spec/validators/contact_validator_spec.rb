@@ -3,9 +3,9 @@ require 'spec_helper'
 RSpec.describe ContactValidator do
   describe '.new' do
     let(:valid_params) do
-      { name: "Vinny Vanilli",
-        email: "vinny@localhost",
-        subject: "Why do I have such an ace name?",
+      { name: 'Vinny Vanilli',
+        email: 'vinny@localhost',
+        subject: 'Why do I have such an ace name?',
         message: "You really should know!!!\n\nVinny" }
     end
 

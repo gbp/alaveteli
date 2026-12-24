@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 RSpec.describe AlaveteliPro::PublicBodiesController do
-  describe "#index" do
+  describe '#index' do
     let!(:pro_user) { FactoryBot.create(:pro_user) }
     let!(:body) { FactoryBot.create(:public_body, name: 'example') }
     let!(:defunct_body) do
@@ -19,7 +19,7 @@ RSpec.describe AlaveteliPro::PublicBodiesController do
       sign_in pro_user
     end
 
-    it "returns json" do
+    it 'returns json' do
       with_feature_enabled :alaveteli_pro do
         stub_typeahead_results(items: [body])
         get :index, params: { query: body.name }
@@ -27,7 +27,7 @@ RSpec.describe AlaveteliPro::PublicBodiesController do
       end
     end
 
-    it "returns bodies which match the search query" do
+    it 'returns bodies which match the search query' do
       with_feature_enabled :alaveteli_pro do
         stub_typeahead_results(items: [body])
         get :index, params: { query: body.name }
@@ -36,7 +36,7 @@ RSpec.describe AlaveteliPro::PublicBodiesController do
       end
     end
 
-    it "returns a whitelisted set of properties for each body" do
+    it 'returns a whitelisted set of properties for each body' do
       with_feature_enabled :alaveteli_pro do
         stub_typeahead_results(items: [body])
         get :index, params: { query: body.name }
@@ -47,7 +47,7 @@ RSpec.describe AlaveteliPro::PublicBodiesController do
       end
     end
 
-    it "excludes defunct bodies" do
+    it 'excludes defunct bodies' do
       with_feature_enabled :alaveteli_pro do
         stub_typeahead_results(items: [defunct_body])
         get :index, params: { query: defunct_body.name }
@@ -56,7 +56,7 @@ RSpec.describe AlaveteliPro::PublicBodiesController do
       end
     end
 
-    it "excludes not_apply bodies" do
+    it 'excludes not_apply bodies' do
       with_feature_enabled :alaveteli_pro do
         stub_typeahead_results(items: [not_apply_body])
         get :index, params: { query: not_apply_body.name }

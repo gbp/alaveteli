@@ -31,7 +31,7 @@ RSpec.describe 'general/_log_in_bar' do
         it 'shows a "My requests" link' do
           with_feature_disabled(:alaveteli_pro) do
             render_view
-            expect(rendered).to have_link("My requests")
+            expect(rendered).to have_link('My requests')
           end
         end
       end
@@ -43,7 +43,7 @@ RSpec.describe 'general/_log_in_bar' do
 
       it 'does not show a "My requests" link' do
         render_view
-        expect(rendered).to_not have_link("My requests")
+        expect(rendered).to_not have_link('My requests')
       end
 
       context 'and the page is in the pro area' do
@@ -53,7 +53,7 @@ RSpec.describe 'general/_log_in_bar' do
 
         it 'does not set a return path' do
           render_view
-          expect(rendered).to have_link("Sign out", href: signout_path)
+          expect(rendered).to have_link('Sign out', href: signout_path)
         end
       end
 
@@ -65,7 +65,7 @@ RSpec.describe 'general/_log_in_bar' do
         it 'sets the return path to the current page' do
           render_view
           expect(rendered).to have_link(
-            "Sign out",
+            'Sign out',
             href: signout_path(r: '/test/fullpath')
           )
         end
@@ -85,13 +85,13 @@ RSpec.describe 'general/_log_in_bar' do
 
       it 'shows a "My requests" link' do
         render_view
-        expect(rendered).to have_link("My requests")
+        expect(rendered).to have_link('My requests')
       end
 
       it 'sets the return path to the current page' do
         render_view
         expect(rendered).to have_link(
-          "Sign out",
+          'Sign out',
           href: signout_path(r: '/test/fullpath')
         )
       end

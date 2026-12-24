@@ -38,7 +38,7 @@ FactoryBot.define do
         variety { nil }
       end
       after(:create) do |track_thing, evaluator|
-        track_thing.track_query = "requested_from:" \
+        track_thing.track_query = 'requested_from:' \
                                   "#{ track_thing.public_body.url_name }"
         if evaluator.variety
           track_thing.track_query += " variety:#{ evaluator.variety }"
@@ -50,7 +50,7 @@ FactoryBot.define do
       association :info_request, factory: :info_request
       track_type { 'request_updates' }
       after(:create) do |track_thing, _evaluator|
-        track_thing.track_query = "request:" \
+        track_thing.track_query = 'request:' \
                                   "#{ track_thing.info_request.url_title }"
         track_thing.save!
       end

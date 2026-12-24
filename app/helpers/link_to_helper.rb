@@ -135,7 +135,7 @@ module LinkToHelper
 
   def user_link_for_request(request)
     if request.is_external?
-      user_name = request.external_user_name || _("Anonymous user")
+      user_name = request.external_user_name || _('Anonymous user')
       if !request.external_url.nil?
         link_to user_name, request.external_url
       else
@@ -148,7 +148,7 @@ module LinkToHelper
 
   def user_admin_link_for_request(request, external_text=nil, internal_text=nil)
     if request.is_external?
-      external_text || (request.external_user_name || _("Anonymous user")) + " (external)"
+      external_text || (request.external_user_name || _('Anonymous user')) + ' (external)'
     else
       link_to(internal_text || request.user.name, admin_user_url(request.user))
     end
@@ -158,7 +158,7 @@ module LinkToHelper
     if request.external_user_name
       request.external_user_name
     else
-      text ||= _("Anonymous user")
+      text ||= _('Anonymous user')
       link_to(text, help_privacy_path(anchor: 'anonymous'))
     end
   end
@@ -167,7 +167,7 @@ module LinkToHelper
     if request.external_user_name
       request.external_user_name
     else
-      text ||= _("Anonymous user")
+      text ||= _('Anonymous user')
       link_to(text, help_privacy_url(anchor: 'anonymous'))
     end
   end
@@ -190,7 +190,7 @@ module LinkToHelper
 
   def user_or_you_link(user)
     if @user && user == @user
-      link_to h("you"), user_path(user)
+      link_to h('you'), user_path(user)
     else
       link_to h(user.name), user_path(user)
     end
@@ -198,7 +198,7 @@ module LinkToHelper
 
   def user_or_you_capital(user)
     if @user && user == @user
-      h("You")
+      h('You')
     else
       h(user.name)
     end
@@ -208,7 +208,7 @@ module LinkToHelper
     link_to user_or_you_capital(user), user_path(user)
   end
 
-  def user_admin_link(user, name="admin")
+  def user_admin_link(user, name='admin')
     link_to name, admin_user_url(user)
   end
 
@@ -227,7 +227,7 @@ module LinkToHelper
     elsif track_thing.track_type == 'search_query'
       track_search_url(options.merge(query_array: track_thing.track_query, feed: feed))
     else
-      raise "unknown tracking type " + track_thing.track_type
+      raise 'unknown tracking type ' + track_thing.track_type
     end
   end
 
@@ -238,8 +238,8 @@ module LinkToHelper
   # General pages.
   def search_url(query, options = nil)
     if query.is_a?(Array)
-      query -= ["", nil]
-      query = query.join("/")
+      query -= ['', nil]
+      query = query.join('/')
     end
     routing_info = { controller: 'general',
                     action: 'search',
@@ -266,7 +266,7 @@ module LinkToHelper
     # and also 3.3 of http://www.ietf.org/rfc/rfc2396.txt
     # It turns out this is a regression in Rails 2.1, caused by this bug fix:
     #   http://rails.lighthouseapp.com/projects/8994/tickets/144-patch-bug-in-rails-route-globbing
-    url.gsub("%2F", "/")
+    url.gsub('%2F', '/')
   end
 
   def search_path(query, options = {})

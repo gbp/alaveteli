@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "public_body/list" do
+RSpec.describe 'public_body/list' do
   before do
     @pb = mock_model(PublicBody,
       name: 'Test Quango',
@@ -29,18 +29,18 @@ RSpec.describe "public_body/list" do
     assign(:public_bodies, @public_bodies)
   end
 
-  it "should be successful" do
+  it 'should be successful' do
     render
     expect(controller.response).to be_successful
   end
 
   it "should show the body's name" do
     render
-    expect(response).to have_css('div.head', text: "Test Quango")
+    expect(response).to have_css('div.head', text: 'Test Quango')
   end
 
-  it "should show total number visible of requests" do
+  it 'should show total number visible of requests' do
     render
-    expect(response).to match "3 requests"
+    expect(response).to match '3 requests'
   end
 end

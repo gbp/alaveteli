@@ -2,7 +2,7 @@ require 'alaveteli_features/helpers'
 
 module AlaveteliFeatures
   class Railtie < Rails::Railtie
-    initializer "alaveteli_features.helpers" do
+    initializer 'alaveteli_features.helpers' do
       ActiveSupport.on_load :action_view do
         include AlaveteliFeatures::Helpers
       end

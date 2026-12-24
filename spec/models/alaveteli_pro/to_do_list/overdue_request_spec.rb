@@ -16,7 +16,7 @@ RSpec.describe AlaveteliPro::ToDoList::OverdueRequest do
     it 'gives a description for one response' do
       travel_to(Time.zone.parse('2015-12-01')) do
         AlaveteliPro::RequestSummary.create_or_update_from(info_request)
-        expect(@overdue_request.description).to eq "1 request is delayed."
+        expect(@overdue_request.description).to eq '1 request is delayed.'
       end
     end
 
@@ -27,7 +27,7 @@ RSpec.describe AlaveteliPro::ToDoList::OverdueRequest do
       travel_to(Time.zone.parse('2015-12-01')) do
         AlaveteliPro::RequestSummary.create_or_update_from(info_request)
         AlaveteliPro::RequestSummary.create_or_update_from(request)
-        expect(@overdue_request.description).to eq "2 requests are delayed."
+        expect(@overdue_request.description).to eq '2 requests are delayed.'
       end
     end
   end

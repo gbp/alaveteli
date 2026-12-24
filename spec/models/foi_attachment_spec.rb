@@ -112,7 +112,7 @@ RSpec.describe FoiAttachment do
       att = FactoryBot.create(:jpeg_attachment)
       im = FactoryBot.create(:plain_incoming_message)
       att.incoming_message = im
-      request_path = "/request/" + att.info_request.url_title
+      request_path = '/request/' + att.info_request.url_title
       expect(att.cached_urls).to eq([request_path])
     end
   end
@@ -159,20 +159,20 @@ RSpec.describe FoiAttachment do
   end
 
   describe '#body=' do
-    it "sets the body" do
+    it 'sets the body' do
       attachment = FoiAttachment.new
-      attachment.body = "baz"
-      expect(attachment.body).to eq("baz")
+      attachment.body = 'baz'
+      expect(attachment.body).to eq('baz')
     end
 
-    it "sets the size" do
+    it 'sets the size' do
       attachment = FoiAttachment.new
-      attachment.body = "baz"
-      expect(attachment.body).to eq("baz")
-      expect(attachment.display_size).to eq("0K")
+      attachment.body = 'baz'
+      expect(attachment.body).to eq('baz')
+      expect(attachment.display_size).to eq('0K')
     end
 
-    it "reparses the body if it disappears" do
+    it 'reparses the body if it disappears' do
       im = incoming_messages(:useless_incoming_message)
       im.extract_attachments!
       main = im.get_main_body_text_part
@@ -255,7 +255,7 @@ RSpec.describe FoiAttachment do
 
     context 'when locked' do
       let(:foi_attachment) { FactoryBot.create(:body_text, :locked) }
-      let(:locked_content) { "Test locked content" }
+      let(:locked_content) { 'Test locked content' }
 
       before do
         allow(foi_attachment.file).to receive(:download).
@@ -397,7 +397,7 @@ RSpec.describe FoiAttachment do
         expect { foi_attachment.body }.to raise_error(
           FoiAttachment::MissingError,
           "attachment couldn't be reloaded using url_part_number and " \
-          "display_filename attributes"
+          'display_filename attributes'
         )
       end
     end
@@ -451,7 +451,7 @@ RSpec.describe FoiAttachment do
 
     it 'has a false scrubbed? value if the body has not been coerced to valid UTF-8' do
       foi_attachment = FactoryBot.create(:body_text)
-      foi_attachment.body = "κόσμε"
+      foi_attachment.body = 'κόσμε'
       expect(foi_attachment.body_as_text.scrubbed?).to be false
     end
   end
@@ -1035,7 +1035,7 @@ RSpec.describe FoiAttachment do
       it 'collapses redundant nesting and preserves the content as HTML' do
         subject
         expect(attachment.body).to eq(
-          "<!DOCTYPE html><html><head></head><body>" \
+          '<!DOCTYPE html><html><head></head><body>' \
           "<div>Deeply nested content</div>\n</body></html>"
         )
       end
@@ -2438,7 +2438,7 @@ RSpec.describe FoiAttachment do
     let(:foi_attachment) { FactoryBot.create(:body_text) }
     let(:original_body) { "Original content\n" }
     let(:identical_body_windows) { "Original content\r\n" }
-    let(:different_body) { "Different content" }
+    let(:different_body) { 'Different content' }
 
     before do
       allow(foi_attachment).to receive(:body).and_return(original_body)
@@ -2508,7 +2508,7 @@ RSpec.describe FoiAttachment do
 
     context 'when unlocking an attachment' do
       let(:foi_attachment) { FactoryBot.create(:body_text, :locked) }
-      let(:new_body) { "This is a new body" }
+      let(:new_body) { 'This is a new body' }
 
       it 'masks the attachment even if already masked' do
         expect(foi_attachment.masked_at).to_not be_nil
@@ -2578,7 +2578,7 @@ RSpec.describe FoiAttachment do
     end
 
     context 'with replacement body' do
-      let(:new_body) { "This is the new body content" }
+      let(:new_body) { 'This is the new body content' }
 
       before do
         allow(foi_attachment).to receive(:mail_attributes).

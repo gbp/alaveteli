@@ -220,7 +220,7 @@ RSpec.describe AdminCommentController do
                                          body: 'updated text')
         sign_in admin_user
         put :update, params: { id: comment.id, comment: atts }
-        expect(flash[:notice]).to eq("Comment successfully updated.")
+        expect(flash[:notice]).to eq('Comment successfully updated.')
       end
 
       it 'redirects to the request page' do

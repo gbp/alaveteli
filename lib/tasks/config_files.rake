@@ -185,7 +185,7 @@ namespace :config_files do
     example = 'rake config_files:set_reject_incoming_at_mta REJECTED_THRESHOLD=5 AGE_IN_MONTHS=12'
     check_for_env_vars(%w[REJECTED_THRESHOLD AGE_IN_MONTHS], example)
     dryrun = ENV['DRYRUN'] != '0'
-    STDERR.puts "Only a dry run; info_requests will not be updated" if dryrun
+    STDERR.puts 'Only a dry run; info_requests will not be updated' if dryrun
     options = { rejection_threshold: ENV['REJECTED_THRESHOLD'].to_i,
                 age_in_months: ENV['AGE_IN_MONTHS'].to_i,
                 dryrun: dryrun }
@@ -226,7 +226,7 @@ namespace :config_files do
       info_request.save!
       puts "reject_incoming_at_mta set to false for InfoRequest #{ENV['REQUEST_ID']}"
     else
-      puts "Warning: reject_incoming_at_mta already false for " \
+      puts 'Warning: reject_incoming_at_mta already false for ' \
            "InfoRequest #{ENV['REQUEST_ID']}"
     end
   end
@@ -237,7 +237,7 @@ namespace :config_files do
     check_for_env_vars(['MTA'], example)
     mta = ENV['MTA'].downcase
     unless %w[postfix exim].include? mta
-      puts "Error: Unrecognised MTA"
+      puts 'Error: Unrecognised MTA'
       exit 1
     end
     InfoRequest.where(reject_incoming_at_mta: true).each do |info_request|
@@ -251,19 +251,19 @@ namespace :config_files do
 
   desc 'Set the Rails credentials, adding any that are missing'
   task set_credentials: :environment do
-    require "active_support/encrypted_configuration"
+    require 'active_support/encrypted_configuration'
 
     # Generate the master key on first run so a single command can bootstrap the
     # credentials, the same way `rails credentials:edit` would.
-    master_key = Rails.root.join("config/master.key")
-    unless master_key.exist? || ENV["RAILS_MASTER_KEY"]
+    master_key = Rails.root.join('config/master.key')
+    unless master_key.exist? || ENV['RAILS_MASTER_KEY']
       master_key.write(ActiveSupport::EncryptedFile.generate_key)
     end
 
     encrypted_file = ActiveSupport::EncryptedConfiguration.new(
-      config_path: "config/credentials.yml.enc",
-      key_path: "config/master.key",
-      env_key: "RAILS_MASTER_KEY",
+      config_path: 'config/credentials.yml.enc',
+      key_path: 'config/master.key',
+      env_key: 'RAILS_MASTER_KEY',
       raise_if_missing_key: true
     )
 
@@ -274,16 +274,16 @@ namespace :config_files do
 
     blocks = []
 
-    if existing.key?("secret_key_base")
-      unless SecretKeyBaseCheck.new(existing["secret_key_base"]).secure?
+    if existing.key?('secret_key_base')
+      unless SecretKeyBaseCheck.new(existing['secret_key_base']).secure?
         puts "\e[1;31m" \
-          "secret_key_base in the credentials is short or public. Run " \
-          "`bin/rails secret`, then set the new value with " \
-          "`bin/rails credentials:edit`." \
+          'secret_key_base in the credentials is short or public. Run ' \
+          '`bin/rails secret`, then set the new value with ' \
+          '`bin/rails credentials:edit`.' \
           "\e[0m"
       end
     else
-      secret_key_base = ENV.fetch("SECRET_KEY_BASE") do
+      secret_key_base = ENV.fetch('SECRET_KEY_BASE') do
         SecretKeyBaseCheck.secure_or_generate(
           AlaveteliConfiguration.secret_key_base
         )
@@ -292,9 +292,9 @@ namespace :config_files do
       blocks << "secret_key_base: #{secret_key_base}"
     end
 
-    unless existing.dig("action_mailbox", "ingress_password")
+    unless existing.dig('action_mailbox', 'ingress_password')
       ingress_password =
-        ENV.fetch("INGRESS_PASSWORD") { SecureRandom.alphanumeric(24) }
+        ENV.fetch('INGRESS_PASSWORD') { SecureRandom.alphanumeric(24) }
       blocks << <<~YAML.chomp
         action_mailbox:
           ingress_password: #{ingress_password}
@@ -302,11 +302,11 @@ namespace :config_files do
 
       puts "\e[1;33m" \
         "ActionMailbox ingress password: #{ingress_password}\n" \
-        "Set this same value in your MTA (Postfix/Exim) configuration." \
+        'Set this same value in your MTA (Postfix/Exim) configuration.' \
         "\e[0m"
     end
 
-    unless existing.key?("active_record_encryption")
+    unless existing.key?('active_record_encryption')
       blocks << <<~YAML.chomp
         active_record_encryption:
           primary_key: #{SecureRandom.alphanumeric(32)}
@@ -323,10 +323,10 @@ namespace :config_files do
     end
 
     puts "\e[1;33m" \
-      "IMPORTANT: back up config/master.key and config/credentials.yml.enc " \
-      "now, somewhere safe and separate from the server. Without " \
-      "config/master.key the credentials, and every database column " \
-      "encrypted with them, cannot be read." \
+      'IMPORTANT: back up config/master.key and config/credentials.yml.enc ' \
+      'now, somewhere safe and separate from the server. Without ' \
+      'config/master.key the credentials, and every database column ' \
+      'encrypted with them, cannot be read.' \
       "\e[0m"
   end
 end

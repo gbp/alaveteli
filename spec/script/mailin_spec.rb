@@ -1,5 +1,5 @@
 require 'spec_helper'
-require "external_command"
+require 'external_command'
 
 def mailin_test(email_filename)
   Dir.chdir Rails.root do
@@ -7,13 +7,13 @@ def mailin_test(email_filename)
     ir = info_requests(:other_request)
     mail.gsub!('EMAIL_TO', ir.incoming_email)
     mail.gsub!('EMAIL_FROM', 'responder@localhost')
-    xc = ExternalCommand.new("script/mailin", stdin_string: mail).run
-    expect(xc.err).to eq("")
+    xc = ExternalCommand.new('script/mailin', stdin_string: mail).run
+    expect(xc.err).to eq('')
     return xc
   end
 end
 
-RSpec.describe "When importing mail into the application" do
+RSpec.describe 'When importing mail into the application' do
   # Turn off transactional fixtures for this suite - incoming message is imported
   # outside the transaction via ExternalCommand, so needs to be destroyed outside the
   # transaction
@@ -25,9 +25,9 @@ RSpec.describe "When importing mail into the application" do
     ENV['DISABLE_DEPRECATION_WARNINGS'] = nil
   end
 
-  it "should not produce any output and should return a 0 code on importing a plain email" do
-    r = mailin_test("incoming-request-empty.eml")
+  it 'should not produce any output and should return a 0 code on importing a plain email' do
+    r = mailin_test('incoming-request-empty.eml')
     expect(r.status).to eq(0)
-    expect(r.out).to eq("")
+    expect(r.out).to eq('')
   end
 end

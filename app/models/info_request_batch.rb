@@ -260,7 +260,7 @@ class InfoRequestBatch < ApplicationRecord
 
   # @see RequestSummaries#request_summary_public_body_names
   def request_summary_public_body_names
-    public_bodies.pluck(:name).join(" ")
+    public_bodies.pluck(:name).join(' ')
   end
 
   # @see RequestSummaries#request_summary_categories

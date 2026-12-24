@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe CommentsController, "when commenting on a request" do
+RSpec.describe CommentsController, 'when commenting on a request' do
   render_views
 
   let(:ability) { Ability.new(nil) }
@@ -186,12 +186,12 @@ RSpec.describe CommentsController, "when commenting on a request" do
       FactoryBot.create(:embargoed_request, user: pro_user)
     end
 
-    context "when the user is not logged in" do
+    context 'when the user is not logged in' do
       it 'returns a 404 when the info request is embargoed' do
         expect {
           post :preview, params: {
             url_title: embargoed_request.url_title,
-            comment: { body: "Some content" },
+            comment: { body: 'Some content' },
             type: 'request',
             submitted_comment: 1,
             preview: 1
@@ -200,7 +200,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
       end
     end
 
-    context "when the user is logged in but not the request owner" do
+    context 'when the user is logged in but not the request owner' do
       let(:ability) { Ability.new(user) }
 
       before do
@@ -211,7 +211,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
         expect {
           post :preview, params: {
             url_title: embargoed_request.url_title,
-            comment: { body: "Some content" },
+            comment: { body: 'Some content' },
             type: 'request',
             submitted_comment: 1,
             preview: 1
@@ -220,7 +220,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
       end
     end
 
-    context "when the user is the request owner" do
+    context 'when the user is the request owner' do
       let(:ability) { Ability.new(pro_user) }
 
       before do
@@ -230,7 +230,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
       it 'allows them to comment' do
         post :preview, params: {
           url_title: embargoed_request.url_title,
-          comment: { body: "Some content" },
+          comment: { body: 'Some content' },
           type: 'request',
           submitted_comment: 1,
           preview: 1
@@ -243,7 +243,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
   it "should give an error and render 'new' template when body text is just some whitespace" do
     post :preview, params: {
       url_title: info_requests(:naughty_chicken_request).url_title,
-      comment: { body: "   " },
+      comment: { body: '   ' },
       type: 'request',
       submitted_comment: 1,
       preview: 1
@@ -252,11 +252,11 @@ RSpec.describe CommentsController, "when commenting on a request" do
     expect(response).to render_template('new')
   end
 
-  it "should show preview when input is good" do
+  it 'should show preview when input is good' do
     post :preview, params: {
       url_title: info_requests(:naughty_chicken_request).url_title,
       comment: {
-        body: "A good question, but why not also ask about nice chickens?"
+        body: 'A good question, but why not also ask about nice chickens?'
       },
       type: 'request',
       submitted_comment: 1,
@@ -265,11 +265,11 @@ RSpec.describe CommentsController, "when commenting on a request" do
     expect(response).to render_template('preview')
   end
 
-  it "should redirect to sign in page when input is good and nobody is logged in" do
+  it 'should redirect to sign in page when input is good and nobody is logged in' do
     post :create, params: {
       url_title: info_requests(:naughty_chicken_request).url_title,
       comment: {
-        body: "A good question, but why not also ask about nice chickens?"
+        body: 'A good question, but why not also ask about nice chickens?'
       },
       type: 'request',
       submitted_comment: 1,
@@ -281,21 +281,21 @@ RSpec.describe CommentsController, "when commenting on a request" do
     # there's a : vs '' problem amongst others
   end
 
-  it "should create the comment, and redirect to request page when input is good and somebody is logged in" do
+  it 'should create the comment, and redirect to request page when input is good and somebody is logged in' do
     sign_in users(:bob_smith_user)
 
     post :create, params: {
       url_title: info_requests(:naughty_chicken_request).url_title,
       comment: {
-        body: "A good question, but why not also ask about nice chickens?"
+        body: 'A good question, but why not also ask about nice chickens?'
       },
       type: 'request',
       submitted_comment: 1,
       preview: 0
     }
 
-    comment_array = Comment.where(body: "A good question, but why not " \
-                                           "also ask about nice chickens?")
+    comment_array = Comment.where(body: 'A good question, but why not ' \
+                                           'also ask about nice chickens?')
     expect(comment_array.size).to eq(1)
     comment = comment_array[0]
 
@@ -332,7 +332,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
     expect(response).to render_template('new')
   end
 
-  it "should redirect if comments are not allowed" do
+  it 'should redirect if comments are not allowed' do
     info_request = FactoryBot.create(:info_request)
     sign_in info_request.user
 
@@ -340,7 +340,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
 
     post :create, params: {
       url_title: info_request.url_title,
-      comment: { body: "I demand to be heard!" },
+      comment: { body: 'I demand to be heard!' },
       type: 'request',
       submitted_comment: 1,
       preview: 0
@@ -350,8 +350,8 @@ RSpec.describe CommentsController, "when commenting on a request" do
     expect(flash[:notice]).to eq('Comments are not allowed on this request')
   end
 
-  it "allows the comment to be re-edited" do
-    expected = "Updated text"
+  it 'allows the comment to be re-edited' do
+    expected = 'Updated text'
     post :create, params: {
       url_title: info_requests(:naughty_chicken_request).url_title,
       comment: { body: expected },
@@ -412,7 +412,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
         post :create, params: {
           url_title: request.url_title,
           comment: {
-            body: "[HD] Watch Jason Bourne Online free MOVIE Full-HD"
+            body: '[HD] Watch Jason Bourne Online free MOVIE Full-HD'
           },
           type: 'request',
           submitted_comment: 1,
@@ -427,7 +427,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
         post :create, params: {
           url_title: request.url_title,
           comment: {
-            body: "[HD] Watch Jason Bourne Online free MOVIE Full-HD"
+            body: '[HD] Watch Jason Bourne Online free MOVIE Full-HD'
           },
           type: 'request',
           submitted_comment: 1,
@@ -435,7 +435,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
         }
         expect(flash[:error]).to eq(
           "Sorry, we're currently unable to add your annotation. " \
-          "Please try again later."
+          'Please try again later.'
         )
       end
 
@@ -444,7 +444,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
         post :create, params: {
           url_title: request.url_title,
           comment: {
-            body: "[HD] Watch Jason Bourne Online free MOVIE Full-HD"
+            body: '[HD] Watch Jason Bourne Online free MOVIE Full-HD'
           },
           type: 'request',
           submitted_comment: 1,
@@ -460,7 +460,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
         post :create, params: {
           url_title: request.url_title,
           comment: {
-            body: "[HD] Watch Jason Bourne Online free MOVIE Full-HD"
+            body: '[HD] Watch Jason Bourne Online free MOVIE Full-HD'
           },
           type: 'request',
           submitted_comment: 1,
@@ -480,7 +480,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
         post :create, params: {
           url_title: request.url_title,
           comment: {
-            body: "[HD] Watch Jason Bourne Online free MOVIE Full-HD"
+            body: '[HD] Watch Jason Bourne Online free MOVIE Full-HD'
           },
           type: 'request',
           submitted_comment: 1,
@@ -495,7 +495,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
         post :create, params: {
           url_title: request.url_title,
           comment: {
-            body: "[HD] Watch Jason Bourne Online free MOVIE Full-HD"
+            body: '[HD] Watch Jason Bourne Online free MOVIE Full-HD'
           },
           type: 'request',
           submitted_comment: 1,
@@ -532,7 +532,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
 
     let(:ability) { Ability.new(pro_user) }
 
-    it "sets @in_pro_area" do
+    it 'sets @in_pro_area' do
       sign_in pro_user
       with_feature_enabled(:alaveteli_pro) do
         get :new, params: {

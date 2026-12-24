@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "public_body/show" do
+RSpec.describe 'public_body/show' do
   before do
     @pb = mock_model(PublicBody,
                      name: 'Test Quango',
@@ -39,33 +39,33 @@ RSpec.describe "public_body/show" do
     assign(:number_of_visible_requests, 4)
   end
 
-  it "should be successful" do
+  it 'should be successful' do
     render
     expect(controller.response).to be_successful
   end
 
   it "should show the body's name" do
     render
-    expect(response).to have_css('h1', text: "Test Quango")
+    expect(response).to have_css('h1', text: 'Test Quango')
   end
 
-  it "should tell total number of requests" do
+  it 'should tell total number of requests' do
     render
-    expect(response).to match "4 requests"
+    expect(response).to match '4 requests'
   end
 
-  it "should cope with no results" do
+  it 'should cope with no results' do
     assign(:number_of_visible_requests, 0)
     render
     expect(response).
       to have_css('p',
-                  text: "Nobody has made any Freedom of Information requests")
+                  text: 'Nobody has made any Freedom of Information requests')
   end
 
-  it "should cope with Xapian being down" do
+  it 'should cope with Xapian being down' do
     assign(:xapian_requests, nil)
     render
-    expect(response).to match "The search index is currently offline"
+    expect(response).to match 'The search index is currently offline'
   end
 
   it 'allows the user to make an FOI request' do

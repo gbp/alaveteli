@@ -39,7 +39,7 @@ RSpec.describe Guess do
     end
 
     context 'with email matching nothing' do
-      let(:address) { "this-wont-match-anything@localhost" }
+      let(:address) { 'this-wont-match-anything@localhost' }
 
       it 'returns an empty array' do
         is_expected.to match_array([])

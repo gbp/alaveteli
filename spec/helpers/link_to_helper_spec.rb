@@ -169,7 +169,7 @@ RSpec.describe LinkToHelper do
   end
 
   describe 'when displaying a user link for a request' do
-    context "for external requests" do
+    context 'for external requests' do
       let(:info_request) do
         FactoryBot.create(:external_request, external_user_name: nil)
       end
@@ -193,7 +193,7 @@ RSpec.describe LinkToHelper do
       end
     end
 
-    context "for normal requests" do
+    context 'for normal requests' do
       let(:info_request) { FactoryBot.create(:info_request) }
       let(:user) { info_request.user }
 

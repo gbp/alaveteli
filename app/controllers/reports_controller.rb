@@ -6,22 +6,22 @@ class ReportsController < ApplicationController
 
   def create
     @reason = params[:reason]
-    @message = params[:message] || ""
+    @message = params[:message] || ''
     if @reason.empty?
-      flash[:error] = _("Please choose a reason")
-      render "new"
+      flash[:error] = _('Please choose a reason')
+      render 'new'
       return
     end
     if !authenticated?
-      flash[:notice] = _("You need to be logged in to report a request for administrator attention")
+      flash[:notice] = _('You need to be logged in to report a request for administrator attention')
     elsif @info_request.attention_requested
-      flash[:notice] = _("This request has already been reported for administrator attention")
+      flash[:notice] = _('This request has already been reported for administrator attention')
     else
       @reportable.report!(@reason, @message, @user)
       flash[:notice] = if @comment
-        _("This annotation has been reported for administrator attention")
+        _('This annotation has been reported for administrator attention')
       else
-        _("This request has been reported for administrator attention")
+        _('This request has been reported for administrator attention')
       end
     end
     redirect_to request_url(@info_request)
@@ -29,10 +29,10 @@ class ReportsController < ApplicationController
 
   def new
     @title = if @comment
-      _("Report annotation on request: {{title}}",
+      _('Report annotation on request: {{title}}',
         title: @info_request.title)
     else
-      _("Report request: {{title}}", title: @info_request.title)
+      _('Report request: {{title}}', title: @info_request.title)
     end
 
     return if authenticated?

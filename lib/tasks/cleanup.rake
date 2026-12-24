@@ -3,7 +3,7 @@ namespace :cleanup do
   desc 'Clean up all message redelivery and destroy actions from the holding pen to make admin actions there faster'
   task holding_pen: :environment do
     dryrun = ENV['DRYRUN'] != '0' if ENV['DRYRUN']
-    $stderr.puts "This is a dryrun - nothing will be deleted" if dryrun
+    $stderr.puts 'This is a dryrun - nothing will be deleted' if dryrun
     holding_pen = InfoRequest.holding_pen_request
     holding_pen.info_request_events.
       where(event_type: %w(redeliver_incoming destroy_incoming)).
@@ -34,7 +34,7 @@ namespace :cleanup do
         display_user(user, spam_score)
 
         loop do
-          puts "Is this a spam account? [(Y)es/(n)o/(s)kip]"
+          puts 'Is this a spam account? [(Y)es/(n)o/(s)kip]'
           input = $stdin.gets.strip
           break if %w(Y n s).include?(input)
         end

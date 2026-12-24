@@ -13,31 +13,31 @@
 #  expired               :boolean          default(FALSE)
 #
 
-require "spec_helper"
+require 'spec_helper'
 
 RSpec.describe Notification do
-  it "requires an info_request_event" do
+  it 'requires an info_request_event' do
     notification = FactoryBot.build(:notification,
                                     info_request_event: nil,
                                     user: FactoryBot.create(:user))
     expect(notification).not_to be_valid
   end
 
-  it "requires a user" do
+  it 'requires a user' do
     notification = FactoryBot.build(:notification, user: nil)
     expect(notification).not_to be_valid
   end
 
-  it "requires a frequency" do
+  it 'requires a frequency' do
     notification = FactoryBot.build(:notification, frequency: nil)
     expect(notification).not_to be_valid
   end
 
-  describe "setting send_after" do
+  describe 'setting send_after' do
     context "when frequency is 'instantly'" do
       let(:notification) { FactoryBot.create(:instant_notification) }
 
-      it "sets send_after to Time.zone.now" do
+      it 'sets send_after to Time.zone.now' do
         expect(notification.send_after).to be_within(1.second).of(Time.zone.now)
       end
     end
@@ -58,7 +58,7 @@ RSpec.describe Notification do
       end
     end
 
-    context "when the notification has already been created" do
+    context 'when the notification has already been created' do
       let(:notification) { FactoryBot.create(:instant_notification) }
       let(:new_time) { expected_time = Time.zone.now + 3.hours }
 
@@ -69,7 +69,7 @@ RSpec.describe Notification do
       end
     end
 
-    context "when the send_after time is set manually during creating" do
+    context 'when the send_after time is set manually during creating' do
       let(:delayed_time) { expected_time = Time.zone.now + 3.hours }
       let(:notification) do
         FactoryBot.create(:instant_notification, send_after: delayed_time)
@@ -81,7 +81,7 @@ RSpec.describe Notification do
     end
   end
 
-  describe ".unseen" do
+  describe '.unseen' do
     let!(:unseen_notification) do
       FactoryBot.create(:notification, seen_at: nil)
     end
@@ -89,12 +89,12 @@ RSpec.describe Notification do
       FactoryBot.create(:notification, seen_at: Time.zone.now)
     end
 
-    it "only returns unseen notifications" do
+    it 'only returns unseen notifications' do
       expect(Notification.unseen).to match_array([unseen_notification])
     end
   end
 
-  describe ".reject_and_mark_expired" do
+  describe '.reject_and_mark_expired' do
     let(:notification) { FactoryBot.create(:notification) }
     let(:embargo_expiring_request) do
       FactoryBot.create(:embargo_expiring_request)
@@ -109,25 +109,25 @@ RSpec.describe Notification do
     end
     let(:notifications) { [notification, expired_notification] }
 
-    context "when no notifications are expired" do
-      it "returns the original list" do
+    context 'when no notifications are expired' do
+      it 'returns the original list' do
         expect(Notification.reject_and_mark_expired(notifications)).
           to match_array(notifications)
       end
     end
 
-    context "when notifications are expired" do
+    context 'when notifications are expired' do
       before do
         embargo_expiring_request.embargo.destroy!
         expired_notification.reload
       end
 
-      it "returns a list of only valid notifications" do
+      it 'returns a list of only valid notifications' do
         expect(Notification.reject_and_mark_expired(notifications)).
           to match_array([notification])
       end
 
-      it "updates the expired notifications in the database" do
+      it 'updates the expired notifications in the database' do
         expect(expired_notification.read_attribute(:expired)).to be false
         Notification.reject_and_mark_expired(notifications)
         expect(expired_notification.reload.read_attribute(:expired)).to be true
@@ -135,16 +135,16 @@ RSpec.describe Notification do
     end
   end
 
-  describe "#expired" do
-    context "when the notification is for a new response" do
+  describe '#expired' do
+    context 'when the notification is for a new response' do
       let(:notification) { FactoryBot.create(:notification) }
 
-      it "returns false" do
+      it 'returns false' do
         expect(notification.expired).to be false
       end
     end
 
-    context "when the notification is for an expiring embargo" do
+    context 'when the notification is for an expiring embargo' do
       let(:embargo_expiring_request) do
         FactoryBot.create(:embargo_expiring_request)
       end
@@ -157,8 +157,8 @@ RSpec.describe Notification do
                           info_request_event: embargo_expiring_event)
       end
 
-      context "and the embargo is still expiring" do
-        it "returns false" do
+      context 'and the embargo is still expiring' do
+        it 'returns false' do
           expect(notification.expired).to be false
         end
       end
@@ -177,13 +177,13 @@ RSpec.describe Notification do
         end
       end
 
-      context "and the embargo has been removed" do
+      context 'and the embargo has been removed' do
         before do
           embargo_expiring_request.embargo.destroy!
           notification.reload
         end
 
-        it "returns true" do
+        it 'returns true' do
           expect(notification.expired).to be true
         end
       end
@@ -222,7 +222,7 @@ RSpec.describe Notification do
       end
     end
 
-    context "when the notification is for an overdue request" do
+    context 'when the notification is for an overdue request' do
       let(:info_request) { FactoryBot.create(:overdue_request) }
       let(:event) do
         FactoryBot.create(:overdue_event, info_request: info_request)
@@ -231,9 +231,9 @@ RSpec.describe Notification do
         FactoryBot.create(:notification, info_request_event: event)
       end
 
-      context "and the request is still overdue" do
-        context "and the user can make followups" do
-          it "returns false" do
+      context 'and the request is still overdue' do
+        context 'and the user can make followups' do
+          it 'returns false' do
             expect(notification.expired).to be false
           end
         end
@@ -243,19 +243,19 @@ RSpec.describe Notification do
             info_request.user.update(ban_text: 'banned')
           end
 
-          it "returns true" do
+          it 'returns true' do
             expect(notification.expired).to be true
           end
         end
       end
 
-      context "and the request is no longer overdue" do
+      context 'and the request is no longer overdue' do
         before do
           info_request.set_described_state('successful')
         end
 
-        context "and the user can make followups" do
-          it "returns true" do
+        context 'and the user can make followups' do
+          it 'returns true' do
             expect(notification.expired).to be true
           end
         end
@@ -265,14 +265,14 @@ RSpec.describe Notification do
             info_request.user.update(ban_text: 'banned')
           end
 
-          it "returns true" do
+          it 'returns true' do
             expect(notification.expired).to be true
           end
         end
       end
     end
 
-    context "when the notification is for a very overdue request" do
+    context 'when the notification is for a very overdue request' do
       let(:info_request) { FactoryBot.create(:very_overdue_request) }
       let(:event) do
         FactoryBot.create(:very_overdue_event, info_request: info_request)
@@ -281,9 +281,9 @@ RSpec.describe Notification do
         FactoryBot.create(:notification, info_request_event: event)
       end
 
-      context "and the request is still very_overdue" do
-        context "and the user can make followups" do
-          it "returns false" do
+      context 'and the request is still very_overdue' do
+        context 'and the user can make followups' do
+          it 'returns false' do
             expect(notification.expired).to be false
           end
         end
@@ -293,19 +293,19 @@ RSpec.describe Notification do
             info_request.user.update(ban_text: 'banned')
           end
 
-          it "returns true" do
+          it 'returns true' do
             expect(notification.expired).to be true
           end
         end
       end
 
-      context "and the request is no longer very overdue" do
+      context 'and the request is no longer very overdue' do
         before do
           info_request.set_described_state('successful')
         end
 
-        context "and the user can make followups" do
-          it "returns true" do
+        context 'and the user can make followups' do
+          it 'returns true' do
             expect(notification.expired).to be true
           end
         end
@@ -315,7 +315,7 @@ RSpec.describe Notification do
             info_request.user.update(ban_text: 'banned')
           end
 
-          it "returns true" do
+          it 'returns true' do
             expect(notification.expired).to be true
           end
         end
@@ -323,10 +323,10 @@ RSpec.describe Notification do
     end
   end
 
-  describe "#expired?" do
+  describe '#expired?' do
     let(:notification) { FactoryBot.create(:notification) }
 
-    it "calls #expired" do
+    it 'calls #expired' do
       expect(notification).to receive(:expired)
       notification.expired?
     end

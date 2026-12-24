@@ -8,23 +8,23 @@ module AdminHelper
   include Admin::SearchHelper
 
   def icon(name)
-    content_tag(:i, "", class: "icon-#{name}")
+    content_tag(:i, '', class: "icon-#{name}")
   end
 
   def eye
-    icon("eye-open")
+    icon('eye-open')
   end
 
   def chevron_right
-    icon("chevron-right")
+    icon('chevron-right')
   end
 
   def chevron_down
-    icon("chevron-down")
+    icon('chevron-down')
   end
 
   def arrow_right
-    icon("arrow-right")
+    icon('arrow-right')
   end
 
   def comment_visibility(comment)

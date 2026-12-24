@@ -34,7 +34,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
         it 'sets a flash message' do
           expected_date = embargo_expiry + AlaveteliPro::Embargo::THREE_MONTHS
           expect(flash[:notice]).
-            to eq "Your request will now be private until " \
+            to eq 'Your request will now be private until ' \
                   "#{ expected_date.strftime('%d %B %Y') }."
         end
 
@@ -65,7 +65,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
         it 'sets a flash message' do
           expected_date = embargo_expiry + AlaveteliPro::Embargo::THREE_MONTHS
           expect(flash[:notice]).
-            to eq "Your request will now be private until " \
+            to eq 'Your request will now be private until ' \
                   "#{ expected_date.strftime('%d %B %Y') }."
         end
 
@@ -176,7 +176,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
 
       it 'sets a flash error message' do
         msg = "Sorry, something went wrong updating your request's privacy " \
-              "settings, please try again."
+              'settings, please try again.'
         expect(flash[:error]).to eq(msg)
       end
     end
@@ -221,7 +221,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
         it 'sets a flash message' do
           six_months_from_now = AlaveteliPro::Embargo.six_months_from_now
           expiry_date = six_months_from_now.strftime('%d %B %Y')
-          expected_message = "Your requests will now be private " \
+          expected_message = 'Your requests will now be private ' \
                              "until #{ expiry_date }."
           expect(flash[:notice]).to eq expected_message
         end
@@ -254,7 +254,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
         it 'sets a flash message' do
           six_months_from_now = AlaveteliPro::Embargo.six_months_from_now
           expiry_date = six_months_from_now.strftime('%d %B %Y')
-          expected_message = "Your requests will now be private " \
+          expected_message = 'Your requests will now be private ' \
                              "until #{ expiry_date }."
           expect(flash[:notice]).to eq expected_message
         end
@@ -289,7 +289,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
 
       it 'sets a flash error message' do
         msg = "Sorry, something went wrong updating your requests' privacy " \
-              "settings, please try again."
+              'settings, please try again.'
         expect(flash[:error]).to eq(msg)
       end
     end

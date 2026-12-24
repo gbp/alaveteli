@@ -1,9 +1,9 @@
 #!/usr/bin/env ruby
 
-daemon_mode = !ARGV.empty? && ARGV[0] == "--daemon"
+daemon_mode = !ARGV.empty? && ARGV[0] == '--daemon'
 
 script_dir = File.dirname(__FILE__)
-alaveteli_dir = File.expand_path(File.join(script_dir, ".."))
+alaveteli_dir = File.expand_path(File.join(script_dir, '..'))
 
 Dir.chdir(alaveteli_dir) do
   if daemon_mode
@@ -11,8 +11,8 @@ Dir.chdir(alaveteli_dir) do
 
     # If the environment variable LOGFILE is present,
     # redirect STDERR and STDOUT to that file.
-    if ENV.key? "LOGFILE"
-      STDERR.reopen(STDOUT.reopen(ENV["LOGFILE"], "a"))
+    if ENV.key? 'LOGFILE'
+      STDERR.reopen(STDOUT.reopen(ENV['LOGFILE'], 'a'))
       STDOUT.sync=true
       puts "Daemon starting at #{Time.new}"
     end
@@ -26,8 +26,8 @@ Dir.chdir(alaveteli_dir) do
     # If the environment variable PIDFILE is present,
     # write the pid of the daemon process to that file.
 
-    if ENV.key? "PIDFILE"
-      File.open(ENV["PIDFILE"], 'w') do |fh|
+    if ENV.key? 'PIDFILE'
+      File.open(ENV['PIDFILE'], 'w') do |fh|
         fh.puts pid
       end
     end

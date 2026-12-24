@@ -1,11 +1,11 @@
-require "spec_helper"
+require 'spec_helper'
 
 RSpec.describe Statistics do
-  describe ".public_bodies" do
+  describe '.public_bodies' do
     # TODO
   end
 
-  describe ".simplify_stats_for_graphs" do
+  describe '.simplify_stats_for_graphs' do
     let(:raw_count_data) do
       PublicBody.get_request_totals(n=3, highest=true, minimum_requests=1)
     end
@@ -19,7 +19,7 @@ RSpec.describe Statistics do
       )
     end
 
-    it "should not include the real public body model instance" do
+    it 'should not include the real public body model instance' do
       to_draw = Statistics.simplify_stats_for_graphs(raw_count_data,
                                                      column='blah_blah',
                                                      percentages=false,
@@ -28,20 +28,20 @@ RSpec.describe Statistics do
       expect(to_draw['public_bodies'][0].key?('request_email')).to be false
     end
 
-    it "should generate the expected id" do
+    it 'should generate the expected id' do
       to_draw = Statistics.simplify_stats_for_graphs(raw_count_data,
                                                      column='blah_blah',
                                                      percentages=false,
                                                      { highest: true } )
-      expect(to_draw['id']).to eq("blah_blah-highest")
+      expect(to_draw['id']).to eq('blah_blah-highest')
       to_draw = Statistics.simplify_stats_for_graphs(raw_count_data,
                                                      column='blah_blah',
                                                      percentages=false,
                                                      { highest: false } )
-      expect(to_draw['id']).to eq("blah_blah-lowest")
+      expect(to_draw['id']).to eq('blah_blah-lowest')
     end
 
-    it "should have exactly the expected keys" do
+    it 'should have exactly the expected keys' do
       to_draw = Statistics.simplify_stats_for_graphs(raw_count_data,
                                                      column='blah_blah',
                                                      percentages=false,
@@ -62,7 +62,7 @@ RSpec.describe Statistics do
                                          y_axis y_max y_values])
     end
 
-    it "should have values of the expected class and length" do
+    it 'should have values of the expected class and length' do
       [Statistics.simplify_stats_for_graphs(raw_count_data,
                                             column='blah_blah',
                                             percentages=false,
@@ -91,8 +91,8 @@ RSpec.describe Statistics do
     end
   end
 
-  describe ".users" do
-    it "creates a hash of user statistics" do
+  describe '.users' do
+    it 'creates a hash of user statistics' do
       %i[all_time_requesters
          last_28_day_requesters
          all_time_commenters
@@ -112,8 +112,8 @@ RSpec.describe Statistics do
     end
   end
 
-  describe ".user_json_for_api" do
-    it "creates more descriptive and sanitised JSON" do
+  describe '.user_json_for_api' do
+    it 'creates more descriptive and sanitised JSON' do
       user = FactoryBot.create(:user)
       test_data = { a_test_key: { user => 123 } }
 
@@ -123,11 +123,11 @@ RSpec.describe Statistics do
     end
   end
 
-  describe ".by_week_to_today_with_noughts" do
-    it "adds missing weeks with noughts" do
+  describe '.by_week_to_today_with_noughts' do
+    it 'adds missing weeks with noughts' do
       data = [
-        [Date.parse("2016-01-04"), 2],
-        [Date.parse("2016-01-18"), 1]
+        [Date.parse('2016-01-04'), 2],
+        [Date.parse('2016-01-18'), 1]
       ]
       date_from = Date.new(2015, 12, 28)
       fake_current_date = Date.new(2016, 1, 31)
@@ -135,11 +135,11 @@ RSpec.describe Statistics do
       travel_to(fake_current_date) do
         expect(Statistics.by_week_to_today_with_noughts(data, date_from)).to eql(
           [
-            ["2015-12-28", 0],
-            ["2016-01-04", 2],
-            ["2016-01-11", 0],
-            ["2016-01-18", 1],
-            ["2016-01-25", 0]
+            ['2015-12-28', 0],
+            ['2016-01-04', 2],
+            ['2016-01-11', 0],
+            ['2016-01-18', 1],
+            ['2016-01-25', 0]
           ]
         )
       end

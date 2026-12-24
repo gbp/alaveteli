@@ -1,4 +1,4 @@
-shared_examples_for "PhaseCounts" do
+shared_examples_for 'PhaseCounts' do
   let(:model) { described_class }
   let(:class_name) { model.to_s }
   let(:factory) { class_name.demodulize.underscore }

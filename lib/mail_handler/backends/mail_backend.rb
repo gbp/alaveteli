@@ -328,7 +328,7 @@ module MailHandler
             # message (including the opening MIME
             # boundary) is in part.body, so just add this
             # part as a leaf and treat it as text/plain:
-            part.content_type = "text/plain"
+            part.content_type = 'text/plain'
             leaves_found += [part]
           elsif part.sub_type == 'alternative'
             best_part = choose_best_alternative(part)
@@ -362,11 +362,11 @@ module MailHandler
         # Test to see if we are in the first part of the attached
         # RFC822 message and it is text, if so add headers.
         if leaf.within_rfc822_attachment == leaf && get_content_type(leaf) == 'text/plain'
-          headers = ""
+          headers = ''
           %w[Date Subject From To Cc].each do |header|
             if (header_value = get_header_string(header, leaf.within_rfc822_attachment))
               unless header_value.blank?
-                headers = headers + header + ": " + header_value.to_s + "\n"
+                headers = headers + header + ': ' + header_value.to_s + "\n"
               end
             end
           end
@@ -486,7 +486,7 @@ module MailHandler
       # Format
       def address_from_name_and_email(name, email)
         unless MySociety::Validate.is_valid_email(email)
-          raise "invalid email " + email + " passed to address_from_name_and_email"
+          raise 'invalid email ' + email + ' passed to address_from_name_and_email'
         end
         return Mail::Address.new(email.dup).to_s if name.nil?
 

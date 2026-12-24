@@ -75,13 +75,13 @@ class FoiAttachment < ApplicationRecord
 
   searchable(
     index: {
-      ".body_for_indexing": "A"
+      ".body_for_indexing": 'A'
     },
     admin_index: {
-      "filename": "A",
-      ".unredacted_diff_for_admin_indexing": "A",
-      "prominence_reason": "A",
-      "replaced_reason": "A"
+      "filename": 'A',
+      ".unredacted_diff_for_admin_indexing": 'A',
+      "prominence_reason": 'A',
+      "replaced_reason": 'A'
     },
     root: :info_request
   )
@@ -177,7 +177,7 @@ class FoiAttachment < ApplicationRecord
       )
     end
 
-    @cached_body = d.force_encoding("ASCII-8BIT")
+    @cached_body = d.force_encoding('ASCII-8BIT')
     update_display_size!
   end
 
@@ -246,9 +246,9 @@ class FoiAttachment < ApplicationRecord
     filename = self.filename
 
     # Convert weird spaces (e.g. \n) to normal ones
-    filename = filename.gsub(/\s/, " ")
+    filename = filename.gsub(/\s/, ' ')
     # Remove slashes, they mess with URLs
-    filename.gsub(/\//, "-")
+    filename.gsub(/\//, '-')
   end
 
   def redacted_filename
@@ -270,13 +270,13 @@ class FoiAttachment < ApplicationRecord
     # (without unescaping it, this would remove the % and leave 20s in there)
     filename = CGI.unescape(redacted_filename)
     # Remove weird spaces
-    filename = filename.gsub(/\s+/, " ")
+    filename = filename.gsub(/\s+/, ' ')
     # Remove non-alphabetic characters
-    filename = filename.gsub(/[^A-Za-z0-9.]/, " ")
+    filename = filename.gsub(/[^A-Za-z0-9.]/, ' ')
     # Remove spaces near dots
-    filename = filename.gsub(/\s*\.\s*/, ".")
+    filename = filename.gsub(/\s*\.\s*/, '.')
     # Compress adjacent spaces down to a single one
-    filename = filename.gsub(/\s+/, " ")
+    filename = filename.gsub(/\s+/, ' ')
     # Strip leading/trailing whitespace
     filename.strip
   end
@@ -284,11 +284,11 @@ class FoiAttachment < ApplicationRecord
   def ensure_filename!
     if filename.blank?
       calc_ext = AlaveteliFileTypes.mimetype_to_extension(content_type)
-      calc_ext = "bin" unless calc_ext
+      calc_ext = 'bin' unless calc_ext
       if !within_rfc822_subject.nil?
-        computed = within_rfc822_subject + "." + calc_ext
+        computed = within_rfc822_subject + '.' + calc_ext
       else
-        computed = "attachment." + calc_ext
+        computed = 'attachment.' + calc_ext
       end
       self.filename = computed
     end
@@ -299,7 +299,7 @@ class FoiAttachment < ApplicationRecord
     calc_ext = AlaveteliFileTypes.mimetype_to_extension(content_type)
     # Put right extension on if missing
     if !filename.nil? && !filename.match(/\.#{calc_ext}$/) && calc_ext
-      computed = filename + "." + calc_ext
+      computed = filename + '.' + calc_ext
     else
       computed = filename
     end
@@ -311,7 +311,7 @@ class FoiAttachment < ApplicationRecord
     s = body.size
 
     if s > 1024 * 1024
-      self.display_size = format("%.1f", s.to_f / 1024 / 1024) + 'M'
+      self.display_size = format('%.1f', s.to_f / 1024 / 1024) + 'M'
     else
       self.display_size = (s / 1024).to_s + 'K'
     end
@@ -397,7 +397,7 @@ class FoiAttachment < ApplicationRecord
     return attachment if attachment
 
     raise MissingError, "attachment couldn't be reloaded using " \
-      "url_part_number and display_filename attributes"
+      'url_part_number and display_filename attributes'
   end
 
   def body_after_masking

@@ -19,7 +19,7 @@ namespace :temp do
     end
 
     erase_line
-    puts "Populating User#status_update_count completed."
+    puts 'Populating User#status_update_count completed.'
   end
 
   desc "Encrypt users' existing plaintext otp_secret_key"
@@ -40,7 +40,7 @@ namespace :temp do
     end
 
     erase_line
-    puts "Encrypting otp_secret_key completed."
+    puts 'Encrypting otp_secret_key completed.'
   end
 
   desc 'Record redactions made to existing content by current CensorRules'
@@ -72,7 +72,7 @@ namespace :temp do
     end
 
     erase_line
-    puts "Recording CensorRule redactions completed."
+    puts 'Recording CensorRule redactions completed.'
 
     next if errors.empty?
 
@@ -106,7 +106,7 @@ namespace :temp do
       SQL
     end
 
-    puts "Populating SearchDocument#root completed."
+    puts 'Populating SearchDocument#root completed.'
   end
 
   # Walks the type's documents in primary key order. A document whose parent

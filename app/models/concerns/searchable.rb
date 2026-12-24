@@ -31,16 +31,16 @@ module Searchable
   # see https://www.postgresql.org/docs/current/textsearch-dictionaries.html
   # This is limited to the languages currently in use on Alaveteli.
   @@locale_to_language_map = {
-    "el" => 'greek',
-    "en" => 'english',
-    "es" => 'spanish',
-    "fr" => 'french',
-    "fr_BE" => 'french',
-    "fr_FR" => 'french',
-    "hu" => 'hungarian',
-    "nl" => 'dutch',
-    "sv_SE" => 'swedish',
-    "sv" => 'swedish'
+    'el' => 'greek',
+    'en' => 'english',
+    'es' => 'spanish',
+    'fr' => 'french',
+    'fr_BE' => 'french',
+    'fr_FR' => 'french',
+    'hu' => 'hungarian',
+    'nl' => 'dutch',
+    'sv_SE' => 'swedish',
+    'sv' => 'swedish'
   }
   # fallback on "simple" which does not try to stem words at all. This allows
   # search to work in any language, but without tokenisation/stemming. In such
@@ -99,7 +99,7 @@ module Searchable
     raw_content_bits = []
     content_tsv_bits = []
     columns.each do |col, w|
-      if col.start_with?(".")
+      if col.start_with?('.')
         c = ActiveRecord::Base.connection.quote(
           "#{send(col[1..])} ".delete("\u0000")
         )
@@ -134,9 +134,9 @@ module Searchable
       connection.
       exec_query(
         search_content_from_db_query(columns, language),
-        "Search content query",
+        'Search content query',
         [ActiveRecord::Relation::QueryAttribute.new(
-          "somename",
+          'somename',
           id,
           ActiveRecord::Type::Integer.new
         )]
@@ -160,10 +160,10 @@ module Searchable
       root_id: root_id,
       language: language,
       section_ref: section_ref,
-      raw_content: content_from_db["raw"],
-      raw_admin_content: admin_content_from_db["raw"],
-      content_tsv: content_from_db["tsv"],
-      admin_content_tsv: admin_content_from_db["tsv"]
+      raw_content: content_from_db['raw'],
+      raw_admin_content: admin_content_from_db['raw'],
+      content_tsv: content_from_db['tsv'],
+      admin_content_tsv: admin_content_from_db['tsv']
     }
     SearchDocument.upsert(
       record,
@@ -236,7 +236,7 @@ module Searchable
   # The output of this method is never safe for public display, so it
   # should never be used in the public `index` part of the searchable call.
   def diff_unredacted_and_redacted_content(unredacted_text, redacted_text)
-    return "" if unredacted_text == redacted_text
+    return '' if unredacted_text == redacted_text
 
     unredacted_text
   end

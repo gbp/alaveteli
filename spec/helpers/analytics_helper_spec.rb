@@ -3,8 +3,8 @@ require 'spec_helper'
 RSpec.describe AnalyticsHelper do
   include AnalyticsHelper
 
-  describe "#legacy_track_analytics_event" do
-    it "returns correctly formatted event javascript" do
+  describe '#legacy_track_analytics_event' do
+    it 'returns correctly formatted event javascript' do
       expect(legacy_track_analytics_event(
         AnalyticsEvent::Category::OUTBOUND,
         AnalyticsEvent::Action::FACEBOOK_EXIT
@@ -14,34 +14,34 @@ RSpec.describe AnalyticsHelper do
       )
     end
 
-    context "when supplied option values" do
-      it "includes any supplied :label option string" do
+    context 'when supplied option values' do
+      it 'includes any supplied :label option string' do
         expect(legacy_track_analytics_event(
           AnalyticsEvent::Category::OUTBOUND,
           AnalyticsEvent::Action::FACEBOOK_EXIT,
-          label: "test label"
+          label: 'test label'
         )).to eq(
           "if (ga) { ga('send','event'," \
           "'Outbound Link','Facebook Exit','test label',1) };"
         )
       end
 
-      it "uses 1 as the default for value if no :value option supplied" do
+      it 'uses 1 as the default for value if no :value option supplied' do
         expect(legacy_track_analytics_event(
           AnalyticsEvent::Category::OUTBOUND,
           AnalyticsEvent::Action::FACEBOOK_EXIT,
-          label: "test label"
+          label: 'test label'
         )).to eq(
           "if (ga) { ga('send','event'," \
           "'Outbound Link','Facebook Exit','test label',1) };"
         )
       end
 
-      it "uses the supplied :value option if there is one" do
+      it 'uses the supplied :value option if there is one' do
         expect(legacy_track_analytics_event(
           AnalyticsEvent::Category::OUTBOUND,
           AnalyticsEvent::Action::FACEBOOK_EXIT,
-          label: "test label",
+          label: 'test label',
           value: 42
         )).to eq(
           "if (ga) { ga('send','event'," \
@@ -49,11 +49,11 @@ RSpec.describe AnalyticsHelper do
         )
       end
 
-      it "treats the label as raw JavaScript if passed :label_is_script=true" do
+      it 'treats the label as raw JavaScript if passed :label_is_script=true' do
         expect(legacy_track_analytics_event(
           AnalyticsEvent::Category::WIDGET_CLICK,
           AnalyticsEvent::Action::WIDGET_VOTE,
-          label: "location.href",
+          label: 'location.href',
           label_is_script: true
         )).to eq(
           "if (ga) { ga('send','event'," \
@@ -61,21 +61,21 @@ RSpec.describe AnalyticsHelper do
         )
       end
 
-      it "ignores the :value option unless a :label option is supplied" do
+      it 'ignores the :value option unless a :label option is supplied' do
         expect(legacy_track_analytics_event(
           AnalyticsEvent::Category::OUTBOUND,
           AnalyticsEvent::Action::FACEBOOK_EXIT,
           value: 1_234_567
-        )).not_to include("1234567")
+        )).not_to include('1234567')
       end
 
-      it "raises an ArgumentError if the :value option is not an Integer" do
+      it 'raises an ArgumentError if the :value option is not an Integer' do
         expect {
           legacy_track_analytics_event(
             AnalyticsEvent::Category::OUTBOUND,
             AnalyticsEvent::Action::FACEBOOK_EXIT,
             label: 'test label',
-            value: "five")
+            value: 'five')
         }.to raise_error(
           ArgumentError, ':value option must be an Integer: "five"')
       end

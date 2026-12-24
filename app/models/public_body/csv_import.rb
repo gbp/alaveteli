@@ -103,9 +103,9 @@ module PublicBody::CsvImport
               next
             end
 
-            public_body = bodies_by_name[name] || PublicBody.new(name: "",
-                                                                 short_name: "",
-                                                                 request_email: "")
+            public_body = bodies_by_name[name] || PublicBody.new(name: '',
+                                                                 short_name: '',
+                                                                 request_email: '')
 
             public_body.import_values_from_csv_row(row, line, name, import_options)
             set_of_importing.add(name)
@@ -114,7 +114,7 @@ module PublicBody::CsvImport
           # Give an error listing ones that are to be deleted
           deleted_ones = set_of_existing - set_of_importing
           if !deleted_ones.empty?
-            notes.push "Notes: Some " + tag + " bodies are in database, but not in CSV file:\n    " + Array(deleted_ones).sort.join("\n    ") + "\nYou may want to delete them manually.\n"
+            notes.push 'Notes: Some ' + tag + " bodies are in database, but not in CSV file:\n    " + Array(deleted_ones).sort.join("\n    ") + "\nYou may want to delete them manually.\n"
           end
 
           # Rollback if a dry run, or we had errors
@@ -140,10 +140,10 @@ module PublicBody::CsvImport
   def import_values_from_csv_row(row, line, name, options)
     is_new = new_record?
     edit_info = if is_new
-      { action: "creating new authority",
+      { action: 'creating new authority',
         comment: 'Created from spreadsheet' }
     else
-      { action: "updating authority",
+      { action: 'updating authority',
         comment: 'Updated from spreadsheet' }
     end
     locales = options[:available_locales]
@@ -154,7 +154,7 @@ module PublicBody::CsvImport
         unless changed.empty?
           options[:notes].push "line #{ line }: #{ edit_info[:action] } '#{ name }' (locale: #{ locale }):\n\t#{ changed.to_json }"
           self.last_edit_comment = edit_info[:comment]
-          self.publication_scheme = publication_scheme || ""
+          self.publication_scheme = publication_scheme || ''
           self.last_edit_editor = options[:editor]
 
           begin
@@ -186,7 +186,7 @@ module PublicBody::CsvImport
         if new_tags.empty?
           value = nil
         else
-          value = new_tags.join(" ")
+          value = new_tags.join(' ')
           value = "#{value} #{tag_string}"if options[:tag_behaviour] == 'add'
         end
       end

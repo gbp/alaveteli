@@ -15,8 +15,8 @@ module AlaveteliPro
         request_summaries.
           joins(:request_summary_categories).
           references(:request_summary_categories).
-          group("request_summary_categories.slug").
-          count("request_summary_categories.id")
+          group('request_summary_categories.slug').
+          count('request_summary_categories.id')
       raw_counts['not_drafts'] = request_summaries.not_category(:draft).count
 
       @phase_counts =

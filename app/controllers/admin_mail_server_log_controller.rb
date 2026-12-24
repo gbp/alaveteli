@@ -29,7 +29,7 @@ class AdminMailServerLogController < AdminController
     @mail_server_log.line = params[:mail_server_log][:line]
 
     @mail_server_log.save!
-    flash[:notice] = "Mail server log line updated"
+    flash[:notice] = 'Mail server log line updated'
     redirect_to edit_admin_mail_server_log_path
     # render action: 'edit'
   end

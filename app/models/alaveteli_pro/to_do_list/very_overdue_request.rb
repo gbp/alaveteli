@@ -2,8 +2,8 @@ module AlaveteliPro
   module ToDoList
     class VeryOverdueRequest < Item
       def description
-        n_("{{count}} request is long overdue.",
-           "{{count}} requests are long overdue.",
+        n_('{{count}} request is long overdue.',
+           '{{count}} requests are long overdue.',
            count,
            count: count)
       end
@@ -26,8 +26,8 @@ module AlaveteliPro
       end
 
       def call_to_action
-        n_("Request an internal review (or send another followup).",
-           "Request internal reviews (or send other followups).",
+        n_('Request an internal review (or send another followup).',
+           'Request internal reviews (or send other followups).',
            count)
       end
     end

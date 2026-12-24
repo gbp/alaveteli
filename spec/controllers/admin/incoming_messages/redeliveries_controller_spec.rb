@@ -33,7 +33,7 @@ RSpec.describe Admin::IncomingMessages::RedeliveriesController do
       # Should show an error to the user
       assert_equal(
         flash[:error],
-        "You must supply at least one request to redeliver the message to."
+        'You must supply at least one request to redeliver the message to.'
       )
       expect(response).
         to redirect_to admin_request_url(incoming_message.info_request)

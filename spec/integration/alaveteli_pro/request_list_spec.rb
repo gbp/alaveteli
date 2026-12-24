@@ -1,7 +1,7 @@
 require 'spec_helper'
 require 'integration/alaveteli_dsl'
 
-RSpec.describe "pro request list" do
+RSpec.describe 'pro request list' do
   let(:pro_user) { FactoryBot.create(:pro_user) }
   let(:public_body) { FactoryBot.create(:public_body) }
   let!(:pro_user_session) { login(pro_user) }
@@ -34,7 +34,7 @@ RSpec.describe "pro request list" do
     end
   end
 
-  it "shows requests that have been made" do
+  it 'shows requests that have been made' do
     using_pro_session(pro_user_session) do
       visit(alaveteli_pro_info_requests_path)
       request = info_requests.last
@@ -50,7 +50,7 @@ RSpec.describe "pro request list" do
     end
   end
 
-  it "shows batch requests alongside other requests" do
+  it 'shows batch requests alongside other requests' do
     using_pro_session(pro_user_session) do
       visit(alaveteli_pro_info_requests_path)
       batch = batch_requests.first
@@ -65,7 +65,7 @@ RSpec.describe "pro request list" do
 
         expected_public_bodies = "#{batch.public_bodies.first.name} " \
                                  "and #{batch.public_bodies.second.name}"
-        expected_description = "2 recipients, including " \
+        expected_description = '2 recipients, including ' \
                                "#{expected_public_bodies}"
         expect(page).to have_content(expected_description)
 
@@ -75,7 +75,7 @@ RSpec.describe "pro request list" do
         expected_sent_at = I18n.l(batch.sent_at, format: '%d-%m-%Y - %H:%M %p')
         expect(page).to have_content(expected_sent_at)
 
-        expect(page).to have_content("2 In progress")
+        expect(page).to have_content('2 In progress')
 
         # Should not show individual requests until we click the link to
         # expand them
@@ -92,7 +92,7 @@ RSpec.describe "pro request list" do
           within("#info-request-#{request.id}") do
             request_path = show_request_path(request.url_title)
             expect(page).to have_link(request.public_body.name, href: request_path)
-            expect(page).to have_content("Awaiting response")
+            expect(page).to have_content('Awaiting response')
           end
         end
       end
@@ -110,14 +110,14 @@ RSpec.describe "pro request list" do
 
         expected_public_bodies = "#{batch.public_bodies.first.name} " \
                                  "and #{batch.public_bodies.second.name}"
-        expected_description = "2 recipients, " \
+        expected_description = '2 recipients, ' \
                                "including #{expected_public_bodies}"
         expect(page).to have_content(expected_description)
 
         expect(page).to have_content(batch.created_at.strftime('%d-%m-%Y'))
         expect(page).to have_content(batch.updated_at.strftime('%d-%m-%Y'))
-        expect(page).to have_content("Pending")
-        expect(page).to have_content("2 Pending")
+        expect(page).to have_content('Pending')
+        expect(page).to have_content('2 Pending')
 
         # Should not show bodies until we click the link
         batch.info_requests.each do |request|
@@ -133,14 +133,14 @@ RSpec.describe "pro request list" do
           within("info-request-#{request.id}") do
             request_path = show_request_path(request.url_title)
             expect(page).to have_content(request.public_body.name)
-            expect(page).to have_content("Awaiting response")
+            expect(page).to have_content('Awaiting response')
           end
         end
       end
     end
   end
 
-  describe "showing draft requests" do
+  describe 'showing draft requests' do
     let!(:draft_request) do
       draft = nil
       draft = FactoryBot.create(:draft_info_request, user: pro_user)
@@ -156,19 +156,19 @@ RSpec.describe "pro request list" do
       draft
     end
 
-    it "shows draft requests" do
+    it 'shows draft requests' do
       using_pro_session(pro_user_session) do
         visit(alaveteli_pro_info_requests_path)
-        click_link "Drafts"
+        click_link 'Drafts'
 
         expect(page).to have_css("#draft-info-request-#{draft_request.id}")
       end
     end
 
-    it "shows draft batch requests" do
+    it 'shows draft batch requests' do
       using_pro_session(pro_user_session) do
         visit(alaveteli_pro_info_requests_path)
-        click_link "Drafts"
+        click_link 'Drafts'
 
         expect(page).to have_css("#draft-info-request-batch-#{draft_batch_request.id}")
       end

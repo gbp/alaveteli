@@ -13,7 +13,7 @@ class ActsAsXapianMigration < ActiveRecord::Migration[4.2] # 2.0
 
     InfoRequest.find_each do |i|
       i.calculate_event_states
-      STDERR.puts "calculate_event_states " + i.id.to_s
+      STDERR.puts 'calculate_event_states ' + i.id.to_s
     end
   end
 

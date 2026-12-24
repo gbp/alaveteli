@@ -1,8 +1,8 @@
 require 'spec_helper'
 
 RSpec.describe RequestMailer do
-  describe "when receiving incoming mail" do
-    it "should not mutilate long URLs when trying to word wrap them" do
+  describe 'when receiving incoming mail' do
+    it 'should not mutilate long URLs when trying to word wrap them' do
       long_url = 'http://www.this.is.quite.a.long.url.flourish.org/there.is.no.way.it.is.short.whatsoever'
       body = "This is a message with quite a long URL in it. It also has a paragraph, being this one that has quite a lot of text in it to. Enough to test the wrapping of itself.
 
@@ -45,15 +45,15 @@ RSpec.describe RequestMailer do
       info_request = FactoryBot.create(:info_request_with_incoming)
       mail = RequestMailer.
                fake_response(info_request,
-                             mock_model(User, name_and_email: "test"),
-                             "The body of the email...",
-                             "blah.txt",
-                             "The content of blah.txt")
+                             mock_model(User, name_and_email: 'test'),
+                             'The body of the email...',
+                             'blah.txt',
+                             'The content of blah.txt')
       mail.message
     end
   end
 
-  describe "when sending reminders to requesters to classify a response to their request" do
+  describe 'when sending reminders to requesters to classify a response to their request' do
     let(:old_request) do
       InfoRequest.destroy_all
       FactoryBot.create(:old_unclassified_request)
@@ -73,7 +73,7 @@ RSpec.describe RequestMailer do
     it 'should raise an error if a request does not have a last response event id' do
       old_request.info_request_events.clear
       old_request.save!
-      expected_message = "internal error, no last response while making alert " \
+      expected_message = 'internal error, no last response while making alert ' \
                          "new response reminder, request id #{old_request.id}"
       expect { send_alerts }.to raise_error(expected_message)
     end
@@ -117,7 +117,7 @@ RSpec.describe RequestMailer do
       end
     end
 
-    context "if the request has use_notifications set to true" do
+    context 'if the request has use_notifications set to true' do
       it "doesn't send the reminder" do
         old_request.use_notifications = true
         old_request.save!
@@ -127,7 +127,7 @@ RSpec.describe RequestMailer do
     end
   end
 
-  describe "when generating a fake response for an upload" do
+  describe 'when generating a fake response for an upload' do
     before do
       @foi_officer = mock_model(User, name_and_email: "FOI officer's name and email")
       @request_user = mock_model(User)
@@ -140,30 +140,30 @@ RSpec.describe RequestMailer do
     it 'should should generate a "fake response" email with a reasonable subject line' do
       fake_email = RequestMailer.fake_response(@info_request,
                                                @foi_officer,
-                                               "The body of the email...",
-                                               "blah.txt",
-                                               "The content of blah.txt")
-      expect(fake_email.subject).to eq("Re: Freedom of Information - Test request")
+                                               'The body of the email...',
+                                               'blah.txt',
+                                               'The content of blah.txt')
+      expect(fake_email.subject).to eq('Re: Freedom of Information - Test request')
     end
   end
 
-  describe "when sending a new response email" do
+  describe 'when sending a new response email' do
     let(:user) do
-      FactoryBot.create(:user, name: "test name",
-                               email: "email@localhost")
+      FactoryBot.create(:user, name: 'test name',
+                               email: 'email@localhost')
     end
 
     let(:public_body) do
-      FactoryBot.create(:public_body, name: "Test public body")
+      FactoryBot.create(:public_body, name: 'Test public body')
     end
 
     let(:info_request) do
       FactoryBot.create(:info_request,
                         user: user,
-                        title: "Here is a character that needs quoting …",
+                        title: 'Here is a character that needs quoting …',
                         public_body: public_body,
                         described_state: 'rejected',
-                        url_title: "test_request")
+                        url_title: 'test_request')
     end
 
     let(:incoming_message) do
@@ -179,19 +179,19 @@ RSpec.describe RequestMailer do
       expect(mail.subject).to eq "New response to your FOI request - Here's a request"
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        info_request.title = "A request"
+        info_request.title = 'A request'
         info_request.user.locale = 'es'
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         mail = RequestMailer.new_response(
           info_request,
           FactoryBot.create(:incoming_message)
         )
         expect(mail.subject).to eq(
-          "Nueva respuesta a tu solicitud de información - A request"
+          'Nueva respuesta a tu solicitud de información - A request'
         )
       end
     end
@@ -219,8 +219,8 @@ RSpec.describe RequestMailer do
     end
   end
 
-  describe "sending unclassified new response reminder alerts" do
-    it "sends an alert" do
+  describe 'sending unclassified new response reminder alerts' do
+    it 'sends an alert' do
       RequestMailer.alert_new_response_reminders
       info_request = info_requests(:fancy_dog_request)
 
@@ -230,8 +230,8 @@ RSpec.describe RequestMailer do
       expect(mail.body).to match(/To let everyone know/)
       expect(mail.to_addrs.first.to_s).to eq(info_request.user.email)
       expect(mail.subject).to eq(
-        "Please update the status of your request - "\
-        "Why do you have & such a fancy dog?"
+        'Please update the status of your request - '\
+        'Why do you have & such a fancy dog?'
       )
 
       mail.body.to_s =~ /(http:\/\/.*)/
@@ -248,7 +248,7 @@ RSpec.describe RequestMailer do
       expect(mail_url.split('%23').last).to eq('describe_state_form_1')
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
         user = users(:bob_smith_user)
         @old_locale = user.locale
@@ -263,25 +263,25 @@ RSpec.describe RequestMailer do
         user.save
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         expect(ActionMailer::Base.deliveries[0].subject).to eq(
-          "*** Spanish missing *** "\
-          "Why do you have & such a fancy dog?"
+          '*** Spanish missing *** '\
+          'Why do you have & such a fancy dog?'
         )
       end
     end
   end
 
-  describe "requires_admin" do
+  describe 'requires_admin' do
     let(:user) do
-      FactoryBot.create(:user, name: "Bruce Jones",
-                               email: "bruce@example.com")
+      FactoryBot.create(:user, name: 'Bruce Jones',
+                               email: 'bruce@example.com')
     end
 
     let(:info_request) do
       FactoryBot.create(:info_request, user: user,
                                        title: "It's a Test request",
-                                       url_title: "test_request",
+                                       url_title: 'test_request',
                                        id: 123)
     end
 
@@ -290,9 +290,9 @@ RSpec.describe RequestMailer do
       info_request.save!
     end
 
-    it "body should contain the message from the user" do
+    it 'body should contain the message from the user' do
       mail = RequestMailer.
-        requires_admin(info_request, nil, "Something has gone wrong").
+        requires_admin(info_request, nil, 'Something has gone wrong').
           deliver_now
       expect(mail.body).to include 'Something has gone wrong'
     end
@@ -312,18 +312,18 @@ RSpec.describe RequestMailer do
         to eq('do-not-reply-to-this-address@localhost')
     end
 
-    context "when the user is not a pro" do
-      it "sends the request to the normal contact address" do
+    context 'when the user is not a pro' do
+      it 'sends the request to the normal contact address' do
         expect(RequestMailer.requires_admin(info_request).to).
           to eq([AlaveteliConfiguration.contact_email])
       end
     end
 
-    context "when the user is a pro" do
+    context 'when the user is a pro' do
       let(:pro_user) { FactoryBot.create(:pro_user) }
       let(:pro_request) { FactoryBot.create(:info_request, user: pro_user) }
 
-      it "sends the request to the pro contact address" do
+      it 'sends the request to the pro contact address' do
         with_feature_enabled(:alaveteli_pro) do
           expect(RequestMailer.requires_admin(pro_request).to).
             to eq([AlaveteliConfiguration.pro_contact_email])
@@ -332,10 +332,10 @@ RSpec.describe RequestMailer do
     end
   end
 
-  describe "sending overdue request alerts", focus: true do
+  describe 'sending overdue request alerts', focus: true do
     before(:each) do
       @kitten_request = FactoryBot.create(:info_request,
-                                          title: "Do you really own a kitten?")
+                                          title: 'Do you really own a kitten?')
     end
 
     def kitten_mails
@@ -349,22 +349,22 @@ RSpec.describe RequestMailer do
       expect(mail.subject).to eq "Delayed response to your FOI request - Here's a request"
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        @info_request = FactoryBot.create(:info_request, title: "A request")
+        @info_request = FactoryBot.create(:info_request, title: 'A request')
         @info_request.user.locale = 'es'
         @mail = RequestMailer.overdue_alert(@info_request, @info_request.user)
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         expect(@mail.subject).to eq(
-          "Respuesta retrasada a tu solicitud de acceso a información - "\
-          "A request"
+          'Respuesta retrasada a tu solicitud de acceso a información - '\
+          'A request'
         )
       end
     end
 
-    it "sends an overdue alert mail to request creators" do
+    it 'sends an overdue alert mail to request creators' do
       travel_to(31.days.from_now) do
         RequestMailer.alert_overdue_requests
 
@@ -385,7 +385,7 @@ RSpec.describe RequestMailer do
       end
     end
 
-    it "does not send the alert if the user is banned but records it as sent" do
+    it 'does not send the alert if the user is banned but records it as sent' do
       travel_to(31.days.from_now) do
         user = @kitten_request.user
         user.ban_text = 'Banned'
@@ -441,7 +441,7 @@ RSpec.describe RequestMailer do
       end
     end
 
-    it "sends alerts for embargoed requests" do
+    it 'sends alerts for embargoed requests' do
       info_request = FactoryBot.create(:embargoed_request)
 
       travel_to(31.days.from_now) do
@@ -455,7 +455,7 @@ RSpec.describe RequestMailer do
       end
     end
 
-    it "does not send alerts for requests with use_notifications set to true" do
+    it 'does not send alerts for requests with use_notifications set to true' do
       info_request = FactoryBot.create(:use_notifications_request)
 
       travel_to(31.days.from_now) do
@@ -468,7 +468,7 @@ RSpec.describe RequestMailer do
       end
     end
 
-    context "very overdue alerts" do
+    context 'very overdue alerts' do
       it 'should not create HTML entities in the subject line' do
         info_request = FactoryBot.create(:info_request,
                                          title: "Here's a request")
@@ -478,9 +478,9 @@ RSpec.describe RequestMailer do
                                    "to your FOI request - Here's a request"
       end
 
-      context "when the user does not use default locale" do
+      context 'when the user does not use default locale' do
         before do
-          @info_request = FactoryBot.create(:info_request, title: "A request")
+          @info_request = FactoryBot.create(:info_request, title: 'A request')
           @info_request.user.locale = 'es'
           @mail = RequestMailer.very_overdue_alert(
             @info_request,
@@ -488,15 +488,15 @@ RSpec.describe RequestMailer do
           )
         end
 
-        it "translates the subject" do
+        it 'translates the subject' do
           expect(@mail.subject).to eq(
-            "La respuesta a tu solicitud de información está muy retrasada - "\
-            "A request"
+            'La respuesta a tu solicitud de información está muy retrasada - '\
+            'A request'
           )
         end
       end
 
-      it "sends a very overdue alert mail to creators of very overdue requests" do
+      it 'sends a very overdue alert mail to creators of very overdue requests' do
         travel_to(Time.now + 61.days) do
           RequestMailer.alert_overdue_requests
           expect(kitten_mails.size).to eq(1)
@@ -516,7 +516,7 @@ RSpec.describe RequestMailer do
         end
       end
 
-      it "sends very overdue alerts for embargoed requests" do
+      it 'sends very overdue alerts for embargoed requests' do
         info_request = FactoryBot.create(:embargoed_request)
 
         travel_to(61.days.from_now) do
@@ -531,7 +531,7 @@ RSpec.describe RequestMailer do
         end
       end
 
-      it "does not send alerts for requests with use_notifications set to true" do
+      it 'does not send alerts for requests with use_notifications set to true' do
         info_request = FactoryBot.create(:use_notifications_request)
 
         travel_to(61.days.from_now) do
@@ -546,15 +546,15 @@ RSpec.describe RequestMailer do
     end
   end
 
-  describe "not_clarified_alert" do
+  describe 'not_clarified_alert' do
     it 'should not create HTML entities in the subject line' do
       mail = RequestMailer.not_clarified_alert(FactoryBot.create(:info_request, title: "Here's a request"), FactoryBot.create(:incoming_message))
       expect(mail.subject).to eq "Clarify your FOI request - Here's a request"
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        info_request = FactoryBot.create(:info_request, title: "A request")
+        info_request = FactoryBot.create(:info_request, title: 'A request')
         info_request.user.locale = 'es'
         @mail = RequestMailer.not_clarified_alert(
           info_request,
@@ -562,23 +562,23 @@ RSpec.describe RequestMailer do
         )
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         expect(@mail.subject).to eq(
-          "Clarifica tu solicitud de información - A request"
+          'Clarifica tu solicitud de información - A request'
         )
       end
     end
   end
 
-  describe "comment_on_alert" do
+  describe 'comment_on_alert' do
     it 'should not create HTML entities in the subject line' do
       mail = RequestMailer.comment_on_alert(FactoryBot.create(:info_request, title: "Here's a request"), FactoryBot.create(:comment))
       expect(mail.subject).to eq "Somebody added a note to your FOI request - Here's a request"
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        info_request = FactoryBot.create(:info_request, title: "A request")
+        info_request = FactoryBot.create(:info_request, title: 'A request')
         info_request.user.locale = 'es'
         @mail = RequestMailer.comment_on_alert(
           info_request,
@@ -586,24 +586,24 @@ RSpec.describe RequestMailer do
         )
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         expect(@mail.subject).to eq(
-          "Nuevo comentario en tu solicitud de acceso a información - "\
-          "A request"
+          'Nuevo comentario en tu solicitud de acceso a información - '\
+          'A request'
         )
       end
     end
   end
 
-  describe "comment_on_alert_plural" do
+  describe 'comment_on_alert_plural' do
     it 'should not create HTML entities in the subject line' do
       mail = RequestMailer.comment_on_alert_plural(FactoryBot.create(:info_request, title: "Here's a request"), 2, FactoryBot.create(:comment))
       expect(mail.subject).to eq "Some notes have been added to your FOI request - Here's a request"
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
-        info_request = FactoryBot.create(:info_request, title: "A request")
+        info_request = FactoryBot.create(:info_request, title: 'A request')
         info_request.user.locale = 'es'
         @mail = RequestMailer.comment_on_alert_plural(
           info_request,
@@ -612,16 +612,16 @@ RSpec.describe RequestMailer do
         )
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         expect(@mail.subject).to eq(
-          "Nuevos comentarios en tu solicitud de acceso a información - "\
-          "A request"
+          'Nuevos comentarios en tu solicitud de acceso a información - '\
+          'A request'
         )
       end
     end
   end
 
-  describe "clarification required alerts" do
+  describe 'clarification required alerts' do
     let(:info_request) { FactoryBot.create(:info_request) }
     let(:last_incoming_message) { info_request.incoming_messages.last }
 
@@ -629,12 +629,12 @@ RSpec.describe RequestMailer do
       info_request.update_column(:updated_at, 5.days.ago)
     end
 
-    context "when request needs clarification" do
+    context 'when request needs clarification' do
       let(:info_request) do
         FactoryBot.create(:info_request, :with_incoming, :waiting_clarification)
       end
 
-      it "should send an alert" do
+      it 'should send an alert' do
         RequestMailer.alert_not_clarified_request
 
         deliveries = ActionMailer::Base.deliveries
@@ -653,7 +653,7 @@ RSpec.describe RequestMailer do
       end
     end
 
-    context "when request has needed clarification for over 3 months ago" do
+    context 'when request has needed clarification for over 3 months ago' do
       let(:info_request) do
         FactoryBot.create(:info_request, :with_incoming, :waiting_clarification)
       end
@@ -662,7 +662,7 @@ RSpec.describe RequestMailer do
         last_incoming_message.update(created_at: 3.months.ago)
       end
 
-      it "should not send an alert" do
+      it 'should not send an alert' do
         RequestMailer.alert_not_clarified_request
 
         deliveries = ActionMailer::Base.deliveries
@@ -679,7 +679,7 @@ RSpec.describe RequestMailer do
         last_incoming_message.update(prominence: 'hidden')
       end
 
-      it "should not send an alert" do
+      it 'should not send an alert' do
         RequestMailer.alert_not_clarified_request
 
         deliveries = ActionMailer::Base.deliveries
@@ -687,13 +687,13 @@ RSpec.describe RequestMailer do
       end
     end
 
-    context "when requester is banned" do
+    context 'when requester is banned' do
       let(:info_request) do
         FactoryBot.create(:info_request, :waiting_clarification,
                           user: FactoryBot.build(:user, :banned))
       end
 
-      it "should not send an alert" do
+      it 'should not send an alert' do
         RequestMailer.alert_not_clarified_request
 
         deliveries = ActionMailer::Base.deliveries
@@ -701,12 +701,12 @@ RSpec.describe RequestMailer do
       end
     end
 
-    context "when request is embargoed" do
+    context 'when request is embargoed' do
       let(:info_request) do
         FactoryBot.create(:embargoed_request, :waiting_clarification)
       end
 
-      it "should send alert" do
+      it 'should send alert' do
         RequestMailer.alert_not_clarified_request
 
         deliveries = ActionMailer::Base.deliveries
@@ -730,7 +730,7 @@ RSpec.describe RequestMailer do
         FactoryBot.create(:use_notifications_request, :waiting_clarification)
       end
 
-      it "should not send an alert" do
+      it 'should not send an alert' do
         RequestMailer.alert_not_clarified_request
 
         deliveries = ActionMailer::Base.deliveries
@@ -739,8 +739,8 @@ RSpec.describe RequestMailer do
     end
   end
 
-  describe "comment alerts" do
-    it "should send an alert (once and once only)" do
+  describe 'comment alerts' do
+    it 'should send an alert (once and once only)' do
       # delete fixture comment and make new one, so is in last month (as
       # alerts are only for comments in last month, see
       # RequestMailer.alert_comment_on_request)
@@ -768,7 +768,7 @@ RSpec.describe RequestMailer do
       expect(deliveries.size).to eq(0)
     end
 
-    it "should not send an alert when you comment on your own request" do
+    it 'should not send an alert when you comment on your own request' do
       # delete fixture comment and make new one, so is in last month (as
       # alerts are only for comments in last month, see
       # RequestMailer.alert_comment_on_request)
@@ -794,7 +794,7 @@ RSpec.describe RequestMailer do
     it 'should not send an alert for a comment on an external request' do
       external_request = info_requests(:external_request)
       external_request.add_comment(
-        FactoryBot.build(:comment, body: "This external request is interesting")
+        FactoryBot.build(:comment, body: 'This external request is interesting')
       )
       # try to send comment alert
       RequestMailer.alert_comment_on_request
@@ -803,7 +803,7 @@ RSpec.describe RequestMailer do
       expect(deliveries.size).to eq(0)
     end
 
-    it "should send an alert when there are two new comments" do
+    it 'should send an alert when there are two new comments' do
       info_request = info_requests(:fancy_dog_request)
       # add two comments - the second one should be ignored, as is by the user who made the request.
       # the new comment here, will cause the one in the fixture to be picked up as a new comment by alert_comment_on_request also.
@@ -828,10 +828,10 @@ RSpec.describe RequestMailer do
       expect(mail_url).to match("/request/why_do_you_have_such_a_fancy_dog#comment-#{comments(:silly_comment).id}")
     end
 
-    it "should send alerts for comments on embargoed requests" do
+    it 'should send alerts for comments on embargoed requests' do
       info_request = FactoryBot.create(:embargoed_request)
       info_request.add_comment(
-        FactoryBot.build(:comment, body: "Test comment on embargoed_request")
+        FactoryBot.build(:comment, body: 'Test comment on embargoed_request')
       )
 
       RequestMailer.alert_comment_on_request

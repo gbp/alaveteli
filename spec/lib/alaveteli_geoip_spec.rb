@@ -87,7 +87,7 @@ RSpec.describe AlaveteliGeoIP do
           with(AlaveteliConfiguration.geoip_database).and_return(true)
 
         allow(geoip).to receive(:get).
-          and_return("country" => { "iso_code" => 'XX' })
+          and_return('country' => { 'iso_code' => 'XX' })
 
         allow(MaxMind::DB).to receive(:new).and_return(geoip)
       end
@@ -97,7 +97,7 @@ RSpec.describe AlaveteliGeoIP do
       context 'the IP is mapped to a continent instead of a country' do
         before do
           allow(geoip).to receive(:get).
-            and_return("continent" => { "iso_code" => 'XR' })
+            and_return('continent' => { 'iso_code' => 'XR' })
         end
 
         it { is_expected.to eq('XR') }

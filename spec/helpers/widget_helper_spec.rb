@@ -15,7 +15,7 @@ RSpec.describe WidgetHelper do
 
     it 'should call theme_display_status for a theme status' do
       allow(@info_request).to receive(:theme_display_status).
-        and_return("Special status")
+        and_return('Special status')
       expect(status_description(@info_request, 'special_status')).
         to eq('Special status')
     end

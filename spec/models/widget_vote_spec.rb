@@ -16,13 +16,13 @@ RSpec.describe WidgetVote do
     it 'requires an info request' do
       widget_vote = WidgetVote.new
       expect(widget_vote).not_to be_valid
-      expect(widget_vote.errors[:info_request]).to include("must exist")
+      expect(widget_vote.errors[:info_request]).to include('must exist')
     end
 
     it 'validates the cookie length' do
       widget_vote = WidgetVote.new
       expect(widget_vote).not_to be_valid
-      expect(widget_vote.errors[:cookie]).to eq(["is the wrong length (should be 20 characters)"])
+      expect(widget_vote.errors[:cookie]).to eq(['is the wrong length (should be 20 characters)'])
     end
 
     it 'is valid with a cookie and info request' do
@@ -35,7 +35,7 @@ RSpec.describe WidgetVote do
       widget_vote = info_request.widget_votes.create(cookie: 'x' * 20)
       duplicate_vote = info_request.widget_votes.build(cookie: 'x' * 20)
       expect(duplicate_vote).not_to be_valid
-      expect(duplicate_vote.errors[:cookie]).to eq(["has already been taken"])
+      expect(duplicate_vote.errors[:cookie]).to eq(['has already been taken'])
     end
 
     it 'allows the same cookie to be used across info requests' do

@@ -43,7 +43,7 @@ module HighlightHelper
   def excerpt(text, phrase, options = {})
     return unless text && phrase
 
-    separator = options.fetch(:separator, nil) || ""
+    separator = options.fetch(:separator, nil) || ''
     case phrase
     when Regexp
       regex = phrase
@@ -76,14 +76,14 @@ module HighlightHelper
   private
 
   def cut_excerpt_part(part_position, part, separator, options)
-    return "", "" unless part
+    return '', '' unless part
 
     radius   = options.fetch(:radius, 100)
-    omission = options.fetch(:omission, "...")
+    omission = options.fetch(:omission, '...')
 
     part = part.split(separator)
-    part.delete("")
-    affix = part.size > radius ? omission : ""
+    part.delete('')
+    affix = part.size > radius ? omission : ''
 
     part = if part_position == :first
       drop_index = [part.length - radius, 0].max

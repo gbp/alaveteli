@@ -3,7 +3,7 @@ require 'spec_helper'
 RSpec.describe AlaveteliPro::InfoRequestsController do
   let(:pro_user) { FactoryBot.create(:pro_user) }
 
-  describe "GET #index" do
+  describe 'GET #index' do
     let!(:info_request) do
       FactoryBot.create(:info_request, user: pro_user)
     end
@@ -16,12 +16,12 @@ RSpec.describe AlaveteliPro::InfoRequestsController do
       sign_in info_request.user
     end
 
-    it "exists" do
+    it 'exists' do
       get :index
       expect(response.status).to be 200
     end
 
-    it "assigns a request filter" do
+    it 'assigns a request filter' do
       get :index
       expect(assigns[:request_filter]).to be_a AlaveteliPro::RequestFilter
     end
@@ -63,13 +63,13 @@ RSpec.describe AlaveteliPro::InfoRequestsController do
     end
   end
 
-  describe "#preview" do
+  describe '#preview' do
     let(:draft) do
       FactoryBot.create(:draft_info_request, body: nil, user: pro_user)
     end
 
-    context "when there are errors on the outgoing message" do
-      it "removes duplicate errors from the info_request" do
+    context 'when there are errors on the outgoing message' do
+      it 'removes duplicate errors from the info_request' do
         sign_in pro_user
         with_feature_enabled(:alaveteli_pro) do
           post :preview, params: { draft_id: draft }
@@ -79,14 +79,14 @@ RSpec.describe AlaveteliPro::InfoRequestsController do
       end
     end
 
-    context "when the public body is not requestable" do
+    context 'when the public body is not requestable' do
       let(:public_body) { FactoryBot.create(:public_body, :defunct) }
       let(:draft) do
         FactoryBot.create(:draft_info_request, public_body: public_body,
                                                user: pro_user)
       end
 
-      it "renders a message to tell the user" do
+      it 'renders a message to tell the user' do
         sign_in pro_user
         with_feature_enabled(:alaveteli_pro) do
           post :preview, params: { draft_id: draft }
@@ -120,13 +120,13 @@ RSpec.describe AlaveteliPro::InfoRequestsController do
     end
   end
 
-  describe "#create" do
+  describe '#create' do
     let(:draft) do
       FactoryBot.create(:draft_info_request, body: nil, user: pro_user)
     end
 
-    context "when there are errors on the outgoing message" do
-      it "removes duplicate errors from the info_request" do
+    context 'when there are errors on the outgoing message' do
+      it 'removes duplicate errors from the info_request' do
         sign_in pro_user
         with_feature_enabled(:alaveteli_pro) do
           post :create, params: { draft_id: draft }

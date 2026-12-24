@@ -89,7 +89,7 @@ module PostRedirects
         params[:post_redirect_user] = post_redirect.user
       end
     else
-      logger.warn "Missing post redirect token. " \
+      logger.warn 'Missing post redirect token. ' \
                   "Session: #{session.to_hash} " \
                   "IP: #{user_ip} " \
                   "Params: #{params}"

@@ -25,7 +25,7 @@ RSpec.describe HashableParams do
     end
 
     context 'passed an instance of ActionController::Parameters' do
-      let(:params_hash) { { foo: "1", bar: "false" } }
+      let(:params_hash) { { foo: '1', bar: 'false' } }
       let(:raw_params) { ActionController::Parameters.new(params_hash) }
 
       it 'does not strip unpermitted keys' do

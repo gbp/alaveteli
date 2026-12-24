@@ -18,6 +18,6 @@ class MoveToHasTagString < ActiveRecord::Migration[4.2] # 2.3
   end
 
   def self.down
-    raise "no reverse migration"
+    raise 'no reverse migration'
   end
 end

@@ -37,7 +37,7 @@ RSpec.describe AlaveteliRateLimiter::Window do
     end
 
     it 'requires a valid unit ' do
-      msg = "Invalid unit :tomato - " \
+      msg = 'Invalid unit :tomato - ' \
             "must be one of #{ described_class::VALID_UNITS }"
       expect { described_class.new(1, :tomato) }.
         to raise_error(ArgumentError, msg)

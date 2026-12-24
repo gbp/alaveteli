@@ -22,7 +22,7 @@ class AdminOutgoingMessageController < AdminController
 
   def destroy
     if @is_initial_message
-      raise "Cannot delete the initial message"
+      raise 'Cannot delete the initial message'
     end
     ActiveRecord::Base.transaction do
       @outgoing_message.destroy!
@@ -81,7 +81,7 @@ class AdminOutgoingMessageController < AdminController
     )
     @outgoing_message.info_request.reopen_to_new_responses
 
-    flash[:notice] = "Outgoing message resent"
+    flash[:notice] = 'Outgoing message resent'
     redirect_to admin_request_url(@outgoing_message.info_request)
   end
 

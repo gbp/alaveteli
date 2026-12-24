@@ -295,48 +295,48 @@ RSpec.describe InfoRequest do
   end
 
   describe 'creating a new request' do
-    it "sets the url_title from the supplied title" do
-      info_request = FactoryBot.create(:info_request, title: "Test title")
-      expect(info_request.url_title).to eq("test_title")
+    it 'sets the url_title from the supplied title' do
+      info_request = FactoryBot.create(:info_request, title: 'Test title')
+      expect(info_request.url_title).to eq('test_title')
     end
 
-    it "ignores any supplied url_title and sets it from the title instead" do
-      info_request = FactoryBot.create(:info_request, title: "Real title",
-                                                      url_title: "ignore_me")
-      expect(info_request.url_title).to eq("real_title")
+    it 'ignores any supplied url_title and sets it from the title instead' do
+      info_request = FactoryBot.create(:info_request, title: 'Real title',
+                                                      url_title: 'ignore_me')
+      expect(info_request.url_title).to eq('real_title')
     end
 
-    it "adds the next sequential number to the url_title to make it unique" do
+    it 'adds the next sequential number to the url_title to make it unique' do
       2.times { FactoryBot.create(:info_request, title: 'Test title') }
-      info_request = InfoRequest.new(title: "Test title")
-      expect(info_request.url_title).to eq("test_title_3")
+      info_request = InfoRequest.new(title: 'Test title')
+      expect(info_request.url_title).to eq('test_title_3')
     end
 
-    it "strips line breaks from the title" do
+    it 'strips line breaks from the title' do
       info_request = FactoryBot.create(:info_request,
                                        title: "Title\rwith\nline\r\nbreaks")
-      expect(info_request.title).to eq("Title with line breaks")
+      expect(info_request.title).to eq('Title with line breaks')
     end
 
-    it "strips extra spaces from the title" do
+    it 'strips extra spaces from the title' do
       info_request = FactoryBot.create(:info_request,
                                        title: "Title\rwith\nline\r\n breaks")
-      expect(info_request.title).to eq("Title with line breaks")
+      expect(info_request.title).to eq('Title with line breaks')
     end
 
-    context "when a race condition creates a duplicate between new and save" do
+    context 'when a race condition creates a duplicate between new and save' do
       # this appears to be happening in the request#new controller method
       # we suspect (hope?) it's an accidental double press of 'Save'
 
-      it "picks the next available url_title instead of failing" do
+      it 'picks the next available url_title instead of failing' do
         public_body = FactoryBot.create(:public_body)
         user = FactoryBot.create(:user)
-        first_request = InfoRequest.new(title: "Test title",
+        first_request = InfoRequest.new(title: 'Test title',
                                         user: user,
                                         public_body: public_body)
-        second_request = FactoryBot.create(:info_request, title: "Test title")
+        second_request = FactoryBot.create(:info_request, title: 'Test title')
         first_request.save!
-        expect(first_request.url_title).to eq("test_title_2")
+        expect(first_request.url_title).to eq('test_title_2')
       end
     end
   end
@@ -344,45 +344,45 @@ RSpec.describe InfoRequest do
   describe '.find_by_incoming_email' do
     let(:info_request) { FactoryBot.create(:info_request) }
 
-    it "recognises its own incoming email" do
+    it 'recognises its own incoming email' do
       incoming_email = info_request.incoming_email
       found_info_request = InfoRequest.find_by_incoming_email(incoming_email)
       expect(found_info_request).to eq(info_request)
     end
 
-    it "recognises its own incoming email with some capitalisation" do
-      incoming_email = info_request.incoming_email.gsub(/request/, "Request")
+    it 'recognises its own incoming email with some capitalisation' do
+      incoming_email = info_request.incoming_email.gsub(/request/, 'Request')
       found_info_request = InfoRequest.find_by_incoming_email(incoming_email)
       expect(found_info_request).to eq(info_request)
     end
 
-    it "recognises its own incoming email with quotes" do
+    it 'recognises its own incoming email with quotes' do
       incoming_email = "'" + info_request.incoming_email + "'"
       found_info_request = InfoRequest.find_by_incoming_email(incoming_email)
       expect(found_info_request).to eq(info_request)
     end
 
-    it "recognises l and 1 as the same in incoming emails" do
+    it 'recognises l and 1 as the same in incoming emails' do
       # Make an InfoRequest that has a 1 in the idhash
       info_request.update_column(:idhash, 'b8b19ff5')
       hash_part = info_request.idhash
 
       # Simulate a typo (l instead of 1) in the incoming email
       typo_email = info_request.incoming_email
-      new_hash_part = info_request.idhash.gsub(/1/, "l")
+      new_hash_part = info_request.idhash.gsub(/1/, 'l')
       typo_email.gsub!(info_request.idhash, new_hash_part)
 
       found_info_request = InfoRequest.find_by_incoming_email(typo_email)
       expect(found_info_request).to eq(info_request)
     end
 
-    it "recognises old style request-bounce- addresses" do
-      incoming_email = info_request.magic_email("request-bounce-")
+    it 'recognises old style request-bounce- addresses' do
+      incoming_email = info_request.magic_email('request-bounce-')
       found_info_request = InfoRequest.find_by_incoming_email(incoming_email)
       expect(found_info_request).to eq(info_request)
     end
 
-    it "returns nil when searching for a deleted request" do
+    it 'returns nil when searching for a deleted request' do
       deleted_request_address = info_request.incoming_email
       info_request.destroy!
       found_info_request =
@@ -627,11 +627,11 @@ RSpec.describe InfoRequest do
     it 'does not mark requests marked as withdrawn as awaiting description' do
       info_request = FactoryBot.create(:info_request,
                                        awaiting_description: false)
-      info_request.described_state = "user_withdrawn"
+      info_request.described_state = 'user_withdrawn'
       info_request.save!
       receive_incoming_mail(info_request: info_request)
       expect(info_request.awaiting_description).to be false
-      expect(info_request.described_state).to eq("user_withdrawn")
+      expect(info_request.described_state).to eq('user_withdrawn')
     end
 
     it 'logs an event' do
@@ -793,7 +793,7 @@ RSpec.describe InfoRequest do
         holding_pen = InfoRequest.holding_pen_request
         expect(holding_pen.incoming_messages.count).to eq(1)
         msg = "Only the authority can reply to this request, and I don't " \
-              "recognise the address this reply was sent from"
+              'recognise the address this reply was sent from'
         expect(holding_pen.info_request_events.last.params[:rejected_reason]).
           to eq(msg)
         expect(info_request.rejected_incoming_count).to eq(1)
@@ -916,7 +916,7 @@ RSpec.describe InfoRequest do
       end
     end
 
-    it "uses instance-specific spam handling first" do
+    it 'uses instance-specific spam handling first' do
       info_request = FactoryBot.create(:info_request)
       info_request.update!(handle_rejected_responses: 'bounce',
                            allow_new_responses_from: 'nobody')
@@ -943,7 +943,7 @@ RSpec.describe InfoRequest do
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(0)
     end
 
-    it "redirects spam to the holding_pen" do
+    it 'redirects spam to the holding_pen' do
       info_request = FactoryBot.create(:info_request)
 
       mocked_default_config = {
@@ -975,7 +975,7 @@ RSpec.describe InfoRequest do
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(1)
     end
 
-    it "discards mail over the configured spam threshold" do
+    it 'discards mail over the configured spam threshold' do
       info_request = FactoryBot.create(:info_request)
 
       mocked_default_config = {
@@ -1007,7 +1007,7 @@ RSpec.describe InfoRequest do
       ActionMailer::Base.deliveries.clear
     end
 
-    it "delivers mail under the configured spam threshold" do
+    it 'delivers mail under the configured spam threshold' do
       info_request = FactoryBot.create(:info_request)
       allow(AlaveteliConfiguration).
         to receive(:incoming_email_spam_action).and_return('discard')
@@ -1033,7 +1033,7 @@ RSpec.describe InfoRequest do
       ActionMailer::Base.deliveries.clear
     end
 
-    it "delivers mail without a spam header" do
+    it 'delivers mail without a spam header' do
       info_request = FactoryBot.create(:info_request)
       allow(AlaveteliConfiguration).
         to receive(:incoming_email_spam_action).and_return('discard')
@@ -1144,15 +1144,15 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "#url_title" do
-    let(:request) { FactoryBot.create(:info_request, title: "Test 101") }
+  describe '#url_title' do
+    let(:request) { FactoryBot.create(:info_request, title: 'Test 101') }
 
-    it "returns the url_title" do
+    it 'returns the url_title' do
       expect(request.url_title).to eq('test_101')
     end
 
-    it "collapses the url title if requested" do
-      expect(request.url_title(collapse: true)).to eq("test")
+    it 'collapses the url title if requested' do
+      expect(request.url_title(collapse: true)).to eq('test')
     end
   end
 
@@ -1440,12 +1440,12 @@ RSpec.describe InfoRequest do
   describe '#destroy' do
     let(:info_request) { FactoryBot.create(:info_request) }
 
-    it "calls update_counter_cache" do
+    it 'calls update_counter_cache' do
       expect(info_request).to receive(:update_counter_cache)
       info_request.destroy
     end
 
-    it "calls expire" do
+    it 'calls expire' do
       expect(info_request).to receive(:expire)
       info_request.destroy
     end
@@ -1532,17 +1532,17 @@ RSpec.describe InfoRequest do
   describe '#expire' do
     let(:info_request) { FactoryBot.create(:info_request) }
 
-    it "clears the attachment masked" do
+    it 'clears the attachment masked' do
       expect(info_request).to receive(:clear_attachment_masks!)
       info_request.expire
     end
 
-    it "clears the database caches" do
+    it 'clears the database caches' do
       expect(info_request).to receive(:clear_in_database_caches!)
       info_request.expire
     end
 
-    it "does not clear the database caches if passed the preserve_database_cache option" do
+    it 'does not clear the database caches if passed the preserve_database_cache option' do
       expect(info_request).not_to receive(:clear_in_database_caches!)
       info_request.expire(preserve_database_cache: true)
     end
@@ -1632,7 +1632,7 @@ RSpec.describe InfoRequest do
       info_request = FactoryBot.create(:info_request)
       expect(InfoRequest.find_existing(' ' + info_request.title,
                                        info_request.public_body_id,
-                                       "Some information please")).
+                                       'Some information please')).
         to eq(info_request)
     end
 
@@ -1640,7 +1640,7 @@ RSpec.describe InfoRequest do
       info_request = FactoryBot.create(:info_request)
       expect(InfoRequest.find_existing(info_request.title + ' ',
                                        info_request.public_body_id,
-                                       "Some information please")).
+                                       'Some information please')).
         to eq(info_request)
     end
 
@@ -1734,7 +1734,7 @@ RSpec.describe InfoRequest do
 
   describe '#is_external?' do
     it 'returns true if there is an external url' do
-      info_request = InfoRequest.new(external_url: "demo_url")
+      info_request = InfoRequest.new(external_url: 'demo_url')
       expect(info_request.is_external?).to eq(true)
     end
 
@@ -1858,24 +1858,24 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "#is_followupable?" do
+  describe '#is_followupable?' do
     let(:message_without_reply_to) { FactoryBot.create(:incoming_message) }
     let(:valid_request) { FactoryBot.create(:info_request) }
-    let(:unfollowupable_body) { FactoryBot.create(:public_body, request_email: "") }
+    let(:unfollowupable_body) { FactoryBot.create(:public_body, request_email: '') }
 
-    context "it is possible to reply to the public body" do
-      it "returns true" do
+    context 'it is possible to reply to the public body' do
+      it 'returns true' do
         expect(valid_request.is_followupable?(message_without_reply_to)).
           to eq(true)
       end
 
-      it "should not set a followup_bad_reason" do
+      it 'should not set a followup_bad_reason' do
         valid_request.is_followupable?(message_without_reply_to)
         expect(valid_request.followup_bad_reason).to be_nil
       end
     end
 
-    context "the message has a valid reply address" do
+    context 'the message has a valid reply address' do
       let(:request) do
         FactoryBot.create(:info_request, public_body: unfollowupable_body)
       end
@@ -1885,36 +1885,36 @@ RSpec.describe InfoRequest do
         allow(dummy_message).to receive(:valid_to_reply_to?) { true }
       end
 
-      it "returns true" do
+      it 'returns true' do
         expect(request.is_followupable?(dummy_message)).to eq(true)
       end
 
-      it "should not set a followup_bad_reason" do
+      it 'should not set a followup_bad_reason' do
         request.is_followupable?(dummy_message)
         expect(request.followup_bad_reason).to be_nil
       end
     end
 
-    context "an external request" do
-      let(:info_request) { InfoRequest.new(external_url: "demo_url") }
+    context 'an external request' do
+      let(:info_request) { InfoRequest.new(external_url: 'demo_url') }
 
-      it "returns false" do
+      it 'returns false' do
         expect(info_request.is_followupable?(message_without_reply_to)).
           to eq(false)
       end
 
       it "sets followup_bad_reason to 'external'" do
         info_request.is_followupable?(message_without_reply_to)
-        expect(info_request.followup_bad_reason).to eq("external")
+        expect(info_request.followup_bad_reason).to eq('external')
       end
     end
 
-    context "belongs to an unfollowupable PublicBody" do
+    context 'belongs to an unfollowupable PublicBody' do
       let(:request) do
         FactoryBot.create(:info_request, public_body: unfollowupable_body)
       end
 
-      it "returns false" do
+      it 'returns false' do
         expect(request.is_followupable?(message_without_reply_to)).to eq(false)
       end
 
@@ -2032,7 +2032,7 @@ RSpec.describe InfoRequest do
       info_request.awaiting_description = true
       info_request.log_event('response', {})
 
-      info_request.set_described_state("requires_admin")
+      info_request.set_described_state('requires_admin')
       info_request.report!('test', 'Some message', user)
 
       info_request.revert_report!(editor: admin_user)
@@ -2042,11 +2042,11 @@ RSpec.describe InfoRequest do
         to match(
           editor: { gid: admin_user.to_global_id.to_s },
           old_described_state: 'attention_requested',
-          described_state: "waiting_response"
+          described_state: 'waiting_response'
         )
       expect(info_request.last_classification_event_before_report.described_state).
-        to eq("waiting_response")
-      expect(info_request.described_state).to eq("waiting_response")
+        to eq('waiting_response')
+      expect(info_request.described_state).to eq('waiting_response')
       expect(info_request.awaiting_description).to be(true)
     end
 
@@ -2142,13 +2142,13 @@ RSpec.describe InfoRequest do
     it 'requires a public body by default' do
       info_request = InfoRequest.new
       info_request.valid?
-      expect(info_request.errors[:public_body]).to include("Please select an authority")
+      expect(info_request.errors[:public_body]).to include('Please select an authority')
     end
 
     it 'rejects an invalid prominence' do
       info_request = InfoRequest.new(prominence: 'something')
       info_request.valid?
-      expect(info_request.errors[:prominence]).to include("is not included in the list")
+      expect(info_request.errors[:prominence]).to include('is not included in the list')
     end
   end
 
@@ -2538,7 +2538,7 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "making up the URL title" do
+  describe 'making up the URL title' do
     before do
       @info_request = InfoRequest.new
     end
@@ -2643,30 +2643,30 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "when emailing" do
+  describe 'when emailing' do
     before do
       @info_request = info_requests(:fancy_dog_request)
     end
 
-    it "has a valid incoming email" do
+    it 'has a valid incoming email' do
       expect(@info_request.incoming_email).not_to be_nil
     end
 
-    it "has a sensible incoming name and email" do
-      expect(@info_request.incoming_name_and_email).to eq("Bob Smith <" + @info_request.incoming_email + ">")
+    it 'has a sensible incoming name and email' do
+      expect(@info_request.incoming_name_and_email).to eq('Bob Smith <' + @info_request.incoming_email + '>')
     end
 
-    it "has a sensible recipient name and email" do
-      expect(@info_request.recipient_name_and_email).to eq("FOI requests at TGQ <geraldine-requests@localhost>")
+    it 'has a sensible recipient name and email' do
+      expect(@info_request.recipient_name_and_email).to eq('FOI requests at TGQ <geraldine-requests@localhost>')
     end
 
-    it "has a invalid email" do
+    it 'has a invalid email' do
       allow(MySociety::Validate).to receive(:is_valid_email).and_return(false)
       expect(@info_request.recipient_name_and_email).
-        to eq("FOI requests at TGQ")
+        to eq('FOI requests at TGQ')
     end
 
-    it "copes with indexing after item is deleted", :xapian do
+    it 'copes with indexing after item is deleted', :xapian do
       IncomingMessage.find_each(&:parse_raw_email)
       destroy_and_rebuild_xapian_index
       # delete event from underneath indexing; shouldn't cause error
@@ -2676,20 +2676,20 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "#postal_email" do
+  describe '#postal_email' do
     let(:public_body) do
-      FactoryBot.create(:public_body, request_email: "test@localhost")
+      FactoryBot.create(:public_body, request_email: 'test@localhost')
     end
 
-    context "there is no list of incoming messages to followup" do
+    context 'there is no list of incoming messages to followup' do
       it "returns the public body's request_email" do
         request = FactoryBot.create(:info_request, public_body: public_body)
-        expect(request.postal_email).to eq("test@localhost")
+        expect(request.postal_email).to eq('test@localhost')
       end
     end
 
-    context "there is a list of incoming messages to followup" do
-      it "returns the email address from the last message in the chain" do
+    context 'there is a list of incoming messages to followup' do
+      it 'returns the email address from the last message in the chain' do
         request = FactoryBot.create(:info_request, public_body: public_body)
         incoming_message = FactoryBot.create(:plain_incoming_message,
                                              info_request: request)
@@ -2697,23 +2697,23 @@ RSpec.describe InfoRequest do
           'response',
           incoming_message_id: incoming_message.id
         )
-        expect(request.postal_email).to eq("bob@example.com")
+        expect(request.postal_email).to eq('bob@example.com')
       end
     end
   end
 
-  describe "#postal_email_name" do
-    let(:public_body) { FactoryBot.create(:public_body, name: "Ministry of Test") }
+  describe '#postal_email_name' do
+    let(:public_body) { FactoryBot.create(:public_body, name: 'Ministry of Test') }
 
-    context "there is no list of incoming messages to followup" do
-      it "returns the public body name" do
+    context 'there is no list of incoming messages to followup' do
+      it 'returns the public body name' do
         request = FactoryBot.create(:info_request, public_body: public_body)
-        expect(request.postal_email_name).to eq("Ministry of Test")
+        expect(request.postal_email_name).to eq('Ministry of Test')
       end
     end
 
-    context "there is a list of incoming messages to followup" do
-      it "returns the email name from the last message in the chain" do
+    context 'there is a list of incoming messages to followup' do
+      it 'returns the email name from the last message in the chain' do
         request = FactoryBot.create(:info_request, public_body: public_body)
         incoming_message = FactoryBot.create(:plain_incoming_message,
                                              info_request: request)
@@ -2721,35 +2721,35 @@ RSpec.describe InfoRequest do
           'response',
           incoming_message_id: incoming_message.id
         )
-        expect(request.postal_email_name).to eq("Bob Responder")
+        expect(request.postal_email_name).to eq('Bob Responder')
       end
     end
   end
 
-  describe "when calculating the status" do
+  describe 'when calculating the status' do
     before do
       travel_to Time.utc(2007, 10, 14, 23, 59) do
         @info_request = FactoryBot.create(:info_request)
       end
     end
 
-    it "has expected sent date" do
+    it 'has expected sent date' do
       expect(@info_request.
                last_event_forming_initial_request.
                  outgoing_message.last_sent_at.
-                   strftime("%F")).to eq('2007-10-14')
+                   strftime('%F')).to eq('2007-10-14')
     end
 
-    it "has correct due date" do
+    it 'has correct due date' do
       expect(@info_request.
                date_response_required_by.
-                 strftime("%F")).to eq('2007-11-09')
+                 strftime('%F')).to eq('2007-11-09')
     end
 
-    it "has correct very overdue after date" do
+    it 'has correct very overdue after date' do
       expect(@info_request.
                date_very_overdue_after.
-                 strftime("%F")).to eq('2007-12-10')
+                 strftime('%F')).to eq('2007-12-10')
     end
 
     it "isn't overdue on due date (20 working days after request sent)" do
@@ -2758,19 +2758,19 @@ RSpec.describe InfoRequest do
       end
     end
 
-    it "is overdue a day after due date (20 working days after request sent)" do
+    it 'is overdue a day after due date (20 working days after request sent)' do
       travel_to(Time.utc(2007, 11, 10, 00, 01)) do
         expect(@info_request.calculate_status).to eq('waiting_response_overdue')
       end
     end
 
-    it "is still overdue 40 working days after request sent" do
+    it 'is still overdue 40 working days after request sent' do
       travel_to(Time.utc(2007, 12, 10, 23, 59)) do
         expect(@info_request.calculate_status).to eq('waiting_response_overdue')
       end
     end
 
-    it "is very overdue the day after 40 working days after request sent" do
+    it 'is very overdue the day after 40 working days after request sent' do
       travel_to(Time.utc(2007, 12, 11, 00, 01)) do
         expect(@info_request.
                  calculate_status).to eq('waiting_response_very_overdue')
@@ -2780,9 +2780,9 @@ RSpec.describe InfoRequest do
     context 'when in a timezone offset from UTC' do
       before do
         @default_zone = Time.zone
-        zone = ActiveSupport::TimeZone["Australia/Sydney"]
+        zone = ActiveSupport::TimeZone['Australia/Sydney']
         Time.zone = zone
-        travel_to zone.parse("2007-10-14 23:59") do
+        travel_to zone.parse('2007-10-14 23:59') do
           @info_request = FactoryBot.create(:info_request)
         end
       end
@@ -2791,45 +2791,45 @@ RSpec.describe InfoRequest do
         Time.zone = @default_zone
       end
 
-      it "has expected sent date" do
+      it 'has expected sent date' do
         expect(@info_request.
                  last_event_forming_initial_request.
                    outgoing_message.last_sent_at.
-                     strftime("%F")).to eq('2007-10-14')
+                     strftime('%F')).to eq('2007-10-14')
       end
 
-      it "has correct due date" do
+      it 'has correct due date' do
         expect(@info_request.
                  date_response_required_by.
-                   strftime("%F")).to eq('2007-11-09')
+                   strftime('%F')).to eq('2007-11-09')
       end
 
-      it "has correct very overdue after date" do
+      it 'has correct very overdue after date' do
         expect(@info_request.
                  date_very_overdue_after.
-                   strftime("%F")).to eq('2007-12-10')
+                   strftime('%F')).to eq('2007-12-10')
       end
 
       it "isn't overdue on due date (20 working days after request sent)" do
-        travel_to(ActiveSupport::TimeZone["Sydney"].parse("2007-11-09 23:59")) do
+        travel_to(ActiveSupport::TimeZone['Sydney'].parse('2007-11-09 23:59')) do
           expect(@info_request.calculate_status).to eq('waiting_response')
         end
       end
 
-      it "is overdue a day after due date (20 working days after request sent)" do
-        travel_to(ActiveSupport::TimeZone["Sydney"].parse("2007-11-10 00:01")) do
+      it 'is overdue a day after due date (20 working days after request sent)' do
+        travel_to(ActiveSupport::TimeZone['Sydney'].parse('2007-11-10 00:01')) do
           expect(@info_request.calculate_status).to eq('waiting_response_overdue')
         end
       end
 
-      it "is still overdue 40 working days after request sent" do
-        travel_to(ActiveSupport::TimeZone["Sydney"].parse("2007-12-10 23:59")) do
+      it 'is still overdue 40 working days after request sent' do
+        travel_to(ActiveSupport::TimeZone['Sydney'].parse('2007-12-10 23:59')) do
           expect(@info_request.calculate_status).to eq('waiting_response_overdue')
         end
       end
 
-      it "is very overdue the day after 40 working days after request sent" do
-        travel_to(ActiveSupport::TimeZone["Sydney"].parse("2007-12-11 00:01")) do
+      it 'is very overdue the day after 40 working days after request sent' do
+        travel_to(ActiveSupport::TimeZone['Sydney'].parse('2007-12-11 00:01')) do
           expect(@info_request.
                    calculate_status).to eq('waiting_response_very_overdue')
         end
@@ -2837,7 +2837,7 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "when using a plugin and calculating the status" do
+  describe 'when using a plugin and calculating the status' do
     before do
       InfoRequest.send(:require, 'models/customstates')
       InfoRequest.send(:include, InfoRequestCustomStates)
@@ -2845,18 +2845,18 @@ RSpec.describe InfoRequest do
       @ir = info_requests(:naughty_chicken_request)
     end
 
-    it "rejects invalid states" do
-      expect { @ir.set_described_state("foo") }.to raise_error(ActiveRecord::RecordInvalid)
+    it 'rejects invalid states' do
+      expect { @ir.set_described_state('foo') }.to raise_error(ActiveRecord::RecordInvalid)
     end
 
-    it "accepts core states" do
-      @ir.set_described_state("successful")
+    it 'accepts core states' do
+      @ir.set_described_state('successful')
     end
 
-    it "accepts extended states" do
+    it 'accepts extended states' do
       # this time would normally be "overdue"
       allow(Time).to receive(:now).and_return(Time.utc(2007, 11, 10, 00, 01))
-      @ir.set_described_state("deadline_extended")
+      @ir.set_described_state('deadline_extended')
       expect(@ir.display_status).to eq('Deadline extended.')
       @ir.date_deadline_extended
     end
@@ -2916,7 +2916,7 @@ RSpec.describe InfoRequest do
   end
 
   describe 'when asked for old unclassified requests' do
-    context "returning records" do
+    context 'returning records' do
       let(:recent_date) { Time.zone.now - 20.days }
       let(:old_date) { Time.zone.now - 22.days }
       let(:user) { FactoryBot.create(:user) }
@@ -2927,7 +2927,7 @@ RSpec.describe InfoRequest do
         message = FactoryBot.create(:incoming_message, created_at: recent_date,
                                                        info_request: request)
         FactoryBot.create(:info_request_event, incoming_message: message,
-                                               event_type: "response",
+                                               event_type: 'response',
                                                info_request: request,
                                                created_at: recent_date)
         request.awaiting_description = true
@@ -2941,7 +2941,7 @@ RSpec.describe InfoRequest do
         message = FactoryBot.create(:incoming_message, created_at: old_date,
                                                        info_request: request)
         FactoryBot.create(:info_request_event, incoming_message: message,
-                                               event_type: "response",
+                                               event_type: 'response',
                                                info_request: request,
                                                created_at: old_date)
         request.awaiting_description = true
@@ -2955,7 +2955,7 @@ RSpec.describe InfoRequest do
         message = FactoryBot.create(:incoming_message, created_at: old_date,
                                                        info_request: request)
         FactoryBot.create(:info_request_event, incoming_message: message,
-                                               event_type: "response",
+                                               event_type: 'response',
                                                info_request: request,
                                                created_at: old_date)
         request
@@ -2969,7 +2969,7 @@ RSpec.describe InfoRequest do
         message = FactoryBot.create(:incoming_message, created_at: old_date,
                                                        info_request: request)
         FactoryBot.create(:info_request_event, incoming_message: message,
-                                               event_type: "response",
+                                               event_type: 'response',
                                                info_request: request,
                                                created_at: old_date)
         request.awaiting_description = true
@@ -2984,7 +2984,7 @@ RSpec.describe InfoRequest do
         message = FactoryBot.create(:incoming_message, created_at: old_date,
                                                        info_request: request)
         FactoryBot.create(:info_request_event, incoming_message: message,
-                                               event_type: "response",
+                                               event_type: 'response',
                                                info_request: request,
                                                created_at: old_date)
         request.awaiting_description = true
@@ -2992,31 +2992,31 @@ RSpec.describe InfoRequest do
         request
       end
 
-      it "returns records over 21 days old" do
+      it 'returns records over 21 days old' do
         old_unclassified_request = create_old_unclassified_request
         results = InfoRequest.where_old_unclassified
         expect(results).to include(old_unclassified_request)
       end
 
-      it "does not return records less than 21 days old" do
+      it 'does not return records less than 21 days old' do
         recent_unclassified_request = create_recent_unclassified_request
         results = InfoRequest.where_old_unclassified
         expect(results).not_to include(recent_unclassified_request)
       end
 
-      it "only returns records with an associated user" do
+      it 'only returns records with an associated user' do
         old_unclassified_no_user = create_old_unclassified_no_user
         results = InfoRequest.where_old_unclassified
         expect(results).not_to include(old_unclassified_no_user)
       end
 
-      it "only returns records which are awaiting description" do
+      it 'only returns records which are awaiting description' do
         old_unclassified_described = create_old_unclassified_described
         results = InfoRequest.where_old_unclassified
         expect(results).not_to include(old_unclassified_described)
       end
 
-      it "does not return anything which is in the holding pen" do
+      it 'does not return anything which is in the holding pen' do
         old_unclassified_holding_pen = create_old_unclassified_holding_pen
         results = InfoRequest.where_old_unclassified
         expect(results).not_to include(old_unclassified_holding_pen)
@@ -3299,7 +3299,7 @@ RSpec.describe InfoRequest do
     it 'includes a mask for the public body request email' do
       is_expected.to include(
         to_replace: 'masktest@localhost',
-        replacement: "[MaskTest request email]"
+        replacement: '[MaskTest request email]'
       )
     end
 
@@ -3323,7 +3323,7 @@ RSpec.describe InfoRequest do
       it 'includes a mask for the public body request email' do
         is_expected.to include(
           to_replace: 'masktest@localhost',
-          replacement: "[MaskTest request email]"
+          replacement: '[MaskTest request email]'
         )
       end
     end
@@ -3407,7 +3407,7 @@ RSpec.describe InfoRequest do
     let(:info_request) { FactoryBot.build(:info_request) }
 
     it 'returns the prominence of the request' do
-      expect(info_request.prominence).to eq("normal")
+      expect(info_request.prominence).to eq('normal')
     end
 
     context ':decorate option is true' do
@@ -3631,7 +3631,7 @@ RSpec.describe InfoRequest do
                                                     @public_body.request_email,
                                                     nil],
                                                    ['Bob Responder',
-                                                    "bob@example.com",
+                                                    'bob@example.com',
                                                     @incoming_message.id]])
     end
 
@@ -3679,7 +3679,7 @@ RSpec.describe InfoRequest do
   end
 
   describe 'when working out a subject for a followup emails' do
-    it "is not confused by an nil subject in the incoming message" do
+    it 'is not confused by an nil subject in the incoming message' do
       ir = info_requests(:fancy_dog_request)
       im = mock_model(IncomingMessage,
                       subject: nil,
@@ -3700,14 +3700,14 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "#set_described_state and #log_event" do
-    context "a request" do
-      let(:request) { InfoRequest.create!(title: "My request",
+  describe '#set_described_state and #log_event' do
+    context 'a request' do
+      let(:request) { InfoRequest.create!(title: 'My request',
                                           public_body: public_bodies(:geraldine_public_body),
                                           user: users(:bob_smith_user)) }
 
-      context "a series of events on a request" do
-        it "has sensible events after the initial request has been made" do
+      context 'a series of events on a request' do
+        it 'has sensible events after the initial request has been made' do
           # An initial request is sent
           # FIXME: The logic that changes the status when a message
           # is sent is mixed up in
@@ -3719,12 +3719,12 @@ RSpec.describe InfoRequest do
 
           events = request.info_request_events
           expect(events.count).to eq(1)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
         end
 
-        it "has sensible events after a response is received to a request" do
+        it 'has sensible events after a response is received to a request' do
           # An initial request is sent
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
@@ -3735,10 +3735,10 @@ RSpec.describe InfoRequest do
 
           events = request.info_request_events
           expect(events.count).to eq(2)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
-          expect(events[1].event_type).to eq("response")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
+          expect(events[1].event_type).to eq('response')
           expect(events[1].described_state).to be_nil
           # TODO: Should calculated_status in this situation be "waiting_classification"?
           # This would allow searches like "latest_status: waiting_classification" to be
@@ -3746,7 +3746,7 @@ RSpec.describe InfoRequest do
           expect(events[1].calculated_state).to be_nil
         end
 
-        it "has sensible events after a request is classified by the requesting user" do
+        it 'has sensible events after a request is classified by the requesting user' do
           # An initial request is sent
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
@@ -3756,22 +3756,22 @@ RSpec.describe InfoRequest do
           # The request is classified by the requesting user
           # This is normally done in RequestController#describe_state
           request.log_event('status_update', {})
-          request.set_described_state("waiting_response")
+          request.set_described_state('waiting_response')
 
           events = request.info_request_events
           expect(events.count).to eq(3)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
-          expect(events[1].event_type).to eq("response")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
+          expect(events[1].event_type).to eq('response')
           expect(events[1].described_state).to be_nil
           expect(events[1].calculated_state).to eq('waiting_response')
-          expect(events[2].event_type).to eq("status_update")
-          expect(events[2].described_state).to eq("waiting_response")
-          expect(events[2].calculated_state).to eq("waiting_response")
+          expect(events[2].event_type).to eq('status_update')
+          expect(events[2].described_state).to eq('waiting_response')
+          expect(events[2].calculated_state).to eq('waiting_response')
         end
 
-        it "has sensible events after a normal followup is sent" do
+        it 'has sensible events after a normal followup is sent' do
           # An initial request is sent
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
@@ -3780,7 +3780,7 @@ RSpec.describe InfoRequest do
           request.log_event('response', {})
           # The request is classified by the requesting user
           request.log_event('status_update', {})
-          request.set_described_state("waiting_response")
+          request.set_described_state('waiting_response')
           # A normal follow up is sent
           # This is normally done in
           # OutgoingMessage#record_email_delivery
@@ -3789,21 +3789,21 @@ RSpec.describe InfoRequest do
 
           events = request.info_request_events
           expect(events.count).to eq(4)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
-          expect(events[1].event_type).to eq("response")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
+          expect(events[1].event_type).to eq('response')
           expect(events[1].described_state).to be_nil
           expect(events[1].calculated_state).to eq('waiting_response')
-          expect(events[2].event_type).to eq("status_update")
-          expect(events[2].described_state).to eq("waiting_response")
-          expect(events[2].calculated_state).to eq("waiting_response")
-          expect(events[3].event_type).to eq("followup_sent")
-          expect(events[3].described_state).to eq("waiting_response")
-          expect(events[3].calculated_state).to eq("waiting_response")
+          expect(events[2].event_type).to eq('status_update')
+          expect(events[2].described_state).to eq('waiting_response')
+          expect(events[2].calculated_state).to eq('waiting_response')
+          expect(events[3].event_type).to eq('followup_sent')
+          expect(events[3].described_state).to eq('waiting_response')
+          expect(events[3].calculated_state).to eq('waiting_response')
         end
 
-        it "has sensible events after a user classifies the request after a follow up" do
+        it 'has sensible events after a user classifies the request after a follow up' do
           # An initial request is sent
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
@@ -3812,36 +3812,36 @@ RSpec.describe InfoRequest do
           request.log_event('response', {})
           # The request is classified by the requesting user
           request.log_event('status_update', {})
-          request.set_described_state("waiting_response")
+          request.set_described_state('waiting_response')
           # A normal follow up is sent
           request.log_event('followup_sent', {})
           request.set_described_state('waiting_response')
           # The request is classified by the requesting user
           request.log_event('status_update', {})
-          request.set_described_state("waiting_response")
+          request.set_described_state('waiting_response')
 
           events = request.info_request_events
           expect(events.count).to eq(5)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
-          expect(events[1].event_type).to eq("response")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
+          expect(events[1].event_type).to eq('response')
           expect(events[1].described_state).to be_nil
           expect(events[1].calculated_state).to eq('waiting_response')
-          expect(events[2].event_type).to eq("status_update")
-          expect(events[2].described_state).to eq("waiting_response")
-          expect(events[2].calculated_state).to eq("waiting_response")
-          expect(events[3].event_type).to eq("followup_sent")
-          expect(events[3].described_state).to eq("waiting_response")
-          expect(events[3].calculated_state).to eq("waiting_response")
-          expect(events[4].event_type).to eq("status_update")
-          expect(events[4].described_state).to eq("waiting_response")
-          expect(events[4].calculated_state).to eq("waiting_response")
+          expect(events[2].event_type).to eq('status_update')
+          expect(events[2].described_state).to eq('waiting_response')
+          expect(events[2].calculated_state).to eq('waiting_response')
+          expect(events[3].event_type).to eq('followup_sent')
+          expect(events[3].described_state).to eq('waiting_response')
+          expect(events[3].calculated_state).to eq('waiting_response')
+          expect(events[4].event_type).to eq('status_update')
+          expect(events[4].described_state).to eq('waiting_response')
+          expect(events[4].calculated_state).to eq('waiting_response')
         end
       end
 
-      context "another series of events on a request" do
-        it "has sensible event states" do
+      context 'another series of events on a request' do
+        it 'has sensible event states' do
           # An initial request is sent
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
@@ -3851,15 +3851,15 @@ RSpec.describe InfoRequest do
 
           events = request.info_request_events
           expect(events.count).to eq(2)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
-          expect(events[1].event_type).to eq("followup_sent")
-          expect(events[1].described_state).to eq("internal_review")
-          expect(events[1].calculated_state).to eq("internal_review")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
+          expect(events[1].event_type).to eq('followup_sent')
+          expect(events[1].described_state).to eq('internal_review')
+          expect(events[1].calculated_state).to eq('internal_review')
         end
 
-        it "has sensible event states" do
+        it 'has sensible event states' do
           # An initial request is sent
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
@@ -3868,43 +3868,43 @@ RSpec.describe InfoRequest do
           request.set_described_state('internal_review')
           # The user marks the request as rejected
           request.log_event('status_update', {})
-          request.set_described_state("rejected")
+          request.set_described_state('rejected')
 
           events = request.info_request_events
           expect(events.count).to eq(3)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
-          expect(events[1].event_type).to eq("followup_sent")
-          expect(events[1].described_state).to eq("internal_review")
-          expect(events[1].calculated_state).to eq("internal_review")
-          expect(events[2].event_type).to eq("status_update")
-          expect(events[2].described_state).to eq("rejected")
-          expect(events[2].calculated_state).to eq("rejected")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
+          expect(events[1].event_type).to eq('followup_sent')
+          expect(events[1].described_state).to eq('internal_review')
+          expect(events[1].calculated_state).to eq('internal_review')
+          expect(events[2].event_type).to eq('status_update')
+          expect(events[2].described_state).to eq('rejected')
+          expect(events[2].calculated_state).to eq('rejected')
         end
       end
 
-      context "another series of events on a request" do
-        it "has sensible event states" do
+      context 'another series of events on a request' do
+        it 'has sensible event states' do
           # An initial request is sent
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
           # The user marks the request as successful (I know silly but someone did
           # this in https://www.whatdotheyknow.com/request/family_support_worker_redundanci)
           request.log_event('status_update', {})
-          request.set_described_state("successful")
+          request.set_described_state('successful')
 
           events = request.info_request_events
           expect(events.count).to eq(2)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
-          expect(events[1].event_type).to eq("status_update")
-          expect(events[1].described_state).to eq("successful")
-          expect(events[1].calculated_state).to eq("successful")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
+          expect(events[1].event_type).to eq('status_update')
+          expect(events[1].described_state).to eq('successful')
+          expect(events[1].calculated_state).to eq('successful')
         end
 
-        it "has sensible event states" do
+        it 'has sensible event states' do
           # An initial request is sent
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
@@ -3915,47 +3915,47 @@ RSpec.describe InfoRequest do
 
           # The user marks the request as successful
           request.log_event('status_update', {})
-          request.set_described_state("successful")
+          request.set_described_state('successful')
 
           events = request.info_request_events
           expect(events.count).to eq(3)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
-          expect(events[1].event_type).to eq("response")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
+          expect(events[1].event_type).to eq('response')
           expect(events[1].described_state).to be_nil
-          expect(events[1].calculated_state).to eq("successful")
-          expect(events[2].event_type).to eq("status_update")
-          expect(events[2].described_state).to eq("successful")
-          expect(events[2].calculated_state).to eq("successful")
+          expect(events[1].calculated_state).to eq('successful')
+          expect(events[2].event_type).to eq('status_update')
+          expect(events[2].described_state).to eq('successful')
+          expect(events[2].calculated_state).to eq('successful')
         end
       end
 
-      context "another series of events on a request" do
-        it "has sensible event states" do
+      context 'another series of events on a request' do
+        it 'has sensible event states' do
           # An initial request is sent
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
           # An admin sets the status of the request to 'gone postal' using
           # the admin interface
           request.log_event('edit', {})
-          request.set_described_state("gone_postal")
+          request.set_described_state('gone_postal')
 
           events = request.info_request_events
           expect(events.count).to eq(2)
-          expect(events[0].event_type).to eq("sent")
-          expect(events[0].described_state).to eq("waiting_response")
-          expect(events[0].calculated_state).to eq("waiting_response")
-          expect(events[1].event_type).to eq("edit")
-          expect(events[1].described_state).to eq("gone_postal")
-          expect(events[1].calculated_state).to eq("gone_postal")
+          expect(events[0].event_type).to eq('sent')
+          expect(events[0].described_state).to eq('waiting_response')
+          expect(events[0].calculated_state).to eq('waiting_response')
+          expect(events[1].event_type).to eq('edit')
+          expect(events[1].described_state).to eq('gone_postal')
+          expect(events[1].calculated_state).to eq('gone_postal')
         end
       end
 
-      context "a series of require admin events on a request" do
+      context 'a series of require admin events on a request' do
         before { ActionMailer::Base.deliveries.clear }
 
-        it "does not send multiple require admin reports" do
+        it 'does not send multiple require admin reports' do
           # Request sent to old/invalid address
           request.log_event('sent', {})
           request.set_described_state('waiting_response')
@@ -4010,7 +4010,7 @@ RSpec.describe InfoRequest do
   end
 
   describe 'when changing a described_state' do
-    it "changes the counts on its PublicBody without saving a new version" do
+    it 'changes the counts on its PublicBody without saving a new version' do
       pb = public_bodies(:geraldine_public_body)
       old_version_count = pb.versions.count
       old_successful_count = pb.info_requests_successful_count
@@ -4044,7 +4044,7 @@ RSpec.describe InfoRequest do
   end
 
   describe 'when changing prominence' do
-    it "changes the counts on its PublicBody without saving a new version" do
+    it 'changes the counts on its PublicBody without saving a new version' do
       pb = public_bodies(:geraldine_public_body)
       old_version_count = pb.versions.count
       old_successful_count = pb.info_requests_successful_count
@@ -4127,28 +4127,28 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "making a zip cache path for a user" do
+  describe 'making a zip cache path for a user' do
     let(:non_owner) { FactoryBot.create(:user) }
     let(:owner) { request.user }
     let(:admin) { FactoryBot.create(:admin_user) }
 
     let(:base_path) do
-      File.join(Rails.root, "cache", "zips", "test", "download", "123",
-                "123456", "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3")
+      File.join(Rails.root, 'cache', 'zips', 'test', 'download', '123',
+                '123456', 'a94a8fe5ccb19ba61c4c0873d391e987982fbbd3')
     end
-    let(:path) { File.join(base_path, "test.zip") }
-    let(:hidden_path) { File.join(base_path, "test_hidden.zip") }
-    let(:requester_only_path) { File.join(base_path, "test_requester_only.zip") }
+    let(:path) { File.join(base_path, 'test.zip') }
+    let(:hidden_path) { File.join(base_path, 'test_hidden.zip') }
+    let(:requester_only_path) { File.join(base_path, 'test_requester_only.zip') }
 
     # Slightly confusing - this runs *after* the let(:request) in each context
     # below, so it's ok
     before do
       # Digest::SHA1.hexdigest("test")
-      test_hash = "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3"
+      test_hash = 'a94a8fe5ccb19ba61c4c0873d391e987982fbbd3'
       allow(request).to receive(:last_update_hash).and_return(test_hash)
     end
 
-    shared_examples_for "a situation when everything is public" do
+    shared_examples_for 'a situation when everything is public' do
       it "doesn't add a suffix for anyone" do
         expect(request.make_zip_cache_path(nil)).to eq(path)
         expect(request.make_zip_cache_path(non_owner)).to eq(path)
@@ -4157,7 +4157,7 @@ RSpec.describe InfoRequest do
       end
     end
 
-    shared_examples_for "a situation when anything is not public" do
+    shared_examples_for 'a situation when anything is not public' do
       it "doesn't add a suffix for anonymous users" do
         expect(request.make_zip_cache_path(nil)).to eq(path)
       end
@@ -4166,132 +4166,132 @@ RSpec.describe InfoRequest do
         expect(request.make_zip_cache_path(non_owner)).to eq(path)
       end
 
-      it "adds a _hidden suffix for admin users" do
+      it 'adds a _hidden suffix for admin users' do
         expect(request.make_zip_cache_path(admin)).to eq(hidden_path)
       end
 
-      it "adds a requester_only suffix for owner users" do
+      it 'adds a requester_only suffix for owner users' do
         expect(request.make_zip_cache_path(owner)).to eq(requester_only_path)
       end
     end
 
-    shared_examples_for "a request when any correspondence is not public" do
-      context "when an incoming message is hidden" do
+    shared_examples_for 'a request when any correspondence is not public' do
+      context 'when an incoming message is hidden' do
         before do
           incoming = request.incoming_messages.first
-          incoming.prominence = "hidden"
+          incoming.prominence = 'hidden'
           incoming.save!
         end
 
-        it_behaves_like "a situation when anything is not public"
+        it_behaves_like 'a situation when anything is not public'
       end
 
-      context "when an incoming message is requester_only" do
+      context 'when an incoming message is requester_only' do
         before do
           incoming = request.incoming_messages.first
-          incoming.prominence = "requester_only"
+          incoming.prominence = 'requester_only'
           incoming.save!
         end
 
-        it_behaves_like "a situation when anything is not public"
+        it_behaves_like 'a situation when anything is not public'
       end
 
-      context "when an outgoing message is hidden" do
+      context 'when an outgoing message is hidden' do
         before do
           outgoing = request.outgoing_messages.first
-          outgoing.prominence = "hidden"
+          outgoing.prominence = 'hidden'
           outgoing.save!
         end
 
-        it_behaves_like "a situation when anything is not public"
+        it_behaves_like 'a situation when anything is not public'
       end
 
-      context "when an outgoing message is requester_only" do
+      context 'when an outgoing message is requester_only' do
         before do
           outgoing = request.outgoing_messages.first
-          outgoing.prominence = "requester_only"
+          outgoing.prominence = 'requester_only'
           outgoing.save!
         end
 
-        it_behaves_like "a situation when anything is not public"
+        it_behaves_like 'a situation when anything is not public'
       end
 
-      context "when an attachment is hidden" do
+      context 'when an attachment is hidden' do
         before do
-          request.foi_attachments.first.update!(prominence: "hidden")
+          request.foi_attachments.first.update!(prominence: 'hidden')
         end
 
-        it_behaves_like "a situation when anything is not public"
+        it_behaves_like 'a situation when anything is not public'
       end
 
-      context "when an attachment is requester_only" do
+      context 'when an attachment is requester_only' do
         before do
-          request.foi_attachments.first.update!(prominence: "requester_only")
+          request.foi_attachments.first.update!(prominence: 'requester_only')
         end
 
-        it_behaves_like "a situation when anything is not public"
+        it_behaves_like 'a situation when anything is not public'
       end
     end
 
-    shared_examples_for "a request when anything is not public" do
-      context "when the request is not public but the correspondence is" do
-        it_behaves_like "a situation when anything is not public"
+    shared_examples_for 'a request when anything is not public' do
+      context 'when the request is not public but the correspondence is' do
+        it_behaves_like 'a situation when anything is not public'
       end
 
-      context "when the request is not public and neither is the correspondence" do
-        it_behaves_like "a request when any correspondence is not public"
+      context 'when the request is not public and neither is the correspondence' do
+        it_behaves_like 'a request when any correspondence is not public'
       end
     end
 
-    context "when the request is public" do
+    context 'when the request is public' do
       let(:request) do
         FactoryBot.create(:info_request_with_incoming, id: 123_456,
-                                                       title: "Test")
+                                                       title: 'Test')
       end
 
-      context "when all correspondence is public" do
-        it_behaves_like "a situation when everything is public"
+      context 'when all correspondence is public' do
+        it_behaves_like 'a situation when everything is public'
       end
 
-      it_behaves_like "a request when any correspondence is not public"
+      it_behaves_like 'a request when any correspondence is not public'
     end
 
-    context "when the request is hidden" do
+    context 'when the request is hidden' do
       let(:request) do
         FactoryBot.create(:info_request_with_incoming, id: 123_456,
-                                                       title: "Test",
-                                                       prominence: "hidden")
+                                                       title: 'Test',
+                                                       prominence: 'hidden')
       end
 
-      it_behaves_like "a request when anything is not public"
+      it_behaves_like 'a request when anything is not public'
     end
 
-    context "when the request is requester_only" do
+    context 'when the request is requester_only' do
       let(:request) do
         FactoryBot.create(
           :info_request_with_incoming,
           id: 123_456,
-          title: "Test",
-          prominence: "requester_only"
+          title: 'Test',
+          prominence: 'requester_only'
         )
       end
 
-      it_behaves_like "a request when anything is not public"
+      it_behaves_like 'a request when anything is not public'
     end
   end
 
-  describe ".from_draft" do
+  describe '.from_draft' do
     let(:draft) { FactoryBot.create(:draft_info_request) }
     let(:info_request) { InfoRequest.from_draft(draft) }
 
-    it "builds an info_request from the draft" do
+    it 'builds an info_request from the draft' do
       expect(info_request.title).to eq draft.title
       expect(info_request.public_body).to eq draft.public_body
       expect(info_request.user).to eq draft.user
       expect(info_request).not_to be_persisted
     end
 
-    it "builds an initial outgoing message" do
+    it 'builds an initial outgoing message' do
       expect(info_request.outgoing_messages.length).to eq 1
       outgoing_message = info_request.outgoing_messages.first
       expect(outgoing_message.body).to eq draft.body
@@ -4299,8 +4299,8 @@ RSpec.describe InfoRequest do
       expect(outgoing_message.info_request).not_to be_persisted
     end
 
-    context "when the draft has a duration" do
-      it "builds an embargo" do
+    context 'when the draft has a duration' do
+      it 'builds an embargo' do
         expect(info_request.embargo).not_to be nil
         embargo = info_request.embargo
         expect(embargo.embargo_duration).to eq draft.embargo_duration
@@ -4309,7 +4309,7 @@ RSpec.describe InfoRequest do
       end
     end
 
-    context "when the draft doesnt have a duration" do
+    context 'when the draft doesnt have a duration' do
       let(:draft_with_no_duration) do
         FactoryBot.create(:draft_with_no_duration)
       end
@@ -4318,7 +4318,7 @@ RSpec.describe InfoRequest do
         InfoRequest.from_draft(draft_with_no_duration)
       end
 
-      it "doesnt build an embargo" do
+      it 'doesnt build an embargo' do
         expect(request_with_no_embargo.embargo).to be nil
       end
     end
@@ -4330,9 +4330,9 @@ RSpec.describe InfoRequest do
     end
   end
 
-  it_behaves_like "RequestSummaries"
+  it_behaves_like 'RequestSummaries'
 
-  describe "Updating request summaries when in a batch request" do
+  describe 'Updating request summaries when in a batch request' do
     let(:batch) do
       batch = nil
       batch = FactoryBot.create(
@@ -4354,13 +4354,13 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "updating request summaries when logging events" do
+  describe 'updating request summaries when logging events' do
     let(:awaiting) { AlaveteliPro::RequestSummaryCategory.awaiting_response }
     let(:overdue) { AlaveteliPro::RequestSummaryCategory.overdue }
     let(:very_overdue) { AlaveteliPro::RequestSummaryCategory.very_overdue }
     let(:info_request) { FactoryBot.create(:info_request) }
 
-    context "when logging overdue events" do
+    context 'when logging overdue events' do
       it "updates the request summary's status" do
         # We want to make the info_request in the past, then effectively
         # jump forward to a point where it's delayed and we would be calling
@@ -4383,7 +4383,7 @@ RSpec.describe InfoRequest do
       end
     end
 
-    context "when logging very overdue events" do
+    context 'when logging very overdue events' do
       it "updates the request summary's status" do
         # We want to make the info_request in the past, then effectively
         # jump forward to a point where it's delayed and we would be calling
@@ -4407,13 +4407,13 @@ RSpec.describe InfoRequest do
     end
   end
 
-  describe "updating request summaries when changing status" do
+  describe 'updating request summaries when changing status' do
     let(:info_request) { FactoryBot.create(:awaiting_description) }
     let(:received) { AlaveteliPro::RequestSummaryCategory.response_received }
     let(:complete) { AlaveteliPro::RequestSummaryCategory.complete }
     let(:summary) { info_request.request_summary.reload }
 
-    it "updates the request summary when the status is updated" do
+    it 'updates the request summary when the status is updated' do
       expect(summary.request_summary_categories).to match_array([received])
       info_request.log_event(
         'status_update',
@@ -4910,8 +4910,8 @@ RSpec.describe InfoRequest do
         end
       end
 
-      context "when the request has use_notifications: false" do
-        it "does not notify the user of the event" do
+      context 'when the request has use_notifications: false' do
+        it 'does not notify the user of the event' do
           travel_to(Time.zone.parse('2014-12-31')) { info_request }
 
           travel_to(Time.zone.parse('2015-01-30')) do
@@ -4921,8 +4921,8 @@ RSpec.describe InfoRequest do
         end
       end
 
-      context "when the request has use_notifications: true" do
-        it "notifies the user of the event" do
+      context 'when the request has use_notifications: true' do
+        it 'notifies the user of the event' do
           travel_to(Time.zone.parse('2014-12-31')) do
             use_notifications_request
           end
@@ -5003,8 +5003,8 @@ RSpec.describe InfoRequest do
         end
       end
 
-      context "when the request has use_notifications: false" do
-        it "does not notify the user of the event" do
+      context 'when the request has use_notifications: false' do
+        it 'does not notify the user of the event' do
           travel_to(Time.zone.parse('2014-12-31')) { info_request }
 
           travel_to(Time.zone.parse('2015-02-28')) do
@@ -5014,8 +5014,8 @@ RSpec.describe InfoRequest do
         end
       end
 
-      context "when the request has use_notifications: true" do
-        it "notifies the user of the event" do
+      context 'when the request has use_notifications: true' do
+        it 'notifies the user of the event' do
           travel_to(Time.zone.parse('2014-12-31')) do
             use_notifications_request
           end
@@ -5120,12 +5120,12 @@ RSpec.describe InfoRequest do
   end
 
   describe '#should_summarise?' do
-    it "returns true if the request is not in a batch" do
+    it 'returns true if the request is not in a batch' do
       request = FactoryBot.create(:info_request)
       expect(request.should_summarise?).to be true
     end
 
-    it "returns false if the request is in a batch" do
+    it 'returns false if the request is in a batch' do
       batch_request = FactoryBot.create(
         :info_request_batch,
         public_bodies: FactoryBot.create_list(:public_body, 5))
@@ -5136,7 +5136,7 @@ RSpec.describe InfoRequest do
   end
 
   describe '#should_update_parent_summary?' do
-    context "when the request is in a batch" do
+    context 'when the request is in a batch' do
       let(:batch) do
         FactoryBot.create(
           :info_request_batch,
@@ -5148,22 +5148,22 @@ RSpec.describe InfoRequest do
         batch.create_batch!
       end
 
-      it "returns true" do
+      it 'returns true' do
         expect(batch.info_requests.first.should_update_parent_summary?).to be true
       end
     end
 
-    context "when the request is not in a batch" do
+    context 'when the request is not in a batch' do
       let(:info_request) { FactoryBot.create(:info_request) }
 
-      it "returns false" do
+      it 'returns false' do
         expect(info_request.should_update_parent_summary?).to be false
       end
     end
   end
 
   describe '#request_summary_parent' do
-    context "when the request is in a batch" do
+    context 'when the request is in a batch' do
       let(:batch) do
         FactoryBot.create(
           :info_request_batch,
@@ -5175,23 +5175,23 @@ RSpec.describe InfoRequest do
         batch.create_batch!
       end
 
-      it "returns the batch" do
+      it 'returns the batch' do
         expect(batch.info_requests.first.request_summary_parent).to eq batch
       end
     end
 
-    context "when the request is not in a batch" do
+    context 'when the request is not in a batch' do
       let(:info_request) { FactoryBot.create(:info_request) }
 
-      it "returns nil" do
+      it 'returns nil' do
         expect(info_request.request_summary_parent).to be_nil
       end
     end
   end
 
-  describe "setting use_notifications" do
+  describe 'setting use_notifications' do
     context "when user has :notifications and it's in a batch" do
-      it "sets use_notifications to true" do
+      it 'sets use_notifications to true' do
         user = FactoryBot.create(:user)
         AlaveteliFeatures.backend[:notifications].enable_actor user
         public_bodies = FactoryBot.create_list(:public_body, 3)
@@ -5206,7 +5206,7 @@ RSpec.describe InfoRequest do
     end
 
     context "when user has :notifications and it's not in a batch" do
-      it "sets use_notifications to false" do
+      it 'sets use_notifications to false' do
         user = FactoryBot.create(:user)
         AlaveteliFeatures.backend[:notifications].enable_actor user
         info_request = FactoryBot.create(:info_request, user: user)
@@ -5215,7 +5215,7 @@ RSpec.describe InfoRequest do
     end
 
     context "when user doesn't have :notifications and it's in a batch" do
-      it "sets use_notifications to false" do
+      it 'sets use_notifications to false' do
         public_bodies = FactoryBot.create_list(:public_body, 3)
         batch = FactoryBot.create(:info_request_batch, public_bodies: public_bodies)
         batch.create_batch!
@@ -5225,13 +5225,13 @@ RSpec.describe InfoRequest do
     end
 
     context "when user doesn't have :notifications and it's not in a batch" do
-      it "sets use_notifications to false" do
+      it 'sets use_notifications to false' do
         info_request = FactoryBot.create(:info_request)
         expect(info_request.use_notifications).to be false
       end
     end
 
-    context "when the request has a value set manually" do
+    context 'when the request has a value set manually' do
       it "doesn't override it" do
         info_request = FactoryBot.create(:use_notifications_request)
         expect(info_request.use_notifications).to be true
@@ -5383,7 +5383,7 @@ RSpec.describe InfoRequest do
   end
 end
 
-RSpec.describe InfoRequest, "when indexing for postgres search",
+RSpec.describe InfoRequest, 'when indexing for postgres search',
                :reindex_inline do
   it 'updates the search index after updating the request' do
     request = FactoryBot.create(:info_request, title: 'Council of things')

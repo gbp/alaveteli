@@ -35,9 +35,9 @@ class Holiday < ApplicationRecord
 
   def self.due_date_from(start_date, days, type_of_days)
     case type_of_days
-    when "working"
+    when 'working'
       Holiday.due_date_from_working_days(start_date, days)
-    when "calendar"
+    when 'calendar'
       Holiday.due_date_from_calendar_days(start_date, days)
     else
       raise "Unexpected value for type_of_days: #{type_of_days}"

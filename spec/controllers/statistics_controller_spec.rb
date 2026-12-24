@@ -1,7 +1,7 @@
-require "spec_helper"
+require 'spec_helper'
 
 RSpec.describe StatisticsController do
-  describe "#index" do
+  describe '#index' do
     before do
       allow(AlaveteliConfiguration).
         to receive(:minimum_requests_for_statistics).and_return 1
@@ -9,7 +9,7 @@ RSpec.describe StatisticsController do
         to receive(:public_body_statistics_page).and_return true
     end
 
-    it "uses the date of the first public request as the start_date" do
+    it 'uses the date of the first public request as the start_date' do
       InfoRequest.destroy_all
 
       travel_to(1.week.ago) do
@@ -26,7 +26,7 @@ RSpec.describe StatisticsController do
       get :index
     end
 
-    it "should render the right template with the right data" do
+    it 'should render the right template with the right data' do
       get :index
       expect(response).to render_template('statistics/index')
       # There are 5 different graphs we're creating at the moment.

@@ -1,11 +1,11 @@
-require "open3"
-require "tempfile"
-require "tmpdir"
+require 'open3'
+require 'tempfile'
+require 'tmpdir'
 
-require "active_storage"
-require "active_storage/analyzer"
+require 'active_storage'
+require 'active_storage/analyzer'
 
-require "excel_analyzer/probe"
+require 'excel_analyzer/probe'
 
 module ExcelAnalyzer
   ##
@@ -17,7 +17,7 @@ module ExcelAnalyzer
   class XlsAnalyzer < ActiveStorage::Analyzer
     include ExcelAnalyzer::Probe
 
-    CONTENT_TYPE = "application/vnd.ms-excel"
+    CONTENT_TYPE = 'application/vnd.ms-excel'
 
     def self.accept?(blob)
       blob.content_type == CONTENT_TYPE
@@ -47,10 +47,10 @@ module ExcelAnalyzer
           "soffice --headless --convert-to xlsx --outdir #{tmpdir} #{io.path}"
         )
 
-        path = File.join(tmpdir, File.basename(io.path, ".*") + ".xlsx")
+        path = File.join(tmpdir, File.basename(io.path, '.*') + '.xlsx')
 
         if !status.success? || !File.exist?(path)
-          raise "LibreOffice conversion failed"
+          raise 'LibreOffice conversion failed'
         end
 
         Tempfile.new.tap do |tempfile|
@@ -61,7 +61,7 @@ module ExcelAnalyzer
     end
 
     def soffice_installed?
-      system("which soffice > /dev/null 2>&1")
+      system('which soffice > /dev/null 2>&1')
     end
   end
 end

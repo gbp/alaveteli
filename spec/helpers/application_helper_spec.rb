@@ -65,7 +65,7 @@ RSpec.describe ApplicationHelper do
       expect { read_asset_file('nosuchfile.css') }.
         to raise_error(Sprockets::FileNotFound,
                        "Asset file 'nosuchfile.css' was not found in the " \
-                       "assets directory")
+                       'assets directory')
     end
 
     it 'returns the contents of the file if it finds the asset' do
@@ -99,10 +99,10 @@ RSpec.describe ApplicationHelper do
 
   describe '#theme_asset_exists?' do
     let(:theme_view_path) do
-      File.dirname(__FILE__) + "/../../lib/themes/alavetelitheme/lib/views"
+      File.dirname(__FILE__) + '/../../lib/themes/alavetelitheme/lib/views'
     end
 
-    let(:app_view_path) { File.dirname(__FILE__) + "/../../app/views" }
+    let(:app_view_path) { File.dirname(__FILE__) + '/../../app/views' }
 
     let(:paths) do
       [
@@ -119,7 +119,7 @@ RSpec.describe ApplicationHelper do
 
       theme_asset_exists?('images/logo.png')
       expect(File).to have_received(:exist?).
-        with(expected_path + "/images/logo.png")
+        with(expected_path + '/images/logo.png')
     end
 
     it 'returns false if the file does not exist' do
@@ -139,7 +139,7 @@ RSpec.describe ApplicationHelper do
 
         theme_asset_exists?('images/logo.png')
         expect(File).to have_received(:exist?).
-          with(expected_path + "/images/logo.png")
+          with(expected_path + '/images/logo.png')
       end
 
       it 'returns true if the file exists' do

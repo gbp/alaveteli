@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "request_mailer/overdue_alert" do
+RSpec.describe 'request_mailer/overdue_alert' do
   let(:body) { FactoryBot.create(:public_body, name: "Apostrophe's") }
   let(:request) do
     FactoryBot.create(:info_request,
@@ -13,7 +13,7 @@ RSpec.describe "request_mailer/overdue_alert" do
       and_return("l'Information")
   end
 
-  it "does not add HTMLEntities to the FOI law title" do
+  it 'does not add HTMLEntities to the FOI law title' do
     allow(request).to receive(:legislation).and_return(
       FactoryBot.build(:legislation, short: "Test's Law")
     )
@@ -22,20 +22,20 @@ RSpec.describe "request_mailer/overdue_alert" do
     expect(response).to match("your Test's Law request")
   end
 
-  it "does not add HTMLEntities to the request title" do
+  it 'does not add HTMLEntities to the request title' do
     assign(:info_request, request)
     render
     expect(response).to match("your FOI request 'Request apostrophe's data'")
   end
 
-  it "does not add HTMLEntities to the public body name" do
+  it 'does not add HTMLEntities to the public body name' do
     assign(:info_request, request)
     render
     expect(response).to match("Apostrophe's have delayed")
     expect(response).to match("send a message to Apostrophe's")
   end
 
-  it "does not add HTMLEntities to the site name" do
+  it 'does not add HTMLEntities to the site name' do
     assign(:info_request, request)
     render
     expect(response).to match("the l'Information team")

@@ -64,6 +64,6 @@ module DateTimeHelper
   #
   # Returns a String
   def simple_time(date)
-    date.strftime("%H:%M:%S").strip
+    date.strftime('%H:%M:%S').strip
   end
 end

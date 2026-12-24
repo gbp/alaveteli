@@ -9,7 +9,7 @@ RSpec.describe 'comments/rate_limited' do
       render
     end
 
-    it "renders the comment body for the user to save" do
+    it 'renders the comment body for the user to save' do
       expect(rendered).to have_content('The comment body')
     end
   end

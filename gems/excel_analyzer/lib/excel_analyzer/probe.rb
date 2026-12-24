@@ -1,6 +1,6 @@
-require "zip"
+require 'zip'
 
-require "excel_analyzer/metadata"
+require 'excel_analyzer/metadata'
 
 module ExcelAnalyzer
   ##

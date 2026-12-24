@@ -195,7 +195,7 @@ RSpec.describe PublicBody do
   describe '.cached_urls' do
     it 'includes the correct paths' do
       body = FactoryBot.create(:public_body)
-      body_path = "/body/" + body.url_name
+      body_path = '/body/' + body.url_name
       expect(body.cached_urls).to eq([body_path, '/body', '^/body/list'])
     end
   end
@@ -299,7 +299,7 @@ RSpec.describe PublicBody do
       existing = FactoryBot.create(:public_body)
       subject = described_class.new(name: existing.name)
       subject.valid?
-      expect(subject.errors[:name]).to eq(["Name is already taken"])
+      expect(subject.errors[:name]).to eq(['Name is already taken'])
     end
   end
 
@@ -308,7 +308,7 @@ RSpec.describe PublicBody do
       existing = FactoryBot.create(:public_body, short_name: 'xyz')
       subject = described_class.new(short_name: existing.short_name)
       subject.valid?
-      expect(subject.errors[:short_name]).to eq(["Short name is already taken"])
+      expect(subject.errors[:short_name]).to eq(['Short name is already taken'])
     end
 
     it 'is valid when blank' do
@@ -326,37 +326,37 @@ RSpec.describe PublicBody do
         to eq(["Request email can't be nil"])
     end
 
-    context "when the email is set" do
+    context 'when the email is set' do
       subject(:public_body) do
         FactoryBot.build(:public_body,
-                         request_email: "request@example.com")
+                         request_email: 'request@example.com')
       end
 
-      it "should return the set email address" do
-        expect(public_body.request_email).to eq("request@example.com")
+      it 'should return the set email address' do
+        expect(public_body.request_email).to eq('request@example.com')
       end
 
-      it "should return a different email address when overridden in configuration" do
+      it 'should return a different email address when overridden in configuration' do
         allow(AlaveteliConfiguration).
           to receive(:override_all_public_body_request_emails).
-            and_return("tester@example.com")
-        expect(public_body.request_email).to eq("tester@example.com")
+            and_return('tester@example.com')
+        expect(public_body.request_email).to eq('tester@example.com')
       end
     end
 
-    context "when no email is set" do
+    context 'when no email is set' do
       subject(:public_body) do
-        FactoryBot.build(:public_body, request_email: "")
+        FactoryBot.build(:public_body, request_email: '')
       end
 
-      it "should return a blank email address" do
+      it 'should return a blank email address' do
         expect(public_body.request_email).to be_blank
       end
 
-      it "should still return a blank email address when overridden in configuration" do
+      it 'should still return a blank email address when overridden in configuration' do
         allow(AlaveteliConfiguration).
           to receive(:override_all_public_body_request_emails).
-            and_return("tester@example.com")
+            and_return('tester@example.com')
         expect(public_body.request_email).to be_blank
       end
     end
@@ -400,7 +400,7 @@ RSpec.describe PublicBody do
       existing = FactoryBot.create(:public_body, url_name: 'xyz')
       subject = described_class.new(url_name: existing.url_name)
       subject.valid?
-      expect(subject.errors[:url_name]).to eq(["URL name is already taken"])
+      expect(subject.errors[:url_name]).to eq(['URL name is already taken'])
     end
 
     it 'replaces spaces and makes lower case' do
@@ -777,7 +777,7 @@ RSpec.describe PublicBody do
 
   describe '#short_or_long_name' do
     it 'returns the short_name if it has been set' do
-      public_body = PublicBody.new(name: 'Test Name', short_name: "Test")
+      public_body = PublicBody.new(name: 'Test Name', short_name: 'Test')
       expect(public_body.short_or_long_name).to eq('Test')
     end
 
@@ -833,7 +833,7 @@ RSpec.describe PublicBody do
     end
   end
 
-  describe ".internal_admin_body" do
+  describe '.internal_admin_body' do
     before(:each) do
       InfoRequest.destroy_all
       PublicBody.destroy_all
@@ -855,7 +855,7 @@ RSpec.describe PublicBody do
       expect(iab.translations.first.locale).to eq(:en_GB)
     end
 
-    it "repairs the internal_admin_body if the default locale has changed" do
+    it 'repairs the internal_admin_body if the default locale has changed' do
       iab = PublicBody.internal_admin_body
 
       with_default_locale(:es) do
@@ -867,7 +867,7 @@ RSpec.describe PublicBody do
       end
     end
 
-    it "finds the internal_admin_body if current locale is not the default" do
+    it 'finds the internal_admin_body if current locale is not the default' do
       iab = PublicBody.internal_admin_body
 
       AlaveteliLocalization.with_locale(:es) do
@@ -879,21 +879,21 @@ RSpec.describe PublicBody do
 
   describe '.localized_csv_field_name' do
     it 'returns the field name if passed the default_locale' do
-      expect(PublicBody.localized_csv_field_name(:en, "first_letter")).
-        to eq("first_letter")
+      expect(PublicBody.localized_csv_field_name(:en, 'first_letter')).
+        to eq('first_letter')
     end
 
     context 'the default_locale contains an underscore' do
       it 'returns the field name if passed the default_locale' do
         AlaveteliLocalization.set_locales('en_GB es', 'en_GB')
-        expect(PublicBody.localized_csv_field_name(:en_GB, "first_letter")).
-          to eq("first_letter")
+        expect(PublicBody.localized_csv_field_name(:en_GB, 'first_letter')).
+          to eq('first_letter')
       end
     end
 
     it 'returns appends the locale name if passed a non default locale' do
-      expect(PublicBody.localized_csv_field_name(:es, "first_letter")).
-        to eq("first_letter.es")
+      expect(PublicBody.localized_csv_field_name(:es, 'first_letter')).
+        to eq('first_letter.es')
     end
   end
 
@@ -966,15 +966,15 @@ RSpec.describe PublicBody do
         to eq(
             {
               name: 'Marmot Appreciation Society',
-              notes: "",
-              publication_scheme: "",
-              disclosure_log: "",
-              short_name: "MAS",
+              notes: '',
+              publication_scheme: '',
+              disclosure_log: '',
+              short_name: 'MAS',
               tags: [],
               updated_at: public_body.updated_at,
-              url_name: "mas",
+              url_name: 'mas',
               created_at: public_body.created_at,
-              home_page: "https://www.flourish.org",
+              home_page: 'https://www.flourish.org',
               id: public_body.id,
               info: {
                 requests_count: 10,
@@ -988,7 +988,7 @@ RSpec.describe PublicBody do
   end
 end
 
-RSpec.describe PublicBody, " using tags" do
+RSpec.describe PublicBody, ' using tags' do
   before do
     @public_body = PublicBody.new(name: 'Aardvark Monitoring Service',
                                   short_name: 'AMS',
@@ -1044,7 +1044,7 @@ RSpec.describe PublicBody, " using tags" do
   end
 end
 
-RSpec.describe PublicBody, " using machine tags" do
+RSpec.describe PublicBody, ' using machine tags' do
   before do
     @public_body = PublicBody.new(name: 'Aardvark Monitoring Service',
                                   short_name: 'AMS',
@@ -1082,7 +1082,7 @@ RSpec.describe PublicBody, " using machine tags" do
   end
 end
 
-RSpec.describe PublicBody, "when finding_by_tags" do
+RSpec.describe PublicBody, 'when finding_by_tags' do
   before do
     @geraldine = public_bodies(:geraldine_public_body)
     @geraldine.tag_string = 'rabbit'
@@ -1101,31 +1101,31 @@ RSpec.describe PublicBody, "when finding_by_tags" do
   end
 end
 
-RSpec.describe PublicBody, " when saving" do
+RSpec.describe PublicBody, ' when saving' do
   before do
     @public_body = PublicBody.new
   end
 
   def set_default_attributes(public_body)
-    public_body.name = "Testing Public Body"
-    public_body.short_name = "TPB"
-    public_body.request_email = "request@localhost"
-    public_body.last_edit_editor = "*test*"
-    public_body.last_edit_comment = "This is a test"
+    public_body.name = 'Testing Public Body'
+    public_body.short_name = 'TPB'
+    public_body.request_email = 'request@localhost'
+    public_body.last_edit_editor = '*test*'
+    public_body.last_edit_comment = 'This is a test'
   end
 
-  it "should not be valid without setting some parameters" do
+  it 'should not be valid without setting some parameters' do
     expect(@public_body).not_to be_valid
   end
 
-  it "should not be valid with misformatted request email" do
+  it 'should not be valid with misformatted request email' do
     set_default_attributes(@public_body)
-    @public_body.request_email = "requestBOOlocalhost"
+    @public_body.request_email = 'requestBOOlocalhost'
     expect(@public_body).not_to be_valid
     expect(@public_body.errors[:request_email].size).to eq(1)
   end
 
-  it "should save" do
+  it 'should save' do
     set_default_attributes(@public_body)
     @public_body.save!
   end
@@ -1138,7 +1138,7 @@ RSpec.describe PublicBody, " when saving" do
     end
   end
 
-  it "should save the name when renaming an existing public body" do
+  it 'should save the name when renaming an existing public body' do
     public_body = public_bodies(:geraldine_public_body)
     public_body.name = "Mark's Public Body"
     public_body.save!
@@ -1215,24 +1215,24 @@ RSpec.describe PublicBody, " when saving" do
   end
 end
 
-RSpec.describe PublicBody, "when searching" do
-  it "should find by existing url name" do
+RSpec.describe PublicBody, 'when searching' do
+  it 'should find by existing url name' do
     body = PublicBody.find_by_url_name_with_historic('dfh')
     expect(body.id).to eq(3)
   end
 
-  it "should find by historic url name" do
+  it 'should find by historic url name' do
     body = PublicBody.find_by_url_name_with_historic('hdink')
     expect(body.id).to eq(3)
     expect(body.class.to_s).to eq('PublicBody')
   end
 
-  it "should cope with not finding any" do
+  it 'should cope with not finding any' do
     body = PublicBody.find_by_url_name_with_historic('idontexist')
     expect(body).to be_nil
   end
 
-  it "should cope with duplicate historic names" do
+  it 'should cope with duplicate historic names' do
     body = PublicBody.find_by_url_name_with_historic('dfh')
 
     # create history with short name "mouse" twice in it
@@ -1252,7 +1252,7 @@ RSpec.describe PublicBody, "when searching" do
     expect(body.class.to_s).to eq('PublicBody')
   end
 
-  it "should cope with same url_name across multiple locales" do
+  it 'should cope with same url_name across multiple locales' do
     AlaveteliLocalization.with_locale(:es) do
       # use the unique spanish name to retrieve and edit
       body = PublicBody.find_by_url_name_with_historic('etgq')
@@ -1262,7 +1262,7 @@ RSpec.describe PublicBody, "when searching" do
       # now try to retrieve it
       body = PublicBody.find_by_url_name_with_historic('tgq')
       expect(body.id).to eq(public_bodies(:geraldine_public_body).id)
-      expect(body.name).to eq("El A Geraldine Quango")
+      expect(body.name).to eq('El A Geraldine Quango')
     end
   end
 
@@ -1271,7 +1271,7 @@ RSpec.describe PublicBody, "when searching" do
   end
 end
 
-RSpec.describe PublicBody, "when destroying" do
+RSpec.describe PublicBody, 'when destroying' do
   let(:public_body) { FactoryBot.create(:public_body) }
 
   it 'should destroy the public_body' do
@@ -1314,7 +1314,7 @@ RSpec.describe PublicBody, "when destroying" do
   end
 end
 
-RSpec.describe PublicBody, " when loading CSV files" do
+RSpec.describe PublicBody, ' when loading CSV files' do
   around do |example|
     disable_not_many_requests_auto_tagging { example.run }
   end
@@ -1325,18 +1325,18 @@ RSpec.describe PublicBody, " when loading CSV files" do
     PublicBody.internal_admin_body
   end
 
-  it "should import even if no email is provided" do
-    errors, notes = PublicBody.import_csv("1,aBody", '', 'replace', true, 'someadmin') # true means dry run
+  it 'should import even if no email is provided' do
+    errors, notes = PublicBody.import_csv('1,aBody', '', 'replace', true, 'someadmin') # true means dry run
     expect(errors).to eq([])
     expect(notes.size).to eq(2)
     expect(notes[0]).to eq("line 1: creating new authority 'aBody' (locale: en):\n\t{\"name\":\"aBody\"}")
     expect(notes[1]).to match(/Notes: Some  bodies are in database, but not in CSV file:\n(    .+\n)*You may want to delete them manually.\n/)
   end
 
-  it "should do a dry run successfully" do
+  it 'should do a dry run successfully' do
     original_count = PublicBody.count
 
-    csv_contents = normalize_string_to_utf8(load_file_fixture("fake-authority-type.csv"))
+    csv_contents = normalize_string_to_utf8(load_file_fixture('fake-authority-type.csv'))
     errors, notes = PublicBody.import_csv(csv_contents, '', 'replace', true, 'someadmin') # true means dry run
     expect(errors).to eq([])
     expect(notes.size).to eq(6)
@@ -1352,10 +1352,10 @@ RSpec.describe PublicBody, " when loading CSV files" do
     expect(PublicBody.count).to eq(original_count)
   end
 
-  it "should do full run successfully" do
+  it 'should do full run successfully' do
     original_count = PublicBody.count
 
-    csv_contents = normalize_string_to_utf8(load_file_fixture("fake-authority-type.csv"))
+    csv_contents = normalize_string_to_utf8(load_file_fixture('fake-authority-type.csv'))
     errors, notes = PublicBody.import_csv(csv_contents, '', 'replace', false, 'someadmin') # false means real run
     expect(errors).to eq([])
     expect(notes.size).to eq(6)
@@ -1371,10 +1371,10 @@ RSpec.describe PublicBody, " when loading CSV files" do
     expect(PublicBody.count).to eq(original_count + 5)
   end
 
-  it "should do imports without a tag successfully" do
+  it 'should do imports without a tag successfully' do
     original_count = PublicBody.count
 
-    csv_contents = normalize_string_to_utf8(load_file_fixture("fake-authority-type.csv"))
+    csv_contents = normalize_string_to_utf8(load_file_fixture('fake-authority-type.csv'))
     errors, notes = PublicBody.import_csv(csv_contents, '', 'replace', false, 'someadmin') # false means real run
     expect(errors).to eq([])
     expect(notes.size).to eq(6)
@@ -1389,10 +1389,10 @@ RSpec.describe PublicBody, " when loading CSV files" do
     expect(PublicBody.count).to eq(original_count + 5)
   end
 
-  it "should handle a field list and fields out of order" do
+  it 'should handle a field list and fields out of order' do
     original_count = PublicBody.count
 
-    csv_contents = load_file_fixture("fake-authority-type-with-field-names.csv")
+    csv_contents = load_file_fixture('fake-authority-type-with-field-names.csv')
     errors, notes = PublicBody.import_csv(csv_contents, '', 'replace', true, 'someadmin') # true means dry run
     expect(errors).to eq([])
     expect(notes.size).to eq(4)
@@ -1406,8 +1406,8 @@ RSpec.describe PublicBody, " when loading CSV files" do
     expect(PublicBody.count).to eq(original_count)
   end
 
-  it "should import tags successfully when the import tag is not set" do
-    csv_contents = load_file_fixture("fake-authority-type-with-field-names.csv")
+  it 'should import tags successfully when the import tag is not set' do
+    csv_contents = load_file_fixture('fake-authority-type-with-field-names.csv')
     errors, notes = PublicBody.import_csv(csv_contents, '', 'replace', false, 'someadmin') # false means real run
 
     expect(PublicBody.find_by_name('North West Fake Authority').tag_array_for_search).to eq([])
@@ -1424,8 +1424,8 @@ RSpec.describe PublicBody, " when loading CSV files" do
     expect(PublicBody.find_by_name('Fake Authority of Northern Ireland').tag_array_for_search).to eq(%w[aTag fake])
   end
 
-  it "should import tags successfully when the import tag is set" do
-    csv_contents = load_file_fixture("fake-authority-type-with-field-names.csv")
+  it 'should import tags successfully when the import tag is set' do
+    csv_contents = load_file_fixture('fake-authority-type-with-field-names.csv')
     errors, notes = PublicBody.import_csv(csv_contents, 'fake', 'add', false, 'someadmin') # false means real run
 
     # Check new bodies were imported successfully
@@ -1695,10 +1695,10 @@ RSpec.describe PublicBody, " when loading CSV files" do
     end
   end
 
-  it "should create bodies with names in multiple locales" do
+  it 'should create bodies with names in multiple locales' do
     original_count = PublicBody.count
 
-    csv_contents = load_file_fixture("fake-authority-type-with-field-names.csv")
+    csv_contents = load_file_fixture('fake-authority-type-with-field-names.csv')
     errors, notes = PublicBody.import_csv(csv_contents, '', 'replace', false, 'someadmin', [:en, :es])
     expect(errors).to eq([])
     expect(notes.size).to eq(7)
@@ -1721,10 +1721,10 @@ RSpec.describe PublicBody, " when loading CSV files" do
     expect(body.translated_locales.map(&:to_s).sort).to eq(%w[en es])
   end
 
-  it "should not fail if a locale is not found in the input file" do
+  it 'should not fail if a locale is not found in the input file' do
     original_count = PublicBody.count
 
-    csv_contents = load_file_fixture("fake-authority-type-with-field-names.csv")
+    csv_contents = load_file_fixture('fake-authority-type-with-field-names.csv')
     # Depending on the runtime environment (Ruby version? OS?) the list of available locales
     # is made of strings or symbols, so we use 'en' here as a string to test both scenarios.
     # See https://github.com/mysociety/alaveteli/issues/193
@@ -1752,7 +1752,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       file_fixture_name('fake-authority-type-with-field-names.csv')
     end
 
-    it "is able to load CSV from a file as well as a string" do
+    it 'is able to load CSV from a file as well as a string' do
       # Essentially the same code is used for import_csv_from_file
       # as import_csv, so this is just a basic check that
       # import_csv_from_file can load from a file at all. (It would
@@ -1781,7 +1781,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
     end
   end
 
-  it "should handle active record validation errors" do
+  it 'should handle active record validation errors' do
     csv = <<-CSV
 #name,request_email,short_name
 Foobar,a@example.com,foobar
@@ -1847,7 +1847,7 @@ CSV
   it "should import translations for fields whose values are the same as the default locale's" do
     original_count = PublicBody.count
 
-    csv_contents = load_file_fixture("multiple-locales-same-name.csv")
+    csv_contents = load_file_fixture('multiple-locales-same-name.csv')
 
     errors, notes = PublicBody.import_csv(csv_contents, '', 'replace', true, 'someadmin', %w[en es]) # true means dry run
     expect(errors).to eq([])
@@ -2066,15 +2066,15 @@ RSpec.describe PublicBody do
   end
 end
 
-RSpec.describe PublicBody, " when override all public body request emails set" do
-  it "should return the overridden request email" do
-    expect(AlaveteliConfiguration).to receive(:override_all_public_body_request_emails).twice.and_return("catch_all_test_email@foo.com")
+RSpec.describe PublicBody, ' when override all public body request emails set' do
+  it 'should return the overridden request email' do
+    expect(AlaveteliConfiguration).to receive(:override_all_public_body_request_emails).twice.and_return('catch_all_test_email@foo.com')
     @geraldine = public_bodies(:geraldine_public_body)
-    expect(@geraldine.request_email).to eq("catch_all_test_email@foo.com")
+    expect(@geraldine.request_email).to eq('catch_all_test_email@foo.com')
   end
 end
 
-RSpec.describe PublicBody, "when indexing for postgres search",
+RSpec.describe PublicBody, 'when indexing for postgres search',
                :reindex_inline do
   it 'updates the search index after updating the public body' do
     pb = FactoryBot.create(:public_body, name: 'Council of things')
@@ -2086,8 +2086,8 @@ RSpec.describe PublicBody, "when indexing for postgres search",
   end
 
   it 'PublicBody has one SearchDocument per translation' do
-    name_en = "Some public authority ABCD"
-    name_fr = "Une administration ABCD"
+    name_en = 'Some public authority ABCD'
+    name_fr = 'Une administration ABCD'
     body = FactoryBot.create(:public_body, name: name_en)
     body.translations.create(locale: 'fr',
                              name: name_fr)
@@ -2097,14 +2097,14 @@ RSpec.describe PublicBody, "when indexing for postgres search",
     body.reindex
 
     expect(body.search_documents.count).to eq(2)
-    expect(PublicBody.newsearch("ABCD", language: 'french')).to eq([body])
-    expect(PublicBody.newsearch("ABCD")).to eq([body])
+    expect(PublicBody.newsearch('ABCD', language: 'french')).to eq([body])
+    expect(PublicBody.newsearch('ABCD')).to eq([body])
     expect(PublicBody.newsearch(
-             "authority",
+             'authority',
              language: 'french'
            )).to match_array([])
     expect(PublicBody.newsearch(
-             "administration",
+             'administration',
              language: 'english'
            )).to match_array([])
   end
@@ -2113,17 +2113,17 @@ RSpec.describe PublicBody, "when indexing for postgres search",
     # from https://github.com/mysociety/alaveteli/issues/1179
     it 'finds UK public bodies' do
       with_default_locale(:en) do
-        nhs = FactoryBot.create(:public_body, name: "NHS England")
+        nhs = FactoryBot.create(:public_body, name: 'NHS England')
         bodies = [
           nhs,
-          FactoryBot.create(:public_body, name: "NHS Improving Quality"),
-          FactoryBot.create(:public_body, name: "NHSX"),
+          FactoryBot.create(:public_body, name: 'NHS Improving Quality'),
+          FactoryBot.create(:public_body, name: 'NHSX'),
           FactoryBot.create(
             :public_body,
-            name: "Northern England NHS fictitious center"
+            name: 'Northern England NHS fictitious center'
           )
         ]
-        expect(PublicBody.newsearch("NHS England").first).to eq(nhs)
+        expect(PublicBody.newsearch('NHS England').first).to eq(nhs)
       end
     end
 
@@ -2135,11 +2135,11 @@ RSpec.describe PublicBody, "when indexing for postgres search",
             name: "Ministère de l'Intérieur"
           )
           expect(PublicBody.newsearch(
-                   "ministere intérieur",
+                   'ministere intérieur',
             language: 'french'
                  )).to match_array([body])
           expect(
-            PublicBody.newsearch("ministere interieur")
+            PublicBody.newsearch('ministere interieur')
           ).to match_array([body])
           expect(
             PublicBody.newsearch("ministere de l'intérieur")
@@ -2152,28 +2152,28 @@ RSpec.describe PublicBody, "when indexing for postgres search",
       # from https://github.com/mysociety/alaveteli/issues/1179#issuecomment-304157132
       with_default_locale(:en) do
         ag = FactoryBot.create(:public_body,
-                               name: "WA Department of the Attorney General")
-        expect(PublicBody.newsearch("WA Attorney General")).to match_array([ag])
-        expect(PublicBody.newsearch("Attorney General")).to match_array([ag])
+                               name: 'WA Department of the Attorney General')
+        expect(PublicBody.newsearch('WA Attorney General')).to match_array([ag])
+        expect(PublicBody.newsearch('Attorney General')).to match_array([ag])
       end
     end
 
     it 'finds the Swedish name of a public body in either locale' do
       with_default_locale(:sv) do
-        st = FactoryBot.create(:public_body, name: "Skånetrafiken")
-        st.translations.create(locale: "sv",
-                               name: "Skånetrafiken")
+        st = FactoryBot.create(:public_body, name: 'Skånetrafiken')
+        st.translations.create(locale: 'sv',
+                               name: 'Skånetrafiken')
         st.reindex
         s = SearchDocument.first
         AlaveteliLocalization.with_locale(:sv) do
           expect(PublicBody.newsearch(
-                   "Skånetrafiken",
+                   'Skånetrafiken',
                language: 'swedish'
                  )).to match_array([st])
         end
         AlaveteliLocalization.with_locale(:en) do
           expect(PublicBody.newsearch(
-                   "Skånetrafiken",
+                   'Skånetrafiken',
                language: 'english'
                  )).to match_array([st])
         end
@@ -2202,19 +2202,19 @@ RSpec.describe PublicBody, 'exact mode search indexing', :postgresql do
   end
 end
 
-RSpec.describe PublicBody, "when calculating statistics" do
-  it "should not include hidden requests in totals" do
+RSpec.describe PublicBody, 'when calculating statistics' do
+  it 'should not include hidden requests in totals' do
     with_hidden_and_successful_requests do
       totals_data = PublicBody.get_request_totals(n=3,
                                                   highest=true,
                                                   minimum_requests=1)
 
-      expect(totals_data['public_bodies'][-1].name).to eq("Geraldine Quango")
+      expect(totals_data['public_bodies'][-1].name).to eq('Geraldine Quango')
       expect(totals_data['totals'][-1]).to eq(3)
     end
   end
 
-  it "should not include unclassified or hidden requests in percentages" do
+  it 'should not include unclassified or hidden requests in percentages' do
     with_hidden_and_successful_requests do
       # For percentages don't include the hidden or
       # unclassified requests.  So, for the Geraldine Quango
@@ -2227,22 +2227,22 @@ RSpec.describe PublicBody, "when calculating statistics" do
                                                             highest=false,
                                                             minimum_requests=1)
       geraldine_index = percentages_data['public_bodies'].index do |pb|
-        pb.name == "Geraldine Quango"
+        pb.name == 'Geraldine Quango'
       end
 
       expect(percentages_data['y_values'][geraldine_index]).to eq(50)
     end
   end
 
-  it "should only return totals for those with at least a minimum number of requests" do
+  it 'should only return totals for those with at least a minimum number of requests' do
     minimum_requests = 1
-    with_enough_info_requests = PublicBody.where(["info_requests_count >= ?",
+    with_enough_info_requests = PublicBody.where(['info_requests_count >= ?',
                                                   minimum_requests]).length
     all_data = PublicBody.get_request_totals 5, true, minimum_requests
     expect(all_data['public_bodies'].length).to eq(with_enough_info_requests)
   end
 
-  it "should only return percentages for those with at least a minimum number of requests" do
+  it 'should only return percentages for those with at least a minimum number of requests' do
     with_hidden_and_successful_requests do
       # With minimum requests at 3, this should return nil
       # (corresponding to zero public bodies) since the only
@@ -2250,7 +2250,7 @@ RSpec.describe PublicBody, "when calculating statistics" do
       # Geraldine Quango) has a hidden and an unclassified
       # request within this block:
       minimum_requests = 3
-      with_enough_info_requests = PublicBody.where(["info_requests_visible_classified_count >= ?",
+      with_enough_info_requests = PublicBody.where(['info_requests_visible_classified_count >= ?',
                                                     minimum_requests]).length
       all_data = PublicBody.get_request_percentages(column='info_requests_successful_count',
                                                     n=10,
@@ -2268,7 +2268,7 @@ RSpec.describe PublicBody, "when calculating statistics" do
 
     begin
       minimum_requests = 1
-      with_enough_info_requests = PublicBody.where(["info_requests_count >= ?", minimum_requests])
+      with_enough_info_requests = PublicBody.where(['info_requests_count >= ?', minimum_requests])
       all_data = PublicBody.get_request_totals 4, true, minimum_requests
       expect(all_data['public_bodies'].length).to eq(4)
     ensure
@@ -2411,7 +2411,7 @@ RSpec.describe PublicBody do
     end
 
     it 'should raise an error if the body is not defunct, FOI applies and has an email address' do
-      expected_error = "not_requestable_reason called with type that has no reason"
+      expected_error = 'not_requestable_reason called with type that has no reason'
       expect { @body.not_requestable_reason }.to raise_error(expected_error)
     end
   end
@@ -2584,9 +2584,9 @@ RSpec.describe PublicBody::Version do
           public_body.request_email = 'new@example.com'
           public_body.save!
           current = public_body.versions.latest
-          expected = { name: "Request email",
-                       from: "request@example.com",
-                       to: "new@example.com" }
+          expected = { name: 'Request email',
+                       from: 'request@example.com',
+                       to: 'new@example.com' }
           expect(current.compare(current.previous)).to eq([ expected ])
         end
       end
@@ -2617,9 +2617,9 @@ RSpec.describe PublicBody::Version do
           public_body.request_email = 'new@example.com'
           public_body.save!
           current = public_body.versions.latest
-          expected = { name: "Request email",
-                       from: "request@example.com",
-                       to: "new@example.com" }
+          expected = { name: 'Request email',
+                       from: 'request@example.com',
+                       to: 'new@example.com' }
           expect { |b| current.compare(current.previous, &b) }.
             to yield_with_args(expected)
         end

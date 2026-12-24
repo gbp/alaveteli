@@ -28,7 +28,7 @@ module AlaveteliPro
       end
 
       def call_to_action
-        _("View")
+        _('View')
       end
 
       def description_urls

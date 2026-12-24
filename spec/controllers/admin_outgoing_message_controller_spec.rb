@@ -26,7 +26,7 @@ RSpec.describe AdminOutgoingMessageController do
       expect(assigns[:outgoing_messages]).to match_array([outgoing])
     end
 
-    it "lists the best match first", :postgresql do
+    it 'lists the best match first', :postgresql do
       weak = FactoryBot.create(:initial_request, body: 'Need more data!')
       strong = FactoryBot.create(:initial_request, body: 'Data Data Data')
       get :index, params: { query: 'data' }
@@ -249,7 +249,7 @@ RSpec.describe AdminOutgoingMessageController do
     it 'should log an "edit_outgoing" event on the info_request' do
       allow(@controller).
         to receive(:admin_current_user).
-        and_return("Admin user")
+        and_return('Admin user')
       make_request
       info_request.reload
       last_event = info_request.info_request_events.last
@@ -299,7 +299,7 @@ RSpec.describe AdminOutgoingMessageController do
       it 'should render the edit template' do
         make_request({ id: outgoing.id,
                       outgoing_message: { body: 'SOME INFORMATION PLEASE' } })
-        expect(response).to render_template("edit")
+        expect(response).to render_template('edit')
       end
     end
 

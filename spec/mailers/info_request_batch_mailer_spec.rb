@@ -16,14 +16,14 @@ RSpec.describe InfoRequestBatchMailer do
       expect(@mail.subject).to eq('Your batch request "Example title" has been sent')
     end
 
-    it "does not add HTMLEntities to the subject line" do
+    it 'does not add HTMLEntities to the subject line' do
       batch = FactoryBot.create(:info_request_batch, title: "Apostrophe's")
       mail = InfoRequestBatchMailer.batch_sent(batch, @unrequestable, @user)
       expect(mail.subject).
         to eq('Your batch request "Apostrophe\'s" has been sent')
     end
 
-    context "when the user does not use default locale" do
+    context 'when the user does not use default locale' do
       before do
         @user.locale = 'es'
         @mail = InfoRequestBatchMailer.batch_sent(
@@ -33,9 +33,9 @@ RSpec.describe InfoRequestBatchMailer do
         )
       end
 
-      it "translates the subject" do
+      it 'translates the subject' do
         expect(@mail.subject).
-          to eq "Tu solicitud en lote \"Example title\" ha sido enviada"
+          to eq 'Tu solicitud en lote "Example title" ha sido enviada'
       end
     end
 

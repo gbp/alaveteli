@@ -117,7 +117,7 @@ RSpec.describe Searchable, 'index lifecycle', :reindex_inline do
 
   it 'does not index models that are not registered as searchable' do
     n = FactoryBot.create(:notification)
-    expect(SearchDocument.where(searchable_type: "Notification").count).to eq(0)
+    expect(SearchDocument.where(searchable_type: 'Notification').count).to eq(0)
   end
 
   describe '.reindex_inside_db?' do
@@ -337,7 +337,7 @@ RSpec.describe Searchable, 'index lifecycle', :reindex_inline do
 
       context 'when nothing is redacted' do
         let(:body) { 'Write to us please.' }
-        it { is_expected.to eq("") }
+        it { is_expected.to eq('') }
       end
     end
   end

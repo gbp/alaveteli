@@ -1,27 +1,27 @@
 require 'spec_helper'
 require 'nokogiri'
 
-RSpec.describe PublicBodyController, "when showing a body" do
+RSpec.describe PublicBodyController, 'when showing a body' do
   render_views
 
-  it "should be successful" do
-    get :show, params: { url_name: "dfh", view: 'all' }
+  it 'should be successful' do
+    get :show, params: { url_name: 'dfh', view: 'all' }
     expect(response).to be_successful
   end
 
   it "should render with 'show' template" do
-    get :show, params: { url_name: "dfh", view: 'all' }
+    get :show, params: { url_name: 'dfh', view: 'all' }
     expect(response).to render_template('show')
   end
 
-  it "should assign the body" do
-    get :show, params: { url_name: "dfh", view: 'all' }
+  it 'should assign the body' do
+    get :show, params: { url_name: 'dfh', view: 'all' }
     expect(assigns[:public_body]).to eq(public_bodies(:humpadink_public_body))
   end
 
-  it "should assign the requests" do
+  it 'should assign the requests' do
     stub_request_search_results(items: [info_requests(:fancy_dog_request)])
-    get :show, params: { url_name: "tgq", view: 'all' }
+    get :show, params: { url_name: 'tgq', view: 'all' }
     expect(assigns[:request_results]).to be_present
   end
 
@@ -32,10 +32,10 @@ RSpec.describe PublicBodyController, "when showing a body" do
     )
   end
 
-  it "should display the body using same locale as that used in url_name" do
+  it 'should display the body using same locale as that used in url_name' do
     cookies[:locale] = 'es'
-    get :show, params: { url_name: "edfh", view: 'all' }
-    expect(response.body).to have_content("Baguette")
+    get :show, params: { url_name: 'edfh', view: 'all' }
+    expect(response.body).to have_content('Baguette')
   end
 
   it 'should show public body names in the selected locale language if present for a locale with underscores' do
@@ -45,26 +45,26 @@ RSpec.describe PublicBodyController, "when showing a body" do
     expect(response.body).to have_content('Hebrew Humpadinking')
   end
 
-  it "should redirect use to the relevant locale even when url_name is for a different locale" do
-    get :show, params: { url_name: "edfh", view: 'all' }
-    expect(response).to redirect_to "http://test.host/body/dfh"
+  it 'should redirect use to the relevant locale even when url_name is for a different locale' do
+    get :show, params: { url_name: 'edfh', view: 'all' }
+    expect(response).to redirect_to 'http://test.host/body/dfh'
   end
 
-  it "should redirect to newest name if you use historic name of public body in URL" do
-    get :show, params: { url_name: "hdink", view: 'all' }
+  it 'should redirect to newest name if you use historic name of public body in URL' do
+    get :show, params: { url_name: 'hdink', view: 'all' }
     expect(response).to redirect_to(
       controller: 'public_body',
       action: 'show',
-      url_name: "dfh"
+      url_name: 'dfh'
     )
   end
 
-  it "should redirect to lower case name if you use mixed case name in URL" do
-    get :show, params: { url_name: "dFh", view: 'all' }
+  it 'should redirect to lower case name if you use mixed case name in URL' do
+    get :show, params: { url_name: 'dFh', view: 'all' }
     expect(response).to redirect_to(
       controller: 'public_body',
       action: 'show',
-      url_name: "dfh"
+      url_name: 'dfh'
     )
   end
 
@@ -85,15 +85,15 @@ RSpec.describe PublicBodyController, "when showing a body" do
   end
 
   it 'should not raise an error when given an empty query param' do
-    get :show, params: { url_name: "dfh", view: 'all', query: nil }
+    get :show, params: { url_name: 'dfh', view: 'all', query: nil }
     expect(response).to be_successful
   end
 end
 
-RSpec.describe PublicBodyController, "when listing bodies" do
+RSpec.describe PublicBodyController, 'when listing bodies' do
   render_views
 
-  it "should be successful" do
+  it 'should be successful' do
     get :list
     expect(response).to be_successful
   end
@@ -152,7 +152,7 @@ RSpec.describe PublicBodyController, "when listing bodies" do
     result
   end
 
-  it "with no fallback, should only return bodies from the current locale" do
+  it 'with no fallback, should only return bodies from the current locale' do
     @english_only = make_single_language_example :en
     @spanish_only = make_single_language_example :es
     cookies[:locale] = 'es'
@@ -161,7 +161,7 @@ RSpec.describe PublicBodyController, "when listing bodies" do
     expect(assigns[:public_bodies].include?(@spanish_only)).to eq(true)
   end
 
-  it "if fallback is requested, should list all bodies from default locale, even when there are no translations for selected locale" do
+  it 'if fallback is requested, should list all bodies from default locale, even when there are no translations for selected locale' do
     allow(AlaveteliConfiguration).
       to receive(:public_body_list_fallback_to_default_locale).
       and_return(true)
@@ -181,7 +181,7 @@ RSpec.describe PublicBodyController, "when listing bodies" do
     expect(assigns[:public_bodies].include?(@spanish_only)).to eq(true)
   end
 
-  it "if fallback is requested, make sure that there are no duplicates listed" do
+  it 'if fallback is requested, make sure that there are no duplicates listed' do
     allow(AlaveteliConfiguration).
       to receive(:public_body_list_fallback_to_default_locale).
       and_return(true)
@@ -236,7 +236,7 @@ RSpec.describe PublicBodyController, "when listing bodies" do
     expect(response.body).to have_content('Hebrew Humpadinking')
   end
 
-  it "should list bodies in alphabetical order" do
+  it 'should list bodies in alphabetical order' do
     # Note that they are alphabetised by localised name
     get :list
 
@@ -252,8 +252,8 @@ RSpec.describe PublicBodyController, "when listing bodies" do
         public_bodies(:silly_walks_public_body)
       ]
     )
-    expect(assigns[:tag]).to eq("all")
-    expect(assigns[:description]).to eq("Found 6 public authorities")
+    expect(assigns[:tag]).to eq('all')
+    expect(assigns[:description]).to eq('Found 6 public authorities')
   end
 
   it 'list bodies in collate order according to the locale with the fallback set' do
@@ -315,25 +315,25 @@ RSpec.describe PublicBodyController, "when listing bodies" do
     expect(assigns[:public_bodies].to_sql).to_not include('COLLATE')
   end
 
-  it "should support simple searching of bodies by title" do
+  it 'should support simple searching of bodies by title' do
     get :list, params: { public_body_query: 'quango' }
     expect(assigns[:public_bodies]).
       to eq([public_bodies(:geraldine_public_body)])
   end
 
-  it "should support simple searching of bodies by short_name" do
+  it 'should support simple searching of bodies by short_name' do
     get :list, params: { public_body_query: 'DfH' }
     expect(assigns[:public_bodies]).
       to eq([public_bodies(:humpadink_public_body)])
   end
 
-  xit "should support simple searching of bodies by notes" do
+  xit 'should support simple searching of bodies by notes' do
     get :list, params: { public_body_query: 'Albatross' }
     expect(assigns[:public_bodies]).
       to eq([public_bodies(:humpadink_public_body)])
   end
 
-  it "should list bodies in alphabetical order with different locale" do
+  it 'should list bodies in alphabetical order with different locale' do
     with_default_locale(:es) do
       get :list
       expect(response).to render_template('list')
@@ -343,12 +343,12 @@ RSpec.describe PublicBodyController, "when listing bodies" do
           public_bodies(:humpadink_public_body)
         ]
       )
-      expect(assigns[:tag]).to eq("all")
-      expect(assigns[:description]).to eq("Found 2 public authorities")
+      expect(assigns[:tag]).to eq('all')
+      expect(assigns[:description]).to eq('Found 2 public authorities')
     end
   end
 
-  it "should list a tagged thing on the appropriate list page, and others on the other page, and all still on the all page" do
+  it 'should list a tagged thing on the appropriate list page, and others on the other page, and all still on the all page' do
     category = FactoryBot.create(:category, :public_body, category_tag: 'dink')
     public_bodies(:humpadink_public_body).tag_string = category.category_tag
 
@@ -360,7 +360,7 @@ RSpec.describe PublicBodyController, "when listing bodies" do
     expect(assigns[:description]).
       to eq("Found 1 public authority in the category ‘#{category.title}’")
 
-    get :list, params: { tag: "other" }
+    get :list, params: { tag: 'other' }
     expect(response).to render_template('list')
     expect(assigns[:public_bodies]).to eq(
       [
@@ -383,25 +383,25 @@ RSpec.describe PublicBodyController, "when listing bodies" do
     )
   end
 
-  it "should list a machine tagged thing, should get it in both ways" do
-    public_bodies(:humpadink_public_body).tag_string = "eats_cheese:stilton"
+  it 'should list a machine tagged thing, should get it in both ways' do
+    public_bodies(:humpadink_public_body).tag_string = 'eats_cheese:stilton'
 
-    get :list, params: { tag: "eats_cheese" }
+    get :list, params: { tag: 'eats_cheese' }
     expect(response).to render_template('list')
     expect(assigns[:public_bodies]).
       to eq([public_bodies(:humpadink_public_body)])
-    expect(assigns[:tag]).to eq("eats_cheese")
+    expect(assigns[:tag]).to eq('eats_cheese')
 
-    get :list, params: { tag: "eats_cheese:jarlsberg" }
+    get :list, params: { tag: 'eats_cheese:jarlsberg' }
     expect(response).to render_template('list')
     expect(assigns[:public_bodies]).to eq([ ])
-    expect(assigns[:tag]).to eq("eats_cheese:jarlsberg")
+    expect(assigns[:tag]).to eq('eats_cheese:jarlsberg')
 
-    get :list, params: { tag: "eats_cheese:stilton" }
+    get :list, params: { tag: 'eats_cheese:stilton' }
     expect(response).to render_template('list')
     expect(assigns[:public_bodies]).
       to eq([public_bodies(:humpadink_public_body)])
-    expect(assigns[:tag]).to eq("eats_cheese:stilton")
+    expect(assigns[:tag]).to eq('eats_cheese:stilton')
   end
 
   it 'should not include hidden requests in the request count' do
@@ -433,24 +433,24 @@ RSpec.describe PublicBodyController, "when listing bodies" do
     }.to raise_error(ActionController::UnknownFormat)
   end
 
-  it "should list authorities starting with a multibyte first letter" do
+  it 'should list authorities starting with a multibyte first letter' do
     AlaveteliLocalization.set_locales('cs', 'cs')
 
     authority = AlaveteliLocalization.with_locale(:cs) do
-      FactoryBot.create(:public_body, name: "Åčçèñtéd Authority")
+      FactoryBot.create(:public_body, name: 'Åčçèñtéd Authority')
     end
 
     cookies[:locale] = 'cs'
-    get :list, params: { tag: "å" }
+    get :list, params: { tag: 'å' }
     expect(response).to render_template('list')
     expect(assigns[:public_bodies]).to eq([ authority ])
-    expect(assigns[:tag]).to eq("Å")
+    expect(assigns[:tag]).to eq('Å')
   end
 end
 
-RSpec.describe PublicBodyController, "when showing JSON version for API" do
-  it "should be successful" do
-    get :show, params: { url_name: "dfh", format: "json", view: 'all' }
+RSpec.describe PublicBodyController, 'when showing JSON version for API' do
+  it 'should be successful' do
+    get :show, params: { url_name: 'dfh', format: 'json', view: 'all' }
 
     pb = JSON.parse(response.body)
     expect(pb.class.to_s).to eq('Hash')
@@ -460,7 +460,7 @@ RSpec.describe PublicBodyController, "when showing JSON version for API" do
   end
 end
 
-RSpec.describe PublicBodyController, "when asked to export public bodies as CSV" do
+RSpec.describe PublicBodyController, 'when asked to export public bodies as CSV' do
   before do
     allow(Rails.root).to receive(:join).with('cache', 'all-authorities.csv').
       and_return(fixture)
@@ -485,7 +485,7 @@ RSpec.describe PublicBodyController, "when asked to export public bodies as CSV"
   end
 end
 
-RSpec.describe PublicBodyController, "when doing type ahead searches" do
+RSpec.describe PublicBodyController, 'when doing type ahead searches' do
   render_views
 
   it 'returns a 400 bad request status code without a query param' do
@@ -494,24 +494,24 @@ RSpec.describe PublicBodyController, "when doing type ahead searches" do
   end
 
   it 'renders the search_ahead template' do
-    get :search_typeahead, params: { query: "" }
+    get :search_typeahead, params: { query: '' }
     expect(response).to render_template('public_body/_search_ahead')
   end
 
-  it "assigns the requests" do
+  it 'assigns the requests' do
     public_body_1 = public_bodies(:geraldine_public_body)
     public_body_2 = public_bodies(:humpadink_public_body)
     stub_typeahead_results(items: [public_body_1, public_body_2])
-    get :search_typeahead, params: { query: "Geraldine Humpadinking" }
+    get :search_typeahead, params: { query: 'Geraldine Humpadinking' }
     expect(assigns[:request_results]).to be_present
   end
 
-  it "shows the number of bodies matching the keywords" do
+  it 'shows the number of bodies matching the keywords' do
     public_body_1 = public_bodies(:geraldine_public_body)
     public_body_2 = public_bodies(:humpadink_public_body)
     stub_typeahead_results(items: [public_body_1, public_body_2])
-    get :search_typeahead, params: { query: "Geraldine Humpadinking" }
-    expect(response.body).to match("2 matching authorities")
+    get :search_typeahead, params: { query: 'Geraldine Humpadinking' }
+    expect(response.body).to match('2 matching authorities')
   end
 
   it 'remembers the search params' do

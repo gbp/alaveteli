@@ -88,7 +88,7 @@ RSpec.describe AdminUserController do
       expect(assigns[:admin_users]).to eq([u1, u2])
     end
 
-    it "assigns users matching a case-insensitive query to the view" do
+    it 'assigns users matching a case-insensitive query to the view' do
       user = FactoryBot.create(:user, name: 'Bob Smith')
       get :index, params: { query: 'bob' }
       expect(assigns[:admin_users].include?(user)).to be true
@@ -162,7 +162,7 @@ RSpec.describe AdminUserController do
     let(:admin_user) { FactoryBot.create(:admin_user) }
     let(:pro_admin_user) { FactoryBot.create(:pro_admin_user) }
 
-    it "is successful" do
+    it 'is successful' do
       sign_in admin_user
       get :show, params: { id: FactoryBot.create(:user) }
       expect(response).to be_successful
@@ -249,7 +249,7 @@ RSpec.describe AdminUserController do
     end
   end
 
-  describe "POST #update" do
+  describe 'POST #update' do
     let(:admin_user) { FactoryBot.create(:admin_user) }
 
     before do
@@ -277,7 +277,7 @@ RSpec.describe AdminUserController do
       expect(user.can_make_batch_requests?).to be true
     end
 
-    it "should not allow an existing email address to be used" do
+    it 'should not allow an existing email address to be used' do
       existing_email = 'donotreuse@localhost'
       FactoryBot.create(:user, email: existing_email)
       user = FactoryBot.create(:user, email: 'user1@localhost')
@@ -347,7 +347,7 @@ RSpec.describe AdminUserController do
                                 confirmed_not_spam: user.confirmed_not_spam
                               }
                             }
-      expect(flash[:error]).to eq("Not permitted to change roles")
+      expect(flash[:error]).to eq('Not permitted to change roles')
       user = User.find(user.id)
       expect(user.is_pro?).to be false
     end
@@ -375,7 +375,7 @@ RSpec.describe AdminUserController do
   describe 'POST modify_comment_visibility' do
     before(:each) do
       @user = FactoryBot.create(:user)
-      request.env["HTTP_REFERER"] = admin_user_path(@user)
+      request.env['HTTP_REFERER'] = admin_user_path(@user)
     end
 
     it 'redirects to the page the admin was previously on' do

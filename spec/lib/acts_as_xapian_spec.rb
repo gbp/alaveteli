@@ -151,38 +151,38 @@ RSpec.describe ActsAsXapian::FailedJob do
 end
 
 RSpec.describe ActsAsXapian::Search, :xapian do
-  describe "#words_to_highlight" do
+  describe '#words_to_highlight' do
     before do
       @alice = FactoryBot.create(:public_body, name: 'alice')
       update_xapian_index
     end
 
-    it "should return a list of words used in the search" do
-      s = ActsAsXapian::Search.new([PublicBody], "albatross words", limit: 100)
+    it 'should return a list of words used in the search' do
+      s = ActsAsXapian::Search.new([PublicBody], 'albatross words', limit: 100)
       expect(s.words_to_highlight).to eq(%w[albatross word])
     end
 
-    it "should remove any operators" do
-      s = ActsAsXapian::Search.new([PublicBody], "albatross words tag:mice", limit: 100)
+    it 'should remove any operators' do
+      s = ActsAsXapian::Search.new([PublicBody], 'albatross words tag:mice', limit: 100)
       expect(s.words_to_highlight).to eq(%w[albatross word])
     end
 
-    it "should separate punctuation" do
+    it 'should separate punctuation' do
       s = ActsAsXapian::Search.new([PublicBody], "The doctor's patient", limit: 100)
       expect(s.words_to_highlight).to eq(%w[the doctor patient].sort)
     end
 
-    it "should handle non-ascii characters" do
-      s = ActsAsXapian::Search.new([PublicBody], "adatigénylés words tag:mice", limit: 100)
+    it 'should handle non-ascii characters' do
+      s = ActsAsXapian::Search.new([PublicBody], 'adatigénylés words tag:mice', limit: 100)
       expect(s.words_to_highlight).to eq(%w[adatigénylé word])
     end
 
-    it "should ignore stopwords" do
-      s = ActsAsXapian::Search.new([PublicBody], "department of humpadinking", limit: 100)
+    it 'should ignore stopwords' do
+      s = ActsAsXapian::Search.new([PublicBody], 'department of humpadinking', limit: 100)
       expect(s.words_to_highlight).not_to include('of')
     end
 
-    it "uses stemming" do
+    it 'uses stemming' do
       s = ActsAsXapian::Search.new([PublicBody], 'department of humpadinking', limit: 100)
       expect(s.words_to_highlight).to eq(%w[depart humpadink])
     end
@@ -192,12 +192,12 @@ RSpec.describe ActsAsXapian::Search, :xapian do
       expect(s.words_to_highlight).to eq(%w[depart humpadinking])
     end
 
-    it "includes the original search terms if requested" do
+    it 'includes the original search terms if requested' do
       s = ActsAsXapian::Search.new([PublicBody], 'boring', limit: 1)
       expect(s.words_to_highlight(include_original: true)).to eq(%w[bore boring])
     end
 
-    it "does not return duplicate terms" do
+    it 'does not return duplicate terms' do
       s = ActsAsXapian::Search.new([PublicBody], 'boring boring', limit: 1)
       expect(s.words_to_highlight).to eq(['bore'])
     end
@@ -225,14 +225,14 @@ RSpec.describe ActsAsXapian::Search, :xapian do
     end
 
     it 'returns a UTF-8 encoded string' do
-      s = ActsAsXapian::Search.new([PublicBody], "alece", limit: 100)
-      expect(s.spelling_correction).to eq("alice")
+      s = ActsAsXapian::Search.new([PublicBody], 'alece', limit: 100)
+      expect(s.spelling_correction).to eq('alice')
       expect(s.spelling_correction.encoding.to_s).to eq('UTF-8')
     end
 
     it 'handles non-ASCII characters' do
-      s = ActsAsXapian::Search.new([PublicBody], "bobby", limit: 100)
-      expect(s.spelling_correction).to eq("bôbby")
+      s = ActsAsXapian::Search.new([PublicBody], 'bobby', limit: 100)
+      expect(s.spelling_correction).to eq('bôbby')
     end
   end
 

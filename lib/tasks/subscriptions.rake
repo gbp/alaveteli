@@ -19,7 +19,7 @@ namespace :subscriptions do
     end
 
     erase_line
-    puts "Migrating all subscriptions completed."
+    puts 'Migrating all subscriptions completed.'
   end
 
   def load_prices
@@ -33,10 +33,10 @@ namespace :subscriptions do
       puts "ERROR: Can't find NEW_PRICE"
       exit 1
     elsif old_price.recurring != new_price.recurring
-      puts "ERROR: Price interval and interval_count need to match"
+      puts 'ERROR: Price interval and interval_count need to match'
       exit 1
     elsif !AlaveteliPro::Price.list.map(&:id).include?(new_price.id)
-      puts "ERROR: New price is not defined in general.yml"
+      puts 'ERROR: New price is not defined in general.yml'
       exit 1
     end
 

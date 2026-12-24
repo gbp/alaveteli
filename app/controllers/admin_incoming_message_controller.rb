@@ -37,13 +37,13 @@ class AdminIncomingMessageController < AdminController
   end
 
   def bulk_destroy
-    if params[:commit] == "No"
+    if params[:commit] == 'No'
       redirect_to(admin_request_url(params[:request_id]))
     end
 
     @incoming_messages = IncomingMessage.
-                           where(id: params[:ids].split(",").flatten)
-    if params[:commit] == "Yes"
+                           where(id: params[:ids].split(',').flatten)
+    if params[:commit] == 'Yes'
       errors = []
       info_request = InfoRequest.find(params[:request_id])
       @incoming_messages.each do |message|
@@ -61,7 +61,7 @@ class AdminIncomingMessageController < AdminController
       end
       info_request.expire(preserve_database_cache: true)
       if errors.empty?
-        flash[:notice] = "Incoming messages successfully destroyed."
+        flash[:notice] = 'Incoming messages successfully destroyed.'
       else
         flash[:error] = <<-EOF.strip_heredoc
           Only some incoming messages were destroyed.

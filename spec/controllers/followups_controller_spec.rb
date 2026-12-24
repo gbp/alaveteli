@@ -10,8 +10,8 @@ RSpec.describe FollowupsController do
   let(:message_id) { request.incoming_messages[0].id }
   let(:pro_user) { FactoryBot.create(:pro_user) }
 
-  describe "GET #new" do
-    context "when not logged in" do
+  describe 'GET #new' do
+    context 'when not logged in' do
       it 'raises an ActiveRecord::RecordNotFound error for an embargoed request' do
         embargoed_request = FactoryBot.create(:embargoed_request)
         expect {
@@ -20,7 +20,7 @@ RSpec.describe FollowupsController do
       end
     end
 
-    context "when a pro user is logged in" do
+    context 'when a pro user is logged in' do
       before do
         sign_in pro_user
       end
@@ -57,7 +57,7 @@ RSpec.describe FollowupsController do
       expect(response).to render_template('user/wrong_user')
     end
 
-    it "does not allow follow ups to external requests" do
+    it 'does not allow follow ups to external requests' do
       sign_in FactoryBot.create(:user)
       external_request = FactoryBot.create(:external_request)
       get :new, params: { request_url_title: external_request.url_title }
@@ -65,37 +65,37 @@ RSpec.describe FollowupsController do
       expect(assigns[:reason]).to eq('external')
     end
 
-    it "redirects to the signin page if not logged in" do
+    it 'redirects to the signin page if not logged in' do
       get :new, params: { request_url_title: request.url_title }
       expect(response).
         to redirect_to(signin_url(token: get_last_post_redirect.token))
     end
 
-    it "calls the message a followup if there is an incoming message" do
-      expected_reason = "To send a follow up message " \
+    it 'calls the message a followup if there is an incoming message' do
+      expected_reason = 'To send a follow up message ' \
         "to #{request.public_body.name}"
       get :new, params: { request_url_title: request.url_title,
                           incoming_message_id: message_id }
       expect(get_last_post_redirect.reason_params[:web]).to eq(expected_reason)
     end
 
-    it "calls the message a reply if there is no incoming message" do
+    it 'calls the message a reply if there is no incoming message' do
       expected_reason = "To reply to #{request.public_body.name}."
       get :new, params: { request_url_title: request.url_title }
       expect(get_last_post_redirect.reason_params[:web]).to eq(expected_reason)
     end
 
-    context "logged in as the request owner" do
+    context 'logged in as the request owner' do
       before(:each) do
         sign_in request_user
       end
 
-      it "shows the followup form" do
+      it 'shows the followup form' do
         get :new, params: { request_url_title: request.url_title }
         expect(response).to render_template('new')
       end
 
-      it "shows the followup form when replying to an incoming message" do
+      it 'shows the followup form when replying to an incoming message' do
         get :new, params: { request_url_title: request.url_title,
                             incoming_message_id: message_id }
         expect(response).to render_template('new')
@@ -121,31 +121,31 @@ RSpec.describe FollowupsController do
                                 from: 'Frob <frob@bonce.com>')
         end
 
-        it "offers the opportunity to reply to the main address" do
+        it 'offers the opportunity to reply to the main address' do
           get :new, params: { request_url_title: request.url_title,
                               incoming_message_id: message_id }
           expect(response.body).
-            to have_css("div#other_recipients ul li",
-                        text: "the main FOI contact address for")
+            to have_css('div#other_recipients ul li',
+                        text: 'the main FOI contact address for')
         end
 
-        it "offers an opportunity to reply to another address" do
+        it 'offers an opportunity to reply to another address' do
           get :new, params: {
             request_url_title: request.url_title,
             incoming_message_id: message_id
           }
           expect(response.body).
-            to have_css("div#other_recipients ul li", text: "Frob")
+            to have_css('div#other_recipients ul li', text: 'Frob')
         end
       end
 
-      context "the request is hidden" do
+      context 'the request is hidden' do
         let(:hidden_request) do
           FactoryBot.create(:info_request_with_incoming, user: request_user,
-                                                         prominence: "hidden")
+                                                         prominence: 'hidden')
         end
 
-        it "does not show the form, even to the request owner" do
+        it 'does not show the form, even to the request owner' do
           get :new, params: { request_url_title: hidden_request.url_title }
           expect(response).to render_hidden
         end
@@ -164,7 +164,7 @@ RSpec.describe FollowupsController do
     end
 
     context 'when viewing a response for an external request' do
-      it "does not allow follow ups to external requests" do
+      it 'does not allow follow ups to external requests' do
         sign_in FactoryBot.create(:user)
         external_request = FactoryBot.create(:external_request)
         get :new, params: { request_url_title: external_request.url_title }
@@ -187,7 +187,7 @@ RSpec.describe FollowupsController do
         FactoryBot.create(:embargoed_request, user: pro_user)
       end
 
-      it "sets @in_pro_area" do
+      it 'sets @in_pro_area' do
         sign_in pro_user
         with_feature_enabled(:alaveteli_pro) do
           get :new, params: { request_url_title: embargoed_request.url_title }
@@ -225,13 +225,13 @@ RSpec.describe FollowupsController do
     end
   end
 
-  describe "POST #preview" do
+  describe 'POST #preview' do
     let(:dummy_message) do
-      { body: "What a useless response! You suck.",
+      { body: 'What a useless response! You suck.',
         what_doing: 'normal_sort' }
     end
 
-    context "when not logged in" do
+    context 'when not logged in' do
       it 'raises an ActiveRecord::RecordNotFound error for an embargoed request' do
         embargoed_request = FactoryBot.create(:embargoed_request)
         expect {
@@ -242,7 +242,7 @@ RSpec.describe FollowupsController do
         }.to raise_error(ActiveRecord::RecordNotFound)
       end
 
-      it "redirects to the signin page" do
+      it 'redirects to the signin page' do
         post :preview, params: {
           outgoing_message: dummy_message,
           request_url_title: request.url_title,
@@ -253,7 +253,7 @@ RSpec.describe FollowupsController do
       end
     end
 
-    context "when a pro user is logged in" do
+    context 'when a pro user is logged in' do
       before do
         sign_in pro_user
       end
@@ -279,7 +279,7 @@ RSpec.describe FollowupsController do
       end
     end
 
-    it "displays a wrong user message when not logged in as the request owner" do
+    it 'displays a wrong user message when not logged in as the request owner' do
       sign_in FactoryBot.create(:user)
       post :preview, params: {
         outgoing_message: dummy_message,
@@ -289,26 +289,26 @@ RSpec.describe FollowupsController do
       expect(response).to render_template('user/wrong_user')
     end
 
-    context "logged in as the request owner" do
+    context 'logged in as the request owner' do
       before(:each) do
         sign_in request_user
       end
 
-      it "displays the edit form with an error when the message body is blank" do
+      it 'displays the edit form with an error when the message body is blank' do
         post :preview, params: {
           request_url_title: request.url_title,
           outgoing_message: {
-            body: "",
-            what_doing: "normal_sort"
+            body: '',
+            what_doing: 'normal_sort'
           },
           incoming_message_id: message_id
         }
 
-        expect(response).to render_template("new")
-        expect(response.body).to include("Please enter your follow up message")
+        expect(response).to render_template('new')
+        expect(response.body).to include('Please enter your follow up message')
       end
 
-      it "shows a preview when input is good" do
+      it 'shows a preview when input is good' do
         post :preview, params: {
                          outgoing_message: dummy_message,
                          request_url_title: request.url_title,
@@ -318,12 +318,12 @@ RSpec.describe FollowupsController do
         expect(response).to render_template('preview')
       end
 
-      it "allows re-editing of a preview" do
+      it 'allows re-editing of a preview' do
         post :preview, params: {
                          outgoing_message: dummy_message,
                          request_url_title: request.url_title,
                          incoming_message_id: message_id,
-                         reedit: "Re-edit this request"
+                         reedit: 'Re-edit this request'
                        }
         expect(response).to render_template('new')
       end
@@ -335,7 +335,7 @@ RSpec.describe FollowupsController do
         FactoryBot.create(:embargoed_request, user: pro_user)
       end
 
-      it "sets @in_pro_area" do
+      it 'sets @in_pro_area' do
         sign_in pro_user
         with_feature_enabled(:alaveteli_pro) do
           get :new, params: { request_url_title: embargoed_request.url_title }
@@ -345,9 +345,9 @@ RSpec.describe FollowupsController do
     end
   end
 
-  describe "POST #create" do
+  describe 'POST #create' do
     let(:dummy_message) do
-      { body: "What a useless response! You suck.",
+      { body: 'What a useless response! You suck.',
         what_doing: 'normal_sort' }
     end
 
@@ -373,7 +373,7 @@ RSpec.describe FollowupsController do
       end
     end
 
-    context "when not logged in" do
+    context 'when not logged in' do
       before do
         sign_in nil
       end
@@ -388,7 +388,7 @@ RSpec.describe FollowupsController do
         }.to raise_error(ActiveRecord::RecordNotFound)
       end
 
-      it "redirects to the signin page" do
+      it 'redirects to the signin page' do
         post :create, params: {
                         outgoing_message: dummy_message,
                         request_url_title: request.url_title,
@@ -399,7 +399,7 @@ RSpec.describe FollowupsController do
       end
     end
 
-    context "when a pro user is logged in" do
+    context 'when a pro user is logged in' do
       before do
         sign_in pro_user
       end
@@ -426,7 +426,7 @@ RSpec.describe FollowupsController do
       end
     end
 
-    it "only allows the request owner to make a followup" do
+    it 'only allows the request owner to make a followup' do
       sign_in FactoryBot.create(:user)
       post :create, params: {
                       outgoing_message: dummy_message,
@@ -444,7 +444,7 @@ RSpec.describe FollowupsController do
                     }
 
       expect(assigns[:outgoing_message].errors[:body]).
-        to eq(["Please enter your follow up message"])
+        to eq(['Please enter your follow up message'])
       expect(response).to render_template('new')
     end
 
@@ -464,7 +464,7 @@ RSpec.describe FollowupsController do
 
     it_behaves_like 'successful_followup_sent'
 
-    it "updates the status for successful followup sends" do
+    it 'updates the status for successful followup sends' do
       post :create, params: {
                       outgoing_message: dummy_message,
                       request_url_title: request.url_title,
@@ -496,7 +496,7 @@ RSpec.describe FollowupsController do
       it_behaves_like 'successful_followup_sent'
     end
 
-    it "updates the event status for successful followup sends if the request is waiting clarification" do
+    it 'updates the event status for successful followup sends if the request is waiting clarification' do
       request.set_described_state('waiting_clarification')
 
       post :create, params: {
@@ -509,7 +509,7 @@ RSpec.describe FollowupsController do
         to eq('waiting_clarification')
     end
 
-    it "redirects to the request page" do
+    it 'redirects to the request page' do
       post :create, params: {
                       outgoing_message: dummy_message,
                       request_url_title: request.url_title,
@@ -520,7 +520,7 @@ RSpec.describe FollowupsController do
         to redirect_to(show_request_url(request.url_title))
     end
 
-    it "displays the a confirmation once the message has been sent" do
+    it 'displays the a confirmation once the message has been sent' do
       post :create, params: {
                       outgoing_message: dummy_message,
                       request_url_title: request.url_title,
@@ -530,10 +530,10 @@ RSpec.describe FollowupsController do
         to eq('Your follow up message has been sent on its way.')
     end
 
-    it "displays an error if the request has been closed to new responses" do
+    it 'displays an error if the request has been closed to new responses' do
       closed_request = FactoryBot.create(:info_request_with_incoming,
                                          user: request_user,
-                                         allow_new_responses_from: "nobody")
+                                         allow_new_responses_from: 'nobody')
 
       post :create,
            params: {
@@ -546,14 +546,14 @@ RSpec.describe FollowupsController do
 
       expect(response).to render_template('new')
 
-      expect(flash.now[:error][:partial]).to eq("followup_not_sent")
+      expect(flash.now[:error][:partial]).to eq('followup_not_sent')
 
       expect(response.body).
         to include('Your follow up has not been sent because this ' \
                    'request has been stopped to prevent spam.')
     end
 
-    context "the same followup is submitted twice" do
+    context 'the same followup is submitted twice' do
       before(:each) do
         post :create, params: {
                         outgoing_message: dummy_message,
@@ -568,7 +568,7 @@ RSpec.describe FollowupsController do
                       }
       end
 
-      it "displays the form with an error message" do
+      it 'displays the form with an error message' do
         expect(response).to render_template('new')
         expect(response.body).to include(
           'You previously submitted that exact follow up message for this ' \
@@ -576,12 +576,12 @@ RSpec.describe FollowupsController do
         )
       end
 
-      it "only delivers the message once" do
+      it 'only delivers the message once' do
         deliveries = ActionMailer::Base.deliveries
         expect(deliveries.size).to eq(1)
       end
 
-      it "does not repeat the message sent text" do
+      it 'does not repeat the message sent text' do
         expect(response.body).
           not_to include('Your follow up message has been sent on its way')
       end

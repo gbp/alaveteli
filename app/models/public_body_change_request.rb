@@ -28,13 +28,13 @@ class PublicBodyChangeRequest < ApplicationRecord
              optional: true
 
   validates_presence_of :public_body_name,
-                        message: N_("Please enter the name of the authority"),
+                        message: N_('Please enter the name of the authority'),
                         unless: proc { |change_request| change_request.public_body }
   validates_presence_of :user_name,
-                        message: N_("Please enter your name"),
+                        message: N_('Please enter your name'),
                         unless: proc { |change_request| change_request.user }
   validates_presence_of :user_email,
-                        message: N_("Please enter your email address"),
+                        message: N_('Please enter your email address'),
                         unless: proc { |change_request| change_request.user }
   validate :user_email_format, unless: proc { |change_request| change_request.user_email.blank? }
   validate :body_email_format, unless: proc { |change_request| change_request.public_body_email.blank? }
@@ -43,19 +43,19 @@ class PublicBodyChangeRequest < ApplicationRecord
     where(public_body_id: nil).order(:created_at)
   }
   scope :body_update_requests, -> {
-    where("public_body_id IS NOT NULL").order(:created_at)
+    where('public_body_id IS NOT NULL').order(:created_at)
   }
 
   singleton_class.undef_method :open # Undefine Kernel.open to avoid warning
   scope :open, -> { where(is_open: true) }
 
   searchable admin_index: {
-    "notes": "A",
-    "public_body_email": "A",
-    "public_body_name": "A",
-    "source_url": "A",
-    "user_email": "A",
-    "user_name": "A"
+    "notes": 'A',
+    "public_body_email": 'A',
+    "public_body_name": 'A',
+    "source_url": 'A',
+    "user_email": 'A',
+    "user_name": 'A'
   }, root: :public_body
 
   def self.from_params(params, user)
@@ -115,12 +115,12 @@ class PublicBodyChangeRequest < ApplicationRecord
 
   def thanks_notice
     if add_body_request?
-      _("Your request to add an authority has been sent. Thank you for " \
+      _('Your request to add an authority has been sent. Thank you for ' \
         "getting in touch! We'll get back to you soon.")
     else
-      _("Your request to update the address for {{public_body_name}} has " \
+      _('Your request to update the address for {{public_body_name}} has ' \
         "been sent. Thank you for getting in touch! We'll get back to you " \
-        "soon.",
+        'soon.',
         public_body_name: get_public_body_name)
     end
   end
@@ -141,10 +141,10 @@ class PublicBodyChangeRequest < ApplicationRecord
 
   def request_subject
     if add_body_request?
-      _("Add authority - {{public_body_name}}",
+      _('Add authority - {{public_body_name}}',
         public_body_name: public_body_name.html_safe).to_str
     else
-      _("Update email address - {{public_body_name}}",
+      _('Update email address - {{public_body_name}}',
         public_body_name: public_body.name.html_safe).to_str
     end
   end

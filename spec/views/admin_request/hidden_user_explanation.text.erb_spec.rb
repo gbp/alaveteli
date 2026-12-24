@@ -2,7 +2,7 @@ require 'spec_helper'
 
 RSpec.describe 'admin_request/hidden_user_explanation' do
   let(:explanation) do
-    "We consider it to be vexatious, and have therefore hidden it from other " \
+    'We consider it to be vexatious, and have therefore hidden it from other ' \
     "users.\n"
   end
 

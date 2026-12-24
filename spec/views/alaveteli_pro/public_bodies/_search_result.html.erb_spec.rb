@@ -24,27 +24,27 @@ RSpec.describe 'alaveteli_pro/public_bodies/_search_result' do
     )
   end
 
-  it "includes the body name" do
+  it 'includes the body name' do
     render_view
     expect(rendered).to have_text public_body.name
   end
 
-  it "includes the body notes" do
+  it 'includes the body notes' do
     render_view
     expect(rendered).to have_text public_body.notes_as_string
   end
 
   context 'long note' do
     let(:note) do
-      "This are some extravagantly long notes about a body which will need " \
+      'This are some extravagantly long notes about a body which will need ' \
       "to be trimmed down somewhat before they're suitable for inclusion in " \
-      "a small amount of space."
+      'a small amount of space.'
     end
 
-    it "truncates the body notes to 150 chars" do
+    it 'truncates the body notes to 150 chars' do
       render_view
-      expected_notes = "This are some extravagantly long notes about a body " \
-                       "which will need to be trimmed down somewhat before " \
+      expected_notes = 'This are some extravagantly long notes about a body ' \
+                       'which will need to be trimmed down somewhat before ' \
                        "they're suitable for inclusion in a small am..."
       expect(rendered).not_to have_text public_body.notes_as_string
       expect(rendered).to have_text expected_notes
@@ -61,14 +61,14 @@ RSpec.describe 'alaveteli_pro/public_bodies/_search_result' do
     end
   end
 
-  it "includes the number of requests made" do
+  it 'includes the number of requests made' do
     render_view
-    expect(rendered).to have_text("1 request made")
+    expect(rendered).to have_text('1 request made')
   end
 
-  it "pluralizes the number of requests made" do
+  it 'pluralizes the number of requests made' do
     public_body.info_requests_visible_count = 10
     render_view
-    expect(rendered).to have_text("10 requests made")
+    expect(rendered).to have_text('10 requests made')
   end
 end

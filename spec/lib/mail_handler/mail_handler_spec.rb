@@ -5,9 +5,9 @@ def create_message_from(from_field)
 end
 
 RSpec.describe 'when creating a mail object from raw data' do
-  it "should be able to parse a large email without raising an exception" do
+  it 'should be able to parse a large email without raising an exception' do
     m = Mail.new
-    m.add_file(filename: "attachment.data", content: "a" * (8 * 1024 * 1024))
+    m.add_file(filename: 'attachment.data', content: 'a' * (8 * 1024 * 1024))
     inbound_email = "From jamis_buck@byu.edu Mon May  2 16:07:05 2005\r\n#{m}"
     expect { Mail::Message.new(inbound_email) }.not_to raise_error
   end
@@ -20,7 +20,7 @@ RSpec.describe 'when creating a mail object from raw data' do
 
   it 'should parse multiple to addresses with unquoted display names' do
     mail = get_fixture_mail('multiple-unquoted-display-names.eml')
-    expect(mail.to).to eq(["request-66666-caa77777@whatdotheyknow.com", "foi@example.com"])
+    expect(mail.to).to eq(['request-66666-caa77777@whatdotheyknow.com', 'foi@example.com'])
   end
 
   it 'should return nil for malformed To: and Cc: lines' do
@@ -156,7 +156,7 @@ RSpec.describe 'when asked for all the addresses a mail has been sent to' do
       to: 'request-5555-xxxxxxxx@whatdotheyknow.com'
     )
 
-    expect(MailHandler.get_all_addresses(mail)).to eq(["request-5555-xxxxxxxx@whatdotheyknow.com"])
+    expect(MailHandler.get_all_addresses(mail)).to eq(['request-5555-xxxxxxxx@whatdotheyknow.com'])
   end
 
   it 'should not return invalid addresses' do
@@ -219,10 +219,10 @@ RSpec.describe 'when deriving a name, email and formatted address from a message
   end
 
   it 'should render an address with no name' do
-    should_render_from_address("foiperson@localhost",
+    should_render_from_address('foiperson@localhost',
                                [nil,
-                                "foiperson@localhost",
-                                "foiperson@localhost"])
+                                'foiperson@localhost',
+                                'foiperson@localhost'])
   end
 
   it 'should quote a name with a square bracked in it' do
@@ -394,7 +394,7 @@ RSpec.describe 'when getting attachment attributes' do
     attributes = MailHandler.get_attachment_attributes(mail)
     expect(attributes.length).to eq(1)
     expect(attributes[0][:body]).to match(/This is an acknowledgement of your email/)
-    expect(attributes[0][:content_type]).to eq("text/html")
+    expect(attributes[0][:content_type]).to eq('text/html')
     expect(attributes[0][:url_part_number]).to eq(1)
   end
 
@@ -419,7 +419,7 @@ RSpec.describe 'when getting attachment attributes' do
   it 'should treat a document/pdf attachment as application/pdf' do
     mail = get_fixture_mail('document-pdf.eml')
     attributes = MailHandler.get_attachment_attributes(mail)
-    expect(attributes[1][:content_type]).to eq("application/pdf")
+    expect(attributes[1][:content_type]).to eq('application/pdf')
   end
 
   it 'should produce a consistent set of url_part_numbers, content_types, within_rfc822_subjects
@@ -427,72 +427,72 @@ RSpec.describe 'when getting attachment attributes' do
     mail = get_fixture_mail('many-attachments-date-header.eml')
     attributes = MailHandler.get_attachment_attributes(mail)
 
-    expected_attributes = [ { content_type: "text/plain",
+    expected_attributes = [ { content_type: 'text/plain',
                               url_part_number: 1,
                               within_rfc822_subject: nil,
                               filename: nil },
-                            { content_type: "text/plain",
+                            { content_type: 'text/plain',
                               url_part_number: 2,
-                              within_rfc822_subject: "Re: xxx",
+                              within_rfc822_subject: 'Re: xxx',
                               filename: nil },
-                            { content_type: "text/html",
+                            { content_type: 'text/html',
                               url_part_number: 4,
-                              within_rfc822_subject: "example",
+                              within_rfc822_subject: 'example',
                               filename: nil },
-                            { content_type: "image/gif", url_part_number: 5,
-                              within_rfc822_subject: "example",
-                              filename: "image001.gif" },
-                            { content_type: "application/vnd.ms-excel",
+                            { content_type: 'image/gif', url_part_number: 5,
+                              within_rfc822_subject: 'example',
+                              filename: 'image001.gif' },
+                            { content_type: 'application/vnd.ms-excel',
                               url_part_number: 6,
-                              within_rfc822_subject: "example",
-                              filename: "participant list.xls" },
-                            { content_type: "text/plain",
+                              within_rfc822_subject: 'example',
+                              filename: 'participant list.xls' },
+                            { content_type: 'text/plain',
                               url_part_number: 7,
-                              within_rfc822_subject: "RE: example",
+                              within_rfc822_subject: 'RE: example',
                               filename: nil },
-                            { content_type: "text/html",
+                            { content_type: 'text/html',
                               url_part_number: 9,
-                              within_rfc822_subject: "As promised - Masterclass info (example)",
+                              within_rfc822_subject: 'As promised - Masterclass info (example)',
                               filename: nil },
-                            { content_type: "image/gif",
+                            { content_type: 'image/gif',
                               url_part_number: 10,
-                              within_rfc822_subject: "As promised - Masterclass info (example)",
-                              filename: "image001.gif" },
-                            { content_type: "application/vnd.ms-word",
+                              within_rfc822_subject: 'As promised - Masterclass info (example)',
+                              filename: 'image001.gif' },
+                            { content_type: 'application/vnd.ms-word',
                               url_part_number: 11,
-                              within_rfc822_subject: "As promised - Masterclass info (example)",
-                              filename: "Participant List.doc" },
-                            { content_type: "application/vnd.ms-word",
+                              within_rfc822_subject: 'As promised - Masterclass info (example)',
+                              filename: 'Participant List.doc' },
+                            { content_type: 'application/vnd.ms-word',
                               url_part_number: 12,
-                              within_rfc822_subject: "As promised - Masterclass info (example)",
-                              filename: "Information & Booking Form.doc" },
-                            { content_type: "text/plain",
+                              within_rfc822_subject: 'As promised - Masterclass info (example)',
+                              filename: 'Information & Booking Form.doc' },
+                            { content_type: 'text/plain',
                               url_part_number: 13,
-                              within_rfc822_subject: "Re: As promised - info (example)",
+                              within_rfc822_subject: 'Re: As promised - info (example)',
                               filename: nil },
-                            { content_type: "text/html",
+                            { content_type: 'text/html',
                               url_part_number: 15,
-                              within_rfc822_subject: "Thank you from example",
+                              within_rfc822_subject: 'Thank you from example',
                               filename: nil },
-                            { content_type: "image/gif",
+                            { content_type: 'image/gif',
                               url_part_number: 16,
-                              within_rfc822_subject: "Thank you from example",
-                              filename: "image001.gif" },
-                            { content_type: "text/plain",
+                              within_rfc822_subject: 'Thank you from example',
+                              filename: 'image001.gif' },
+                            { content_type: 'text/plain',
                               url_part_number: 17,
-                              within_rfc822_subject: "example - Meeting - Tuesday 2nd March",
+                              within_rfc822_subject: 'example - Meeting - Tuesday 2nd March',
                               filename: nil },
-                            { content_type: "text/plain",
+                            { content_type: 'text/plain',
                               url_part_number: 18,
-                              within_rfc822_subject: "example - Help needed",
+                              within_rfc822_subject: 'example - Help needed',
                               filename: nil },
-                            { content_type: "application/pdf",
+                            { content_type: 'application/pdf',
                               url_part_number: 19,
-                              within_rfc822_subject: "example - Help needed",
-                              filename: "Information Pack.pdf" },
-                            { content_type: "text/plain",
+                              within_rfc822_subject: 'example - Help needed',
+                              filename: 'Information Pack.pdf' },
+                            { content_type: 'text/plain',
                               url_part_number: 20,
-                              within_rfc822_subject: "Re: As promised - info (example)",
+                              within_rfc822_subject: 'Re: As promised - info (example)',
                               filename: nil } ]
 
     attributes.each_with_index do |attr, index|
@@ -507,7 +507,7 @@ end
 
 RSpec.describe 'when getting the address part from an address string' do
   it 'should handle non-ascii characters in the name input' do
-    address = "\"Someone’s name\" <test@example.com>"
+    address = '"Someone’s name" <test@example.com>'
     expect(MailHandler.address_from_string(address)).to eq('test@example.com')
   end
 end

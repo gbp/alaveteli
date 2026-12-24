@@ -34,7 +34,7 @@ require 'pathname'
 $no_theme_name = 'none'
 theme_directory = ENV['ALAVETELI_THEMES_DIR']
 alaveteli_directory = File.expand_path(File.join(File.dirname(__FILE__),
-                                                 ".."))
+                                                 '..'))
 unless theme_directory
   theme_directory = File.expand_path File.join(alaveteli_directory,
                                                '..',
@@ -54,7 +54,7 @@ end
 
 # Assume that any directory directly under theme_directory is a theme:
 $available_themes = Dir.entries(theme_directory).find_all do |local_theme_name|
-  next if [".", ".."].index local_theme_name
+  next if ['.', '..'].index local_theme_name
   next unless local_theme_name
 
   full_path = File.join theme_directory, local_theme_name
@@ -81,7 +81,7 @@ end
 
 unless $available_themes.include? requested_theme
   STDERR.puts "Theme '#{requested_theme}' not found in '#{theme_directory}'"
-  STDERR.puts "Available themes:"
+  STDERR.puts 'Available themes:'
   show_themes
   exit 1
 end
@@ -89,7 +89,7 @@ end
 full_theme_path = File.join theme_directory, requested_theme
 
 config_directory = File.join alaveteli_directory, 'config'
-general_filename = File.join config_directory, "general.yml"
+general_filename = File.join config_directory, 'general.yml'
 theme_filename = File.join config_directory, "general-#{requested_theme}.yml"
 
 if File.exist?(general_filename) && ! (File.symlink? general_filename)
@@ -106,7 +106,7 @@ def symlink(target, link_directory, link_name)
   tmp = Tempfile.new link_name, link_directory
   full_link_name = File.join(link_directory, link_name)
   target = Pathname.new(target).relative_path_from(File.dirname(full_link_name))
-  if system("ln", "-sfn", target.to_s, tmp.path)
+  if system('ln', '-sfn', target.to_s, tmp.path)
     begin
       File.rename tmp.path, full_link_name
     rescue Errno::EISDIR
@@ -121,7 +121,7 @@ end
 
 symlink(File.join(alaveteli_directory, 'config', File.basename(theme_filename)),
         config_directory,
-        "general.yml")
+        'general.yml')
 
 public_directory = File.join(alaveteli_directory, 'public')
 
@@ -138,10 +138,10 @@ else
           requested_theme)
 end
 
-STDERR.puts """Switched to #{requested_theme}!
+STDERR.puts ''"Switched to #{requested_theme}!
 You will need to:
   1. restart any development server you have running.
   2. run: bundle exec rake assets:clean
   3. run: bundle exec rake assets:precompile (if running in production mode)
   4. run: bundle exec rake assets:link_non_digest (if running in production mode)
-"""
+"''

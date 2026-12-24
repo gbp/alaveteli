@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 RSpec.describe(
-  "notification_mailer/info_request_batches/_info_request_batch") do
+  'notification_mailer/info_request_batches/_info_request_batch') do
   let!(:public_body_1) { FactoryBot.create(:public_body) }
   let!(:public_body_2) { FactoryBot.create(:public_body) }
   let!(:batch_request) do
@@ -35,7 +35,7 @@ RSpec.describe(
     notifications
   end
   let(:template) do
-    "notification_mailer/info_request_batches/info_request_batch"
+    'notification_mailer/info_request_batches/info_request_batch'
   end
 
   before do
@@ -45,24 +45,24 @@ RSpec.describe(
                      notifications: batch_notifications }
   end
 
-  it "renders the authority list partial" do
-    expected_partial = "alaveteli_pro/info_request_batches/authority_list"
+  it 'renders the authority list partial' do
+    expected_partial = 'alaveteli_pro/info_request_batches/authority_list'
     expected_locals = { public_bodies: batch_request.public_bodies }
     expect(response).
       to render_template(partial: expected_partial, locals: expected_locals)
   end
 
-  it "renders the progress bar partial" do
-    expected_partial = "alaveteli_pro/info_request_batches/progress_bar"
+  it 'renders the progress bar partial' do
+    expected_partial = 'alaveteli_pro/info_request_batches/progress_bar'
     expected_locals = { phases: batch_request.request_phases_summary,
                         batch: batch_request }
     expect(response).
       to render_template(partial: expected_partial, locals: expected_locals)
   end
 
-  it "renders the notification partial for each event type" do
+  it 'renders the notification partial for each event type' do
     expected_partial =
-      "notification_mailer/info_request_batches/messages/response"
+      'notification_mailer/info_request_batches/messages/response'
     expected_locals = { notifications: batch_notifications,
                         info_request_batch: batch_request }
     expect(response).

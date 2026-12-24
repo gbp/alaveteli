@@ -57,26 +57,26 @@ def mock_connection(connection_double_opts = {})
   connection = double('ActiveRecord::FakeConnection', connection_double_opts)
 
   installed_collations = [
-    { "collname" => "default", "collencoding" => "-1" },
-    { "collname" => "C", "collencoding" => "-1" },
-    { "collname" => "POSIX", "collencoding" => "-1" },
-    { "collname" => "C.UTF-8", "collencoding" => "6" },
-    { "collname" => "en_GB", "collencoding" => "8" },
-    { "collname" => "en_GB.utf8", "collencoding" => "6" }
+    { 'collname' => 'default', 'collencoding' => '-1' },
+    { 'collname' => 'C', 'collencoding' => '-1' },
+    { 'collname' => 'POSIX', 'collencoding' => '-1' },
+    { 'collname' => 'C.UTF-8', 'collencoding' => '6' },
+    { 'collname' => 'en_GB', 'collencoding' => '8' },
+    { 'collname' => 'en_GB.utf8', 'collencoding' => '6' }
   ]
 
-  allow(connection).to receive(:current_database).and_return("alaveteli_test")
+  allow(connection).to receive(:current_database).and_return('alaveteli_test')
 
   allow(connection).
     to receive(:execute).
-      with("SELECT encoding FROM pg_database WHERE datname = " \
+      with('SELECT encoding FROM pg_database WHERE datname = ' \
            "'alaveteli_test';").
-      and_return([{ "encoding" => "8" }])
+      and_return([{ 'encoding' => '8' }])
 
   # Simulate SQL filtering of returned collations
   allow(connection).
     to receive(:execute).
-      with("SELECT collname FROM pg_collation " \
+      with('SELECT collname FROM pg_collation ' \
            "WHERE collencoding = '-1' OR collencoding = '8';").
         and_return(filter_collations(installed_collations, %w(-1 8)))
 
@@ -85,5 +85,5 @@ end
 
 def filter_collations(collations, encodings)
   collations.
-    select { |collation| encodings.include?(collation["collencoding"]) }
+    select { |collation| encodings.include?(collation['collencoding']) }
 end

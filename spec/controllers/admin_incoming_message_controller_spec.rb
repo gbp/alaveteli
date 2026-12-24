@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe AdminIncomingMessageController, "when administering incoming messages" do
+RSpec.describe AdminIncomingMessageController, 'when administering incoming messages' do
   let(:admin_user) { FactoryBot.create(:admin_user) }
   let(:pro_admin_user) { FactoryBot.create(:pro_admin_user) }
 
@@ -13,7 +13,7 @@ RSpec.describe AdminIncomingMessageController, "when administering incoming mess
       @im = incoming_messages(:useless_incoming_message)
     end
 
-    it "destroys the ActiveStorage attachment record" do
+    it 'destroys the ActiveStorage attachment record' do
       expect(NotifyCacheJob).to receive(:perform_later).with(@im.info_request)
       file = @im.raw_email.file
       expect(file.attached?).to eq true
@@ -126,7 +126,7 @@ RSpec.describe AdminIncomingMessageController, "when administering incoming mess
     it 'should log an "edit_incoming" event on the info_request' do
       allow(@controller).
         to receive(:admin_current_user).
-        and_return("Admin user")
+        and_return('Admin user')
 
       expect(NotifyCacheJob).to receive(:perform_later).
         with(@incoming.info_request)
@@ -173,7 +173,7 @@ RSpec.describe AdminIncomingMessageController, "when administering incoming mess
         allow_any_instance_of(IncomingMessage).
           to receive(:update_and_log_event).and_return(false)
         make_request
-        expect(response).to render_template("edit")
+        expect(response).to render_template('edit')
       end
     end
 
@@ -202,26 +202,26 @@ RSpec.describe AdminIncomingMessageController, "when administering incoming mess
     end
   end
 
-  describe "when destroying multiple incoming messages" do
+  describe 'when destroying multiple incoming messages' do
     let(:request) { FactoryBot.create(:info_request) }
     let(:spam1) { FactoryBot.create(
                     :incoming_message,
-                    subject: "Buy a watch!1!!",
+                    subject: 'Buy a watch!1!!',
                     info_request: request) }
     let(:spam2) { FactoryBot.create(
                     :incoming_message,
-                    subject: "Best cheap w@tches!!1!",
+                    subject: 'Best cheap w@tches!!1!',
                     info_request: request) }
     let(:spam_ids) { [spam1.id, spam2.id] }
 
     before { sign_in(admin_user) }
 
-    context "the user confirms deletion" do
-      it "destroys the selected messages" do
+    context 'the user confirms deletion' do
+      it 'destroys the selected messages' do
         post :bulk_destroy, params: {
                               request_id: request.id,
-                              ids: spam_ids.join(","),
-                              commit: "Yes"
+                              ids: spam_ids.join(','),
+                              commit: 'Yes'
                             }
 
         expect(IncomingMessage.where(id: spam_ids)).to be_empty
@@ -232,52 +232,52 @@ RSpec.describe AdminIncomingMessageController, "when administering incoming mess
         expect(request).to receive(:expire).with(preserve_database_cache: true)
         post :bulk_destroy, params: {
                               request_id: request.id,
-                              ids: spam_ids.join(","),
-                              commit: "Yes"
+                              ids: spam_ids.join(','),
+                              commit: 'Yes'
                             }
       end
 
-      it "redirects back to the admin page for the request" do
+      it 'redirects back to the admin page for the request' do
         post :bulk_destroy, params: {
                               request_id: request.id,
-                              ids: spam_ids.join(","),
-                              commit: "Yes"
+                              ids: spam_ids.join(','),
+                              commit: 'Yes'
                             }
 
         expect(response).to redirect_to(admin_request_url(request))
       end
 
-      it "sets a success message in flash" do
+      it 'sets a success message in flash' do
         post :bulk_destroy, params: {
                               request_id: request.id,
-                              ids: spam_ids.join(","),
-                              commit: "Yes"
+                              ids: spam_ids.join(','),
+                              commit: 'Yes'
                             }
 
         expect(response).to redirect_to(admin_request_url(request))
         expect(flash[:notice]).
-          to eq("Incoming messages successfully destroyed.")
+          to eq('Incoming messages successfully destroyed.')
       end
 
-      it "only destroys selected messages" do
+      it 'only destroys selected messages' do
         post :bulk_destroy, params: {
                               request_id: request.id,
                               ids: spam2.id,
-                              commit: "Yes"
+                              commit: 'Yes'
                             }
 
         expect(IncomingMessage.where(id: spam_ids)).to eq([spam1])
       end
 
-      context "not all the messages can be destroyed" do
-        it "set an error message in flash" do
-          allow(spam2).to receive(:destroy).and_raise("random DB error")
+      context 'not all the messages can be destroyed' do
+        it 'set an error message in flash' do
+          allow(spam2).to receive(:destroy).and_raise('random DB error')
           allow(IncomingMessage).to receive(:where).and_return([spam1, spam2])
           msg = "Incoming Messages #{spam2.id} could not be destroyed"
           post :bulk_destroy, params: {
                                 request_id: request.id,
-                                ids: spam_ids.join(","),
-                                commit: "Yes"
+                                ids: spam_ids.join(','),
+                                commit: 'Yes'
                               }
 
           expect(flash[:error]).to match(msg)
@@ -285,23 +285,23 @@ RSpec.describe AdminIncomingMessageController, "when administering incoming mess
       end
     end
 
-    context "the user does not confirm deletion" do
-      it "does not destroy the messages" do
+    context 'the user does not confirm deletion' do
+      it 'does not destroy the messages' do
         post :bulk_destroy, params: {
                               request_id: request.id,
-                              ids: spam_ids.split(","),
-                              commit: "No"
+                              ids: spam_ids.split(','),
+                              commit: 'No'
                             }
 
         expect(IncomingMessage.where(id: spam_ids)).
           to match_array([spam1, spam2])
       end
 
-      it "redirects back to the admin page for the request" do
+      it 'redirects back to the admin page for the request' do
         post :bulk_destroy, params: {
                               request_id: request.id,
-                              ids: spam_ids.join(","),
-                              commit: "No"
+                              ids: spam_ids.join(','),
+                              commit: 'No'
                             }
 
         expect(response).to redirect_to(admin_request_url(request))
@@ -317,7 +317,7 @@ RSpec.describe AdminIncomingMessageController, "when administering incoming mess
         it 'raises ActiveRecord::RecordNotFound' do
           expect {
             post :bulk_destroy, params: {
-              request_id: request, ids: spam_ids.join(","), commit: 'Yes'
+              request_id: request, ids: spam_ids.join(','), commit: 'Yes'
             }
           }.to raise_error ActiveRecord::RecordNotFound
         end
@@ -328,7 +328,7 @@ RSpec.describe AdminIncomingMessageController, "when administering incoming mess
 
         it 'redirects to request admin' do
           post :bulk_destroy, params: {
-            request_id: request, ids: spam_ids.join(","), commit: 'Yes'
+            request_id: request, ids: spam_ids.join(','), commit: 'Yes'
           }
           expect(response).to redirect_to admin_request_url(request)
         end

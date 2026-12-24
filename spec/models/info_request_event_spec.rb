@@ -116,11 +116,11 @@ RSpec.describe InfoRequestEvent do
     end
   end
 
-  describe "when checking for a valid state" do
+  describe 'when checking for a valid state' do
     it 'should add an error message for described_state if it is not valid' do
       ire = InfoRequestEvent.new(described_state: 'nope')
       ire.valid?
-      expect(ire.errors.messages[:described_state]).to eq ["is not a valid state"]
+      expect(ire.errors.messages[:described_state]).to eq ['is not a valid state']
     end
 
     it 'should not add an error message for described_state if it is valid' do
@@ -130,16 +130,16 @@ RSpec.describe InfoRequestEvent do
     end
   end
 
-  describe "when storing serialized parameters" do
+  describe 'when storing serialized parameters' do
     let(:ire) { InfoRequestEvent.new }
 
-    it "should convert event parameters into YAML and back successfully" do
-      example_params = { foo: 'this is stuff', bar: 83, humbug: "yikes!!!" }
+    it 'should convert event parameters into YAML and back successfully' do
+      example_params = { foo: 'this is stuff', bar: 83, humbug: 'yikes!!!' }
       ire.params = example_params
       expect(ire.params).to eq(example_params)
     end
 
-    it "should store the incoming_message, outgoing_message and comment ids" do
+    it 'should store the incoming_message, outgoing_message and comment ids' do
       comment = FactoryBot.create(:comment)
       example_params = { incoming_message_id: 1,
                         outgoing_message_id: 2,
@@ -150,7 +150,7 @@ RSpec.describe InfoRequestEvent do
       expect(ire.comment_id).to eq(comment.id)
     end
 
-    it "allow events to be created when association to deleted records" do
+    it 'allow events to be created when association to deleted records' do
       comment = FactoryBot.create(:comment)
       comment.destroy
       ire = FactoryBot.create(:info_request_event, params: { comment: comment })
@@ -198,8 +198,8 @@ RSpec.describe InfoRequestEvent do
 
       expect(InfoRequestEvent.count_of_hides_by_week).to eql(
         [
-          [Date.parse("2016-01-04"), 2],
-          [Date.parse("2016-01-18"), 1]
+          [Date.parse('2016-01-04'), 2],
+          [Date.parse('2016-01-18'), 1]
         ]
       )
     end
@@ -221,12 +221,12 @@ RSpec.describe InfoRequestEvent do
   describe '#title' do
     context 'a sent event' do
       it 'should return the related info_request title' do
-        info_request = FactoryBot.create(:info_request, title: "Hi!")
+        info_request = FactoryBot.create(:info_request, title: 'Hi!')
         ire = FactoryBot.create(:info_request_event,
                                 info_request: info_request,
                                 event_type: 'sent')
 
-        expect(ire.title).to eq("Hi!")
+        expect(ire.title).to eq('Hi!')
       end
     end
 
@@ -260,7 +260,7 @@ RSpec.describe InfoRequestEvent do
   describe '#params_diff' do
     let(:ire) { InfoRequestEvent.new }
 
-    it "should return old, new and other params" do
+    it 'should return old, new and other params' do
       ire.params = { old_foo: 'this is stuff', foo: 'stuff', bar: 84 }
       expected_hash = {
         new: { foo: 'stuff' },
@@ -278,7 +278,7 @@ RSpec.describe InfoRequestEvent do
 
     it 'returns a url_name if passed a User' do
       user = FactoryBot.create(:user)
-      ire.params = { old_foo: "", foo: user }
+      ire.params = { old_foo: '', foo: user }
       expected_hash = {
         new: { foo: { gid: user.to_global_id.to_s } },
         old: { foo: '' },
@@ -299,7 +299,7 @@ RSpec.describe InfoRequestEvent do
       event.run_callbacks(:save)
     end
 
-    context "the incoming_message is not hidden" do
+    context 'the incoming_message is not hidden' do
       it "updates the parent info_request's last_public_response_at value" do
         im = FactoryBot.create(:incoming_message)
         response_event = FactoryBot.
@@ -311,7 +311,7 @@ RSpec.describe InfoRequestEvent do
       end
     end
 
-    context "the event is not a response" do
+    context 'the event is not a response' do
       it "does not update the info_request's last_public_response_at value" do
         expect_any_instance_of(InfoRequestEvent).not_to receive(:update_request)
         event = FactoryBot.create(:info_request_event, event_type: 'comment',
@@ -320,7 +320,7 @@ RSpec.describe InfoRequestEvent do
       end
     end
 
-    context "the incoming_message is hidden" do
+    context 'the incoming_message is hidden' do
       it "sets the parent info_request's last_public_response_at to nil" do
         im = FactoryBot.create(:incoming_message, prominence: 'hidden')
         response_event = FactoryBot.
@@ -331,16 +331,16 @@ RSpec.describe InfoRequestEvent do
       end
     end
 
-    context "the event is for a comment" do
-      it "enqueues NotifyCacheJob job for the comment" do
+    context 'the event is for a comment' do
+      it 'enqueues NotifyCacheJob job for the comment' do
         event = FactoryBot.build(:comment_event)
         expect(NotifyCacheJob).to receive(:perform_later).with(event.comment)
         event.save
       end
     end
 
-    context "the event is for an foi_attachment" do
-      it "enqueues NotifyCacheJob job for the attachment" do
+    context 'the event is for an foi_attachment' do
+      it 'enqueues NotifyCacheJob job for the attachment' do
         attachment = mock_model(FoiAttachment)
         allow(FoiAttachment).to receive(:find).and_return(attachment)
         event = FactoryBot.build(:foi_attachment_event)
@@ -349,8 +349,8 @@ RSpec.describe InfoRequestEvent do
       end
     end
 
-    context "the event is for a request" do
-      it "enqueues NotifyCacheJob job for the request" do
+    context 'the event is for a request' do
+      it 'enqueues NotifyCacheJob job for the request' do
         event = FactoryBot.build(:info_request_event)
         expect(NotifyCacheJob).to receive(:perform_later).
           with(event.info_request)
@@ -366,7 +366,7 @@ RSpec.describe InfoRequestEvent do
     end
   end
 
-  describe "should know" do
+  describe 'should know' do
     it "that it's an incoming message" do
       event = InfoRequestEvent.new(incoming_message: mock_model(IncomingMessage))
       expect(event.is_incoming_message?).to be_truthy
@@ -391,7 +391,7 @@ RSpec.describe InfoRequestEvent do
     end
   end
 
-  describe "doing search/index stuff" do
+  describe 'doing search/index stuff' do
     before(:each) do
       parse_all_incoming_messages
     end
@@ -410,9 +410,9 @@ RSpec.describe InfoRequestEvent do
     it 'should get clipped text for incoming messages, and cache it too' do
       event = info_request_events(:useless_incoming_message_event)
 
-      event.incoming_message_selective_columns("cached_main_body_text_folded").cached_main_body_text_folded = nil
+      event.incoming_message_selective_columns('cached_main_body_text_folded').cached_main_body_text_folded = nil
       expect(event.search_text_main(true).strip).to eq("No way! I'm not going to tell you that in a month of Thursdays.\n\nThe Geraldine Quango")
-      expect(event.incoming_message_selective_columns("cached_main_body_text_folded").cached_main_body_text_folded).not_to eq(nil)
+      expect(event.incoming_message_selective_columns('cached_main_body_text_folded').cached_main_body_text_folded).not_to eq(nil)
     end
   end
 
@@ -450,7 +450,7 @@ RSpec.describe InfoRequestEvent do
     end
 
     it 'should handle non-ascii characters in the name input' do
-      address = "\"Someone’s name\" <test@example.com>"
+      address = '"Someone’s name" <test@example.com>'
       allow(info_request_event).to receive(:params).and_return(email: address)
       allow(info_request_event).to receive_message_chain(:info_request, :get_previous_email_sent_to).and_return(address)
       expect(info_request_event.same_email_as_previous_send?).to be true
@@ -520,53 +520,53 @@ RSpec.describe InfoRequestEvent do
     end
   end
 
-  describe "editing requests" do
+  describe 'editing requests' do
     let(:unchanged_params) do
-      { editor: "henare",
-        old_title: "How much wood does a woodpecker peck?",
-        title: "How much wood does a woodpecker peck?",
-        old_described_state: "rejected",
-        described_state: "rejected",
+      { editor: 'henare',
+        old_title: 'How much wood does a woodpecker peck?',
+        title: 'How much wood does a woodpecker peck?',
+        old_described_state: 'rejected',
+        described_state: 'rejected',
         old_awaiting_description: false,
         awaiting_description: false,
-        old_allow_new_responses_from: "anybody",
-        allow_new_responses_from: "anybody",
-        old_handle_rejected_responses: "bounce",
-        handle_rejected_responses: "bounce",
-        old_tag_string: "",
-        tag_string: "",
+        old_allow_new_responses_from: 'anybody',
+        allow_new_responses_from: 'anybody',
+        old_handle_rejected_responses: 'bounce',
+        handle_rejected_responses: 'bounce',
+        old_tag_string: '',
+        tag_string: '',
         old_comments_allowed: true,
         comments_allowed: true }
     end
 
-    it "should change type to hidden when only editing prominence to hidden" do
-      params = unchanged_params.merge({ old_prominence: "normal", prominence: "hidden" })
+    it 'should change type to hidden when only editing prominence to hidden' do
+      params = unchanged_params.merge({ old_prominence: 'normal', prominence: 'hidden' })
 
       ire = InfoRequestEvent.create!(info_request: FactoryBot.create(:info_request),
-                                     event_type: "edit",
+                                     event_type: 'edit',
                                      params: params)
 
-      expect(ire.event_type).to eql "hide"
+      expect(ire.event_type).to eql 'hide'
     end
 
-    it "should change type to hidden when only editing prominence to requester_only" do
-      params = unchanged_params.merge({ old_prominence: "normal", prominence: "requester_only" })
+    it 'should change type to hidden when only editing prominence to requester_only' do
+      params = unchanged_params.merge({ old_prominence: 'normal', prominence: 'requester_only' })
 
       ire = InfoRequestEvent.create!(info_request: FactoryBot.create(:info_request),
-                                     event_type: "edit",
+                                     event_type: 'edit',
                                      params: params)
 
-      expect(ire.event_type).to eql "hide"
+      expect(ire.event_type).to eql 'hide'
     end
 
-    it "should change type to hidden when only editing prominence to backpage" do
-      params = unchanged_params.merge({ old_prominence: "normal", prominence: "backpage" })
+    it 'should change type to hidden when only editing prominence to backpage' do
+      params = unchanged_params.merge({ old_prominence: 'normal', prominence: 'backpage' })
 
       ire = InfoRequestEvent.create!(info_request: FactoryBot.create(:info_request),
-                                     event_type: "edit",
+                                     event_type: 'edit',
                                      params: params)
 
-      expect(ire.event_type).to eql "hide"
+      expect(ire.event_type).to eql 'hide'
     end
   end
 
@@ -714,103 +714,103 @@ RSpec.describe InfoRequestEvent do
   end
 
   # Testing a private callback helper
-  describe "#only_editing_prominence_to_hide?" do
+  describe '#only_editing_prominence_to_hide?' do
     let(:unchanged_params) do
-      { editor: "henare",
-        old_title: "How much wood does a woodpecker peck?",
-        title: "How much wood does a woodpecker peck?",
-        old_described_state: "rejected",
-        described_state: "rejected",
+      { editor: 'henare',
+        old_title: 'How much wood does a woodpecker peck?',
+        title: 'How much wood does a woodpecker peck?',
+        old_described_state: 'rejected',
+        described_state: 'rejected',
         old_awaiting_description: false,
         awaiting_description: false,
-        old_allow_new_responses_from: "anybody",
-        allow_new_responses_from: "anybody",
-        old_handle_rejected_responses: "bounce",
-        handle_rejected_responses: "bounce",
-        old_tag_string: "",
-        tag_string: "",
+        old_allow_new_responses_from: 'anybody',
+        allow_new_responses_from: 'anybody',
+        old_handle_rejected_responses: 'bounce',
+        handle_rejected_responses: 'bounce',
+        old_tag_string: '',
+        tag_string: '',
         old_comments_allowed: true,
         comments_allowed: true }
     end
 
     it "should be false if it's not an edit" do
-      ire = InfoRequestEvent.new(event_type: "resent")
+      ire = InfoRequestEvent.new(event_type: 'resent')
 
       expect(ire.send(:only_editing_prominence_to_hide?)).to be false
     end
 
     it "should be false if it's already a hide event" do
-      ire = InfoRequestEvent.new(event_type: "hide")
+      ire = InfoRequestEvent.new(event_type: 'hide')
 
       expect(ire.send(:only_editing_prominence_to_hide?)).to be false
     end
 
-    it "should be false if editing multiple conditions" do
-      params = unchanged_params.merge({ old_prominence: "normal",
-                                        prominence: "backpage",
+    it 'should be false if editing multiple conditions' do
+      params = unchanged_params.merge({ old_prominence: 'normal',
+                                        prominence: 'backpage',
                                         old_comments_allowed: true,
                                         comments_allowed: false })
 
-      ire = InfoRequestEvent.new(event_type: "edit", params: params)
+      ire = InfoRequestEvent.new(event_type: 'edit', params: params)
 
       expect(ire.send(:only_editing_prominence_to_hide?)).to be false
     end
 
-    context "when only editing prominence to hidden" do
-      let(:params) { unchanged_params.merge({ old_prominence: "normal", prominence: "hidden" }) }
+    context 'when only editing prominence to hidden' do
+      let(:params) { unchanged_params.merge({ old_prominence: 'normal', prominence: 'hidden' }) }
 
       it do
-        ire = InfoRequestEvent.new(event_type: "edit", params: params)
+        ire = InfoRequestEvent.new(event_type: 'edit', params: params)
 
         expect(ire.send(:only_editing_prominence_to_hide?)).to be true
       end
     end
 
-    context "when only editing prominence to requester_only" do
-      let(:params) { unchanged_params.merge({ old_prominence: "normal", prominence: "requester_only" }) }
+    context 'when only editing prominence to requester_only' do
+      let(:params) { unchanged_params.merge({ old_prominence: 'normal', prominence: 'requester_only' }) }
 
-      it "should be true if only editing prominence to requester_only" do
-        ire = InfoRequestEvent.new(event_type: "edit", params: params)
-
-        expect(ire.send(:only_editing_prominence_to_hide?)).to be true
-      end
-    end
-
-    context "when only editing prominence to backpage" do
-      let(:params) { unchanged_params.merge({ old_prominence: "normal", prominence: "backpage" }) }
-
-      it "should be true if only editing prominence to backpage" do
-        ire = InfoRequestEvent.new(event_type: "edit", params: params)
+      it 'should be true if only editing prominence to requester_only' do
+        ire = InfoRequestEvent.new(event_type: 'edit', params: params)
 
         expect(ire.send(:only_editing_prominence_to_hide?)).to be true
       end
     end
 
-    context "when the old prominence was hidden" do
-      let(:params) { unchanged_params.merge({ old_prominence: "hidden", prominence: "requester_only" }) }
+    context 'when only editing prominence to backpage' do
+      let(:params) { unchanged_params.merge({ old_prominence: 'normal', prominence: 'backpage' }) }
+
+      it 'should be true if only editing prominence to backpage' do
+        ire = InfoRequestEvent.new(event_type: 'edit', params: params)
+
+        expect(ire.send(:only_editing_prominence_to_hide?)).to be true
+      end
+    end
+
+    context 'when the old prominence was hidden' do
+      let(:params) { unchanged_params.merge({ old_prominence: 'hidden', prominence: 'requester_only' }) }
 
       it do
-        ire = InfoRequestEvent.new(event_type: "edit", params: params)
+        ire = InfoRequestEvent.new(event_type: 'edit', params: params)
 
         expect(ire.send(:only_editing_prominence_to_hide?)).to be false
       end
     end
 
-    context "when the old prominence was requester_only" do
-      let(:params) { unchanged_params.merge({ old_prominence: "requester_only", prominence: "hidden" }) }
+    context 'when the old prominence was requester_only' do
+      let(:params) { unchanged_params.merge({ old_prominence: 'requester_only', prominence: 'hidden' }) }
 
       it do
-        ire = InfoRequestEvent.new(event_type: "edit", params: params)
+        ire = InfoRequestEvent.new(event_type: 'edit', params: params)
 
         expect(ire.send(:only_editing_prominence_to_hide?)).to be false
       end
     end
 
-    context "when the old prominence was backpage" do
-      let(:params) { unchanged_params.merge({ old_prominence: "backpage", prominence: "hidden" }) }
+    context 'when the old prominence was backpage' do
+      let(:params) { unchanged_params.merge({ old_prominence: 'backpage', prominence: 'hidden' }) }
 
       it do
-        ire = InfoRequestEvent.new(event_type: "edit", params: params)
+        ire = InfoRequestEvent.new(event_type: 'edit', params: params)
 
         expect(ire.send(:only_editing_prominence_to_hide?)).to be false
       end
@@ -888,7 +888,7 @@ RSpec.describe InfoRequestEvent do
   end
 
   describe '#requested_from' do
-    it "should return an array of translated public body url_name values" do
+    it 'should return an array of translated public body url_name values' do
       ire = FactoryBot.create(:info_request_event)
       public_body = ire.info_request.public_body
       expect(ire.send(:requested_from)).to eq([public_body.url_name])

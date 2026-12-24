@@ -5,7 +5,7 @@
 # Email: hello@mysociety.org; WWW: http://www.mysociety.org/
 
 class AdminController < ApplicationController
-  layout "admin"
+  layout 'admin'
 
   # Set `AdminController.require_two_factor_auth = true` in your theme to
   # require admins to have authenticator-app (TOTP) two factor enabled.

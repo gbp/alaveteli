@@ -17,13 +17,13 @@ module AlaveteliFeatures
     end
 
     def install_migrations
-      say_status :copying, "migrations"
+      say_status :copying, 'migrations'
       generate 'flipper:active_record'
     end
 
     def run_migrations
       if @run_migrations
-        say_status :running, "migrations"
+        say_status :running, 'migrations'
         rake 'db:migrate'
       else
         say_status :skipping, "migrations (don't forget to run rake db:migrate)"
@@ -35,10 +35,10 @@ module AlaveteliFeatures
     end
 
     def complete
-      puts "*" * 50
+      puts '*' * 50
       puts "AlaveteliFeatures has been installed successfully. You're all ready to go!"
-      puts " "
-      puts "Enjoy!"
+      puts ' '
+      puts 'Enjoy!'
     end
   end
 end

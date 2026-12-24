@@ -18,7 +18,7 @@ RSpec.describe MailServerLog::DeliveryStatusSerializer do
 
     it 'raises an error if passed an invalid status string' do
       expect { MailServerLog::DeliveryStatusSerializer.load('whut') }.
-        to raise_error(ArgumentError, "Invalid delivery status: whut")
+        to raise_error(ArgumentError, 'Invalid delivery status: whut')
     end
   end
 end

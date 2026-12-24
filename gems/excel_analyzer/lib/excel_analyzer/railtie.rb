@@ -1,5 +1,5 @@
-require "rails"
-require "active_storage"
+require 'rails'
+require 'active_storage'
 
 module ExcelAnalyzer
   ##

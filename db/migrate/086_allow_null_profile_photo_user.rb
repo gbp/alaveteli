@@ -4,6 +4,6 @@ class AllowNullProfilePhotoUser < ActiveRecord::Migration[4.2] # 2.3
   end
 
   def self.down
-    raise "No reverse migration"
+    raise 'No reverse migration'
   end
 end

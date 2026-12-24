@@ -17,7 +17,7 @@ module MailHandler
   def tnef_attachments(content)
     attachments = []
     Dir.mktmpdir do |dir|
-      IO.popen("tnef -K -C #{dir} 2> /dev/null", "wb") do |f|
+      IO.popen("tnef -K -C #{dir} 2> /dev/null", 'wb') do |f|
         f.write(content)
         f.close
         raise IOError, "tnef exited with signal #{$CHILD_STATUS.termsig}" if $CHILD_STATUS.signaled?
@@ -27,14 +27,14 @@ module MailHandler
       end
       found = 0
       Dir.new(dir).sort.each do |file| # sort for deterministic behaviour
-        if file != "." && file != ".."
-          file_content = File.open("#{dir}/#{file}", "rb").read
+        if file != '.' && file != '..'
+          file_content = File.open("#{dir}/#{file}", 'rb').read
           attachments << { content: file_content,
                            filename: file }
           found += 1
         end
       end
-      raise TNEFParsingError, "tnef produced no attachments" if found == 0
+      raise TNEFParsingError, 'tnef produced no attachments' if found == 0
     end
     attachments
   end

@@ -71,7 +71,7 @@ module AttachmentToHTML
         @converted ||= Dir.chdir(tmpdir) do
           tempfile = create_tempfile(text)
 
-          html = AlaveteliExternalCommand.run("unrtf", "--html",
+          html = AlaveteliExternalCommand.run('unrtf', '--html',
                                               tempfile.path, timeout: 120
                                               )
 

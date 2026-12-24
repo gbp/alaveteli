@@ -181,7 +181,7 @@ module HasTagString
     def has_tag_string # rubocop:disable Naming/PredicateName
       klass = to_s
       has_many :tags, -> { where(model_type: klass) },
-               foreign_key: "model_id",
+               foreign_key: 'model_id',
                class_name: 'HasTagString::HasTagStringTag'
 
       include InstanceMethods

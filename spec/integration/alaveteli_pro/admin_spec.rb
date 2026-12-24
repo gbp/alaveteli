@@ -1,7 +1,7 @@
 require 'spec_helper'
 require 'integration/alaveteli_dsl'
 
-RSpec.describe "administering requests" do
+RSpec.describe 'administering requests' do
   context 'when the admin user is a pro' do
     let!(:pro_admin_user) do
       pro_user = FactoryBot.create(:pro_user)

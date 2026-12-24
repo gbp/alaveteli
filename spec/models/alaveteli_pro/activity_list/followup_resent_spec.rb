@@ -14,9 +14,9 @@ RSpec.describe AlaveteliPro::ActivityList::FollowupResent do
     end
   end
 
-  it_behaves_like "an ActivityList::Item with standard #description_urls"
+  it_behaves_like 'an ActivityList::Item with standard #description_urls'
 
-  it_behaves_like "an ActivityList::Item with standard #call_to_action"
+  it_behaves_like 'an ActivityList::Item with standard #call_to_action'
 
   describe '#call_to_action_url' do
     it 'returns the url of the followup' do
