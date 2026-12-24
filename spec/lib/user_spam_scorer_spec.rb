@@ -116,7 +116,7 @@ RSpec.describe UserSpamScorer do
       attrs = described_class::CLASS_ATTRIBUTES
 
       defaults = attrs.reduce({}) do |memo, key|
-        memo[key] = described_class.const_get("DEFAULT_#{ key }".upcase)
+        memo[key] = described_class.const_get("DEFAULT_#{key}".upcase)
         memo
       end
 

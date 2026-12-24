@@ -52,7 +52,7 @@ module AnalyticsHelper
         Integer(options[:value])
       end
     rescue ArgumentError
-      raise ArgumentError, %Q(:value option must be an Integer: "#{ options[:value] }")
+      raise ArgumentError, %Q(:value option must be an Integer: "#{options[:value]}")
     end
 
     label_is_script = options[:label_is_script] == true

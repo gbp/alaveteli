@@ -120,7 +120,7 @@ RSpec.describe User, " when indexing requests by user they are from", :xapian do
     conditions = <<-EOF.strip_heredoc
     info_request_id IN (SELECT id
                         FROM info_requests
-                        WHERE user_id = #{ users(:bob_smith_user).id })
+                        WHERE user_id = #{users(:bob_smith_user).id})
     EOF
 
     expect(results).to match_array(InfoRequestEvent.where(conditions))
@@ -140,7 +140,7 @@ RSpec.describe User, " when indexing requests by user they are from", :xapian do
     conditions = <<-EOF.strip_heredoc
     info_request_id IN (SELECT id
                         FROM info_requests
-                        WHERE user_id = #{ users(:bob_smith_user).id })
+                        WHERE user_id = #{users(:bob_smith_user).id})
                     AND event_type = 'sent'
     EOF
 
@@ -210,7 +210,7 @@ RSpec.describe User, " when indexing requests by user they are from", :xapian do
     conditions = <<-EOF.strip_heredoc
     info_request_id IN (SELECT id
                         FROM info_requests
-                        WHERE user_id = #{ users(:bob_smith_user).id })
+                        WHERE user_id = #{users(:bob_smith_user).id})
     EOF
 
     expect(results).to match_array(InfoRequestEvent.where(conditions))

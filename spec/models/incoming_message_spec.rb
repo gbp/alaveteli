@@ -842,8 +842,8 @@ RSpec.describe IncomingMessage do
     end
 
     it 'replaces text with masks belonging to the info request' do
-      data = "He emailed #{ @im.info_request.incoming_email }"
-      expected = "He emailed [FOI ##{ @im.info_request.id } email]"
+      data = "He emailed #{@im.info_request.incoming_email}"
+      expected = "He emailed [FOI ##{@im.info_request.id} email]"
       result = @im.apply_masks(data, 'text/plain', redacted_attribute: :body)
       expect(result).to eq(expected)
     end

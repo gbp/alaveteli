@@ -9,7 +9,7 @@ module AlaveteliRateLimiter
     def initialize(rule, opts = {})
       @rule = rule
       path =
-        Pathname.new(Rails.root + "tmp/#{ @rule.name }_rate_limiter.pstore")
+        Pathname.new(Rails.root + "tmp/#{@rule.name}_rate_limiter.pstore")
       @backend = opts[:backend] || Backends::PStoreDatabase.new(path: path)
     end
 

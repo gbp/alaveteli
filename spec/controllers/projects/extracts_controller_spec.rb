@@ -176,7 +176,7 @@ RSpec.describe Projects::ExtractsController, spec_meta do
       it 'saves a post redirect' do
         post_redirect = get_last_post_redirect
 
-        expect(post_redirect.uri).to eq "/projects/#{ project.id }/extract"
+        expect(post_redirect.uri).to eq "/projects/#{project.id}/extract"
         expect(post_redirect.reason_params).to eq(
           web: 'To help on this project'
         )
@@ -464,7 +464,7 @@ RSpec.describe Projects::ExtractsController, spec_meta do
       it 'saves a post redirect' do
         post_redirect = get_last_post_redirect
 
-        expect(post_redirect.uri).to eq "/projects/#{ project.id }/extract"
+        expect(post_redirect.uri).to eq "/projects/#{project.id}/extract"
         expect(post_redirect.reason_params).to eq(
           web: 'To help on this project'
         )

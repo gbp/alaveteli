@@ -4,7 +4,7 @@ require Rails.root.join('lib/data_export')
 RSpec.describe DataExport do
   describe '.case_insensitive_user_censor' do
     subject { described_class.case_insensitive_user_censor(text, user) }
-    let(:text) { "Yours faithfully, #{ user.name }" }
+    let(:text) { "Yours faithfully, #{user.name}" }
     let(:user) { FactoryBot.build(:user, name: 'A User') }
 
     it { is_expected.to eq 'Yours faithfully, <REQUESTER>' }

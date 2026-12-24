@@ -70,7 +70,7 @@ RSpec.describe AdminUsersSessionsController do
         with_feature_enabled(:alaveteli_pro) do
           post :create, params: { id: target_user.id }
           expect(flash[:error]).
-            to eq "You don't have permission to log in as #{ target_user.name }"
+            to eq "You don't have permission to log in as #{target_user.name}"
         end
       end
     end

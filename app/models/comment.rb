@@ -81,7 +81,7 @@ class Comment < ApplicationRecord
       regex_replace_sql = "regexp_replace(body, '[[:space:]]', '', 'g') = " \
                           "regexp_replace(?, '[[:space:]]', '', 'g')"
 
-      args = ["info_request_id = ? AND #{ regex_replace_sql }",
+      args = ["info_request_id = ? AND #{regex_replace_sql}",
               info_request_id,
               body]
 

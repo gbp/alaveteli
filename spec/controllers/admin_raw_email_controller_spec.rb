@@ -19,7 +19,7 @@ RSpec.describe AdminRawEmailController do
         let(:inbound_email) do
           <<-EOF.strip_heredoc
           From: bob@example.uk
-          To: #{ invalid_to }
+          To: #{invalid_to}
           Subject: Basic Email
           Hello, World
           EOF

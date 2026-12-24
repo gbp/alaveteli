@@ -65,7 +65,7 @@ class AdminIncomingMessageController < AdminController
       else
         flash[:error] = <<-EOF.strip_heredoc
           Only some incoming messages were destroyed.
-          Incoming Messages #{ errors.join(', ') } could not be destroyed.
+          Incoming Messages #{errors.join(', ')} could not be destroyed.
           Try destroying them individually.
         EOF
       end

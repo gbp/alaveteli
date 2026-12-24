@@ -49,7 +49,7 @@ module OutgoingMessage::DeliveryStatus
     save!
 
     if message_type == 'followup'
-      log_event_type = "followup_#{ log_event_type }"
+      log_event_type = "followup_#{log_event_type}"
     end
 
     log_event(
@@ -136,7 +136,7 @@ module OutgoingMessage::DeliveryStatus
     lines = smtp_message_ids.map do |smtp_message_id|
       info_request.
         mail_server_logs.
-          where("line ILIKE :q", q: "%#{ smtp_message_id }%").
+          where("line ILIKE :q", q: "%#{smtp_message_id}%").
             where("line ILIKE :marker", marker: "%<=%").
               last.
                 try(:line)
@@ -149,7 +149,7 @@ module OutgoingMessage::DeliveryStatus
     logs = mta_ids.flat_map do |mta_id|
       info_request.
         mail_server_logs.
-          where('line ILIKE :mta_id', mta_id: "%#{ mta_id }%")
+          where('line ILIKE :mta_id', mta_id: "%#{mta_id}%")
     end
 
     smarthost_mta_ids = logs.flat_map do |log|
@@ -165,7 +165,7 @@ module OutgoingMessage::DeliveryStatus
     smarthost_logs = smarthost_mta_ids.flat_map do |mta_id|
       info_request.
         mail_server_logs.
-          where('line ILIKE :mta_id', mta_id: "%#{ mta_id }%")
+          where('line ILIKE :mta_id', mta_id: "%#{mta_id}%")
     end
 
     # Need to call #uniq because the more_logs query pulls out the initial
@@ -177,7 +177,7 @@ module OutgoingMessage::DeliveryStatus
     lines = smtp_message_ids.map do |smtp_message_id|
       info_request.
         mail_server_logs.
-          where("line ILIKE :q", q: "%#{ smtp_message_id }%").
+          where("line ILIKE :q", q: "%#{smtp_message_id}%").
               last.
                 try(:line)
     end
@@ -188,7 +188,7 @@ module OutgoingMessage::DeliveryStatus
     mta_ids.flat_map do |mta_id|
       info_request.
         mail_server_logs.
-          where('line ILIKE :mta_id', mta_id: "%#{ mta_id }%")
+          where('line ILIKE :mta_id', mta_id: "%#{mta_id}%")
     end
   end
 end

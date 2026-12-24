@@ -103,7 +103,7 @@ class AlaveteliPro::StripeWebhooksController < ApplicationController
   def check_for_event_type
     return if @stripe_event.respond_to?(:type)
 
-    msg = "undefined method `type' for #{ @stripe_event.inspect }"
+    msg = "undefined method `type' for #{@stripe_event.inspect}"
     raise MissingTypeStripeWebhookError, msg
   end
 

@@ -413,7 +413,7 @@ Layout/SpaceInsideReferenceBrackets:
   Enabled: true
 
 Layout/SpaceInsideStringInterpolation:
-  Enabled: false
+  Enabled: true
 
 Layout/TrailingEmptyLines:
   Enabled: true

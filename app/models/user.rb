@@ -276,7 +276,7 @@ class User < ApplicationRecord
       end
 
       if user.has_this_password?(params[:password]) && user.closed?
-        logger.info "Closed user attempted login: #{ params[:email] }"
+        logger.info "Closed user attempted login: #{params[:email]}"
         user.errors.add(:base, _('This account has been closed.'))
       end
     else
@@ -409,7 +409,7 @@ class User < ApplicationRecord
   def get_undescribed_requests
     info_requests.
       where(awaiting_description: true).
-      where("#{ InfoRequest.last_event_time_clause } < ?", 1.day.ago)
+      where("#{InfoRequest.last_event_time_clause} < ?", 1.day.ago)
   end
 
   # Does the user magically gain powers as if they owned every request?

@@ -331,7 +331,7 @@ RSpec.describe ReportsController do
         get :new, params: { request_url_title: info_request.url_title }
 
         expect(assigns(:title)).
-          to eq("Report request: #{ info_request.title }")
+          to eq("Report request: #{info_request.title}")
       end
 
       it "should show the form" do
@@ -408,7 +408,7 @@ RSpec.describe ReportsController do
         }
 
         expect(assigns(:title)).
-          to eq("Report annotation on request: #{ info_request.title }")
+          to eq("Report annotation on request: #{info_request.title}")
       end
 
       it "returns a 404 if the comment does not belong to the request" do

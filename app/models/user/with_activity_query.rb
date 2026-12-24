@@ -49,8 +49,8 @@ class User
       between_filter =
         if between
           %Q(AND ("info_request_events"."created_at"
-             BETWEEN '#{ between.first }'
-             AND '#{ between.last }'))
+             BETWEEN '#{between.first}'
+             AND '#{between.last}'))
         end
 
       <<-EOF.strip_heredoc.squish
@@ -63,7 +63,7 @@ class User
         WHERE "info_requests"."user_id" IS NOT NULL
         AND "info_request_events"."event_type"
         IN ('comment','set_embargo','sent', 'followup_sent', 'status_update')
-        #{ between_filter }
+        #{between_filter}
         GROUP BY "info_requests"."user_id"
       ) "info_request_events" ON "info_request_events"."user_id" = "users"."id"
       EOF

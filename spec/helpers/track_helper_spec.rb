@@ -20,7 +20,7 @@ RSpec.describe TrackHelper do
 
       it 'creates an unsubscribe notice' do
         expected = "You are no longer following " \
-                   "'#{ user_link(track_thing.tracked_user) }', a person."
+                   "'#{user_link(track_thing.tracked_user)}', a person."
         expect(unsubscribe_notice(track_thing)).to eq(expected)
       end
     end
@@ -30,7 +30,7 @@ RSpec.describe TrackHelper do
 
       it 'creates an unsubscribe notice' do
         expected = "You are no longer following " \
-                   "'#{ public_body_link(track_thing.public_body) }', a " \
+                   "'#{public_body_link(track_thing.public_body)}', a " \
                    "public authority."
         expect(unsubscribe_notice(track_thing)).to eq(expected)
       end
@@ -61,7 +61,7 @@ RSpec.describe TrackHelper do
 
       it 'creates an unsubscribe notice' do
         expected = "You are no longer following " \
-                   "'#{ request_link(track_thing.info_request) }', a request."
+                   "'#{request_link(track_thing.info_request)}', a request."
         expect(unsubscribe_notice(track_thing)).to eq(expected)
       end
     end

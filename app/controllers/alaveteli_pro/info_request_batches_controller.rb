@@ -79,7 +79,7 @@ class AlaveteliPro::InfoRequestBatchesController < AlaveteliPro::BaseController
   end
 
   def handle_rate_monitor_limit_hit(user_id)
-    msg = "Batch rate limit hit by User: #{ user_id }"
+    msg = "Batch rate limit hit by User: #{user_id}"
     logger.warn(msg)
 
     if send_exception_notifications?

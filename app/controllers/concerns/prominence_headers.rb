@@ -18,7 +18,7 @@ module ProminenceHeaders
   def set_prominence_headers
     return unless with_prominence
 
-    send("set_#{ with_prominence.prominence }_headers")
+    send("set_#{with_prominence.prominence}_headers")
   end
 
   def set_normal_headers

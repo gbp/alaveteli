@@ -9,7 +9,7 @@ module InfoRequestHelper
     else
       status = info_request.calculate_status
     end
-    method = "status_text_#{ status }"
+    method = "status_text_#{status}"
     if respond_to?(method, true)
       send(method, info_request, opts)
     else
@@ -277,7 +277,7 @@ module InfoRequestHelper
                                                      'content_type',
                                                      img_filename))
     image = if File.exist?(full_filename)
-      "content_type/#{ img_filename }"
+      "content_type/#{img_filename}"
     else
       "content_type/icon_unknown.png"
     end

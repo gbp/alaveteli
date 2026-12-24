@@ -5,7 +5,7 @@ RSpec.describe UserProfile::AboutMeController do
     it 'sets the title' do
       get :edit
       expect(assigns[:title]).
-        to eq("Change the text about you on your profile at #{ site_name }")
+        to eq("Change the text about you on your profile at #{site_name}")
     end
 
     context 'without a logged in user' do
@@ -43,7 +43,7 @@ RSpec.describe UserProfile::AboutMeController do
     it 'sets the title' do
       put :update, params: { user: { about_me: 'My bio' } }
       expect(assigns[:title]).
-        to eq("Change the text about you on your profile at #{ site_name }")
+        to eq("Change the text about you on your profile at #{site_name}")
     end
 
     context 'without a logged in user' do
@@ -281,7 +281,7 @@ RSpec.describe UserProfile::AboutMeController do
             }
         mail = ActionMailer::Base.deliveries.first
         expect(mail.subject).
-          to match(/Spam about me text from user #{ user.id }/)
+          to match(/Spam about me text from user #{user.id}/)
       end
 
       it 'sets an error message' do

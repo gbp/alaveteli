@@ -87,7 +87,7 @@ class ChangeEmailValidator
     when :old_email then _("Old email doesn't look like a valid address")
     when :new_email then _("New email doesn't look like a valid address")
     else
-      raise "Unsupported email type #{ email }"
+      raise "Unsupported email type #{email}"
     end
   end
 

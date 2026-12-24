@@ -23,7 +23,7 @@ class ServicesController < ApplicationController
           set_session_locale(request.env['HTTP_ACCEPT_LANGUAGE'])
 
         if user_site
-          country_link = %Q(<a href="#{ user_site[:url] }">#{ user_site[:name] }</a>)
+          country_link = %Q(<a href="#{user_site[:url]}">#{user_site[:name]}</a>)
 
           text = if WorldFOIWebsites.can_ask_the_eu?(user_site[:country_iso_code])
             user_site_and_eu_site_msg(user_site[:country_name], country_link)

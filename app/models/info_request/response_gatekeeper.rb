@@ -10,7 +10,7 @@ class InfoRequest
       SPECIALIZED_CLASSES.fetch(name).new(info_request)
     rescue KeyError
       raise UnknownResponseGatekeeperError,
-            "Unknown allow_new_responses_from '#{ name }'"
+            "Unknown allow_new_responses_from '#{name}'"
     end
   end
 end

@@ -19,7 +19,7 @@ class User
 
       transaction_associations.each do |assoc|
         unless user.respond_to?(assoc)
-          raise NoMethodError, "#{ user } does not respond to `#{ assoc }'"
+          raise NoMethodError, "#{user} does not respond to `#{assoc}'"
         end
       end
     end
@@ -42,7 +42,7 @@ class User
       when Range
         range_total_count(filter)
       else
-        raise ArgumentError, "Invalid argument `#{ filter }'"
+        raise ArgumentError, "Invalid argument `#{filter}'"
       end
     end
 
@@ -112,7 +112,7 @@ class User
         qend = end_of_last.end_of_quarter
         qstart..qend
       else
-        raise ArgumentError, "Invalid range `:#{ symbol }'"
+        raise ArgumentError, "Invalid range `:#{symbol}'"
       end
     end
 

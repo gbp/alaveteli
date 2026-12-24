@@ -124,7 +124,7 @@ class AdminRequestController < AdminController
     @info_request.destroy
 
     email = user.try(:email) ? user.email : 'This request is external so has no associated user'
-    flash[:notice] = "Request #{ url_title } has been completely destroyed. Email of user who made request: #{ email }"
+    flash[:notice] = "Request #{url_title} has been completely destroyed. Email of user who made request: #{email}"
     redirect_to admin_requests_url
   end
 
@@ -149,7 +149,7 @@ class AdminRequestController < AdminController
       if @info_request.move_to_public_body(destination_body, editor: editor)
         flash[:notice] = "Request has been moved to new body"
       else
-        flash[:error] = "Couldn't find public body '#{ params[:public_body_url_name] }'"
+        flash[:error] = "Couldn't find public body '#{params[:public_body_url_name]}'"
       end
 
     else

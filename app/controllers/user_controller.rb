@@ -51,7 +51,7 @@ class UserController < ApplicationController
 
       if params[:user_query]
         private_requests = private_requests.
-          where("info_requests.title ILIKE :q", q: "%#{ params[:user_query] }%")
+          where("info_requests.title ILIKE :q", q: "%#{params[:user_query]}%")
       end
 
       unless params[:request_latest_status].blank?
@@ -525,8 +525,8 @@ class UserController < ApplicationController
 
   def handle_rate_limited_signup(user_ip, email_address)
     if send_exception_notifications?
-      msg = "Rate limited signup from #{ user_ip } email: " \
-            " #{ email_address }"
+      msg = "Rate limited signup from #{user_ip} email: " \
+            " #{email_address}"
       e = Exception.new(msg)
       ExceptionNotifier.notify_exception(e, env: request.env)
     end

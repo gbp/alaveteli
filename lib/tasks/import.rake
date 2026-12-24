@@ -53,7 +53,7 @@ namespace :import do
     # Now it's (probably) safe to try to import:
     tag = ''
     tag_behaviour = 'replace'
-    editor = "#{ ENV['USER'] } (Unix user)"
+    editor = "#{ENV['USER']} (Unix user)"
     locales = AlaveteliLocalization.available_locales
 
     import_args = [tmp_csv.path, tag, tag_behaviour, dryrun, editor, locales]

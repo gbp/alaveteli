@@ -83,7 +83,7 @@ RSpec.describe TrackThing, "generating track queries" do
       info_request = FactoryBot.create(:info_request)
       track_thing = TrackThing.create_track_for_request(info_request)
       expect(track_thing.track_query).
-        to eq("request:#{ info_request.url_title }")
+        to eq("request:#{info_request.url_title}")
     end
   end
 
@@ -109,21 +109,21 @@ RSpec.describe TrackThing, "generating track queries" do
     it "matches requests to the authority" do
       track_thing = TrackThing.create_track_for_public_body(public_body)
       expect(track_thing.track_query).
-        to eq("requested_from:#{ public_body.url_name }")
+        to eq("requested_from:#{public_body.url_name}")
     end
 
     it "appends a known event type" do
       track_thing =
         TrackThing.create_track_for_public_body(public_body, 'response')
       expect(track_thing.track_query).
-        to eq("requested_from:#{ public_body.url_name } variety:response")
+        to eq("requested_from:#{public_body.url_name} variety:response")
     end
 
     it "ignores an unknown event type" do
       track_thing =
         TrackThing.create_track_for_public_body(public_body, 'nonsense')
       expect(track_thing.track_query).
-        to eq("requested_from:#{ public_body.url_name }")
+        to eq("requested_from:#{public_body.url_name}")
     end
   end
 
@@ -134,8 +134,8 @@ RSpec.describe TrackThing, "generating track queries" do
       user = FactoryBot.create(:user)
       track_thing = TrackThing.create_track_for_user(user)
       expect(track_thing.track_query).
-        to eq("requested_by:#{ user.url_name }" \
-              " OR commented_by: #{ user.url_name }")
+        to eq("requested_by:#{user.url_name}" \
+              " OR commented_by: #{user.url_name}")
     end
   end
 

@@ -24,8 +24,8 @@ RSpec.describe MailHandler::ReplyHandler do
 
     let(:both_mail) do
       Mail.from_source(<<~EOF)
-      To: #{ normal_contact_email }
-      Cc: #{ pro_contact_email }
+      To: #{normal_contact_email}
+      Cc: #{pro_contact_email}
       From: bob@example.com
       Subject: Sending to both
 

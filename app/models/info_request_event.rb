@@ -196,7 +196,7 @@ class InfoRequestEvent < ApplicationRecord
   end
 
   def incoming_message_selective_columns(fields)
-    message = IncomingMessage.select("#{ fields }, incoming_messages.info_request_id").
+    message = IncomingMessage.select("#{fields}, incoming_messages.info_request_id").
       joins('INNER JOIN info_request_events ON incoming_messages.id = incoming_message_id').
       where('info_request_events.id = ?', id)
 

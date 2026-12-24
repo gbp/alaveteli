@@ -44,6 +44,6 @@ class FixBrokenMigrationTimestamps < ActiveRecord::Migration[4.2]
   private
 
   def migration_exist?(migration_file)
-    File.exist?(Rails.root + "db/migrate/#{ migration_file }")
+    File.exist?(Rails.root + "db/migrate/#{migration_file}")
   end
 end

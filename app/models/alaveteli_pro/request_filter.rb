@@ -39,7 +39,7 @@ module AlaveteliPro
             .where("title ILIKE :q
                    OR body ILIKE :q
                    OR public_body_names ILIKE :q",
-                   q: "%#{ search }%")
+                   q: "%#{search}%")
               .references(:request_summary_categories)
       request_summaries = filter_results(request_summaries)
       request_summaries.

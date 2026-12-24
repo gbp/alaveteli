@@ -2173,7 +2173,7 @@ RSpec.describe InfoRequest do
     let(:info_request) { FactoryBot.create(:info_request) }
 
     context 'email with an intact id and broken idhash' do
-      let(:email) { "request-#{ info_request.id }-asdfg@example.com" }
+      let(:email) { "request-#{info_request.id}-asdfg@example.com" }
 
       let(:guess) do
         Guess.new(
@@ -2189,7 +2189,7 @@ RSpec.describe InfoRequest do
 
     context 'email with a malformed id and an intact idhash' do
       let(:email) do
-        "request-#{ info_request.id }ab-#{ info_request.idhash }@example.com"
+        "request-#{info_request.id}ab-#{info_request.idhash}@example.com"
       end
 
       let(:guess) do
@@ -2206,7 +2206,7 @@ RSpec.describe InfoRequest do
 
     context 'email with a broken id and an intact idhash' do
       let(:email) do
-        "request-a12x3b-#{ info_request.idhash }@example.com"
+        "request-a12x3b-#{info_request.idhash}@example.com"
       end
 
       let(:guess) do
@@ -2222,7 +2222,7 @@ RSpec.describe InfoRequest do
     end
 
     context 'upper case email with a broken id and otherwise intact idhash' do
-      let(:email) { "REQUEST-123a-#{ info_request.idhash.upcase }@example.com" }
+      let(:email) { "REQUEST-123a-#{info_request.idhash.upcase}@example.com" }
 
       let(:guess) do
         Guess.new(
@@ -2238,7 +2238,7 @@ RSpec.describe InfoRequest do
 
     context 'correct id and idhash with no punctuation' do
       let(:email) do
-        "request#{ info_request.id }#{ info_request.idhash }@example.com"
+        "request#{info_request.id}#{info_request.idhash}@example.com"
       end
 
       let(:guess) do
@@ -2255,7 +2255,7 @@ RSpec.describe InfoRequest do
 
     context 'correct id and idhash with missing separator' do
       let(:email) do
-        "request-#{ info_request.id }#{ info_request.idhash }@example.com"
+        "request-#{info_request.id}#{info_request.idhash}@example.com"
       end
 
       let(:guess) do
@@ -2271,7 +2271,7 @@ RSpec.describe InfoRequest do
     end
 
     context 'email with a broken id and an intact idhash but missing punctuation' do
-      let(:email) { "request123ab#{ info_request.idhash }@example.com" }
+      let(:email) { "request123ab#{info_request.idhash}@example.com" }
 
       let(:guess) do
         Guess.new(
@@ -2286,7 +2286,7 @@ RSpec.describe InfoRequest do
     end
 
     context 'email with an intact id and a broken idhash but missing punctuation' do
-      let(:email) { "request#{ info_request.id }abcdefgh@example.com" }
+      let(:email) { "request#{info_request.id}abcdefgh@example.com" }
 
       let(:guess) do
         Guess.new(
@@ -2318,7 +2318,7 @@ RSpec.describe InfoRequest do
     end
 
     context 'email with a broken id and an intact idhash but broken format' do
-      let(:email) { "request=123ab#{ info_request.idhash }@example.com" }
+      let(:email) { "request=123ab#{info_request.idhash}@example.com" }
 
       let(:guess) do
         Guess.new(
@@ -2336,7 +2336,7 @@ RSpec.describe InfoRequest do
       let(:email) do
         invalid_id = described_class.maximum(:id) + 10
         invalid_idhash = 'x'
-        "request-#{ invalid_id }-#{ invalid_idhash }@example.com"
+        "request-#{invalid_id}-#{invalid_idhash}@example.com"
       end
 
       it { is_expected.to be_empty }
@@ -2347,7 +2347,7 @@ RSpec.describe InfoRequest do
       let(:info_request_2) { FactoryBot.create(:info_request) }
 
       let(:email) do
-        "request-#{ info_request_1.id }-#{ info_request_2.idhash }@example.com"
+        "request-#{info_request_1.id}-#{info_request_2.idhash}@example.com"
       end
 
       let(:guess_1) do
@@ -2372,8 +2372,8 @@ RSpec.describe InfoRequest do
     end
 
     context 'when passed multiple emails matching a single request' do
-      let(:email_1) { "request-123ab-#{ info_request.idhash }@example.com" }
-      let(:email_2) { "request-#{ info_request.id }-asdfg@example.com" }
+      let(:email_1) { "request-123ab-#{info_request.idhash}@example.com" }
+      let(:email_2) { "request-#{info_request.id}-asdfg@example.com" }
       let(:email) { [email_1, email_2] }
 
       let(:guess) do
@@ -2393,11 +2393,11 @@ RSpec.describe InfoRequest do
       let(:info_request_2) { FactoryBot.create(:info_request) }
 
       let(:email_1) do
-        "request-#{ info_request_1.id }-#{ info_request_2.idhash }@example.com"
+        "request-#{info_request_1.id}-#{info_request_2.idhash}@example.com"
       end
 
       let(:email_2) do
-        "request-#{ info_request_2.id }-#{ info_request_1.idhash }@example.com"
+        "request-#{info_request_2.id}-#{info_request_1.idhash}@example.com"
       end
 
       let(:email) { [email_1, email_2] }
@@ -3246,8 +3246,8 @@ RSpec.describe InfoRequest do
     end
 
     it 'replaces text with masks belonging to the info request' do
-      data = "He emailed #{ @request.incoming_email }"
-      expected = "He emailed [FOI ##{ @request.id } email]"
+      data = "He emailed #{@request.incoming_email}"
+      expected = "He emailed [FOI ##{@request.id} email]"
       result = @request.apply_masks(data)
       expect(result).to eq(expected)
     end

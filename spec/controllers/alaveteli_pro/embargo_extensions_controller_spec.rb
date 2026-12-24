@@ -35,7 +35,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
           expected_date = embargo_expiry + AlaveteliPro::Embargo::THREE_MONTHS
           expect(flash[:notice]).
             to eq "Your request will now be private until " \
-                  "#{ expected_date.strftime('%d %B %Y') }."
+                  "#{expected_date.strftime('%d %B %Y')}."
         end
 
         it 'redirects to the request show page' do
@@ -66,7 +66,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
           expected_date = embargo_expiry + AlaveteliPro::Embargo::THREE_MONTHS
           expect(flash[:notice]).
             to eq "Your request will now be private until " \
-                  "#{ expected_date.strftime('%d %B %Y') }."
+                  "#{expected_date.strftime('%d %B %Y')}."
         end
 
         it 'redirects to the request show page' do
@@ -222,7 +222,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
           six_months_from_now = AlaveteliPro::Embargo.six_months_from_now
           expiry_date = six_months_from_now.strftime('%d %B %Y')
           expected_message = "Your requests will now be private " \
-                             "until #{ expiry_date }."
+                             "until #{expiry_date}."
           expect(flash[:notice]).to eq expected_message
         end
       end
@@ -255,7 +255,7 @@ RSpec.describe AlaveteliPro::EmbargoExtensionsController do
           six_months_from_now = AlaveteliPro::Embargo.six_months_from_now
           expiry_date = six_months_from_now.strftime('%d %B %Y')
           expected_message = "Your requests will now be private " \
-                             "until #{ expiry_date }."
+                             "until #{expiry_date}."
           expect(flash[:notice]).to eq expected_message
         end
       end

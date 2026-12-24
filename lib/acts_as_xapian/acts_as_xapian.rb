@@ -570,8 +570,8 @@ module ActsAsXapian
       end
 
       if opts[:regex]
-        stems.map! { |w| /\b(#{ correctly_encode(w) })\w*\b/iu }
-        words.map! { |w| /\b(#{ correctly_encode(w) })\b/iu }
+        stems.map! { |w| /\b(#{correctly_encode(w)})\w*\b/iu }
+        words.map! { |w| /\b(#{correctly_encode(w)})\b/iu }
       end
 
       (stems + words).map! do |term|
@@ -673,9 +673,9 @@ module ActsAsXapian
     end
 
     def job_info
-      msg = "FAILED ActsAsXapian.update_index job #{ job_id } #{ error.class }"
-      msg += " model #{ job_model }" if job_model
-      msg += " id #{ job_model_id }" if job_model_id
+      msg = "FAILED ActsAsXapian.update_index job #{job_id} #{error.class}"
+      msg += " model #{job_model}" if job_model
+      msg += " id #{job_model_id}" if job_model_id
       msg += '.'
       msg
     end
@@ -710,7 +710,7 @@ module ActsAsXapian
     end
 
     def error_message
-      "#{ error.class }: #{ error.message }."
+      "#{error.class}: #{error.message}."
     end
 
     def retry_message

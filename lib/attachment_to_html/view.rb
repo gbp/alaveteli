@@ -1,7 +1,7 @@
 module AttachmentToHTML
   class View < ERB
     def self.template
-      @template || "#{ File.dirname(__FILE__) }/template.html.erb"
+      @template || "#{File.dirname(__FILE__)}/template.html.erb"
     end
 
     class << self
@@ -30,7 +30,7 @@ module AttachmentToHTML
     private
 
     def inject_content(area, &block)
-      instance_variable_set("@#{ area }".to_sym, block.call)
+      instance_variable_set("@#{area}".to_sym, block.call)
       self.class.send(:attr_accessor, area)
     end
   end

@@ -8,7 +8,7 @@ module Admin::ProminenceHelper
 
   def prominence_icon(prominenceable)
     prominence = prominenceable.try(:prominence) || prominenceable
-    tag.i class: "icon-prominence--#{ prominence }", title: prominence
+    tag.i class: "icon-prominence--#{prominence}", title: prominence
   end
 
   def highlight_prominence(prominenceable)

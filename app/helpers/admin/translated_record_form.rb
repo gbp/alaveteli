@@ -95,7 +95,7 @@ class Admin::TranslatedRecordForm < ActionView::Helpers::FormBuilder
       ul = @template.tag.ul do
         errors.each do |error|
           content = @template.tag.li do
-            "#{ error.attribute } #{ error.message }".html_safe
+            "#{error.attribute} #{error.message}".html_safe
           end
 
           @template.concat(content)

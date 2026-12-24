@@ -186,7 +186,7 @@ namespace :stats do
         count ? count : 0
       end
 
-      row = [%Q("#{ body.name }")] + stats
+      row = [%Q("#{body.name}")] + stats
       puts row.join(",")
     end
   end
@@ -214,7 +214,7 @@ namespace :stats do
         count ? count : 0
       end
 
-      row = [%Q("#{ body.name }")] + stats
+      row = [%Q("#{body.name}")] + stats
       puts row.join(",")
     end
   end

@@ -29,7 +29,7 @@ RSpec.describe PublicBodyHelper do
     it 'links to the request page if the body has no contact email' do
       @body.request_email = ''
       msg = <<-EOF.strip_heredoc.squish
-      <a class="link_button_green" href="/new/#{ @body.url_name }">Make a
+      <a class="link_button_green" href="/new/#{@body.url_name}">Make a
       request to this authority</a>
       EOF
       expect(public_body_not_requestable_reasons(@body)).to include(msg)

@@ -13,7 +13,7 @@ RSpec.describe AlaveteliRateLimiter::Backends::PStoreDatabase do
     end
 
     it 'initializes a PStore at the given path' do
-      path = "#{ Rails.root }/tmp/custom_database.pstore"
+      path = "#{Rails.root}/tmp/custom_database.pstore"
       subject = described_class.new(path: path)
       expect(subject.pstore.path).to eq(path)
     end
@@ -88,7 +88,7 @@ RSpec.describe AlaveteliRateLimiter::Backends::PStoreDatabase do
 
     it 'is not equal if the pstore paths are different' do
       subject = described_class.new(path: test_path)
-      path = "#{ Rails.root }/tmp/custom_database.pstore"
+      path = "#{Rails.root}/tmp/custom_database.pstore"
       expect(subject).not_to eq(described_class.new(path: path))
     end
   end

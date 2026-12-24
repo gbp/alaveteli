@@ -64,7 +64,7 @@ class PublicBodyController < ApplicationController
       begin
         @request_results = perform_request_search(query, sortby)
         if @page > 1
-          @page_desc = " (page #{ @page })"
+          @page_desc = " (page #{@page})"
         else
           @page_desc = ""
         end

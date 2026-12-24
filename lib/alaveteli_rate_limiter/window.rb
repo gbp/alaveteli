@@ -60,7 +60,7 @@ module AlaveteliRateLimiter
     private
 
     def validate_unit(unit)
-      msg = "Invalid unit :#{ unit } - must be one of #{ VALID_UNITS }"
+      msg = "Invalid unit :#{unit} - must be one of #{VALID_UNITS}"
       raise ArgumentError, msg unless VALID_UNITS.include?(unit)
 
       unit

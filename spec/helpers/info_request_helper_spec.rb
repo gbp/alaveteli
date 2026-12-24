@@ -41,7 +41,7 @@ RSpec.describe InfoRequestHelper do
       it 'returns a description' do
         travel_to(Time.zone.parse('2014-12-31'))
 
-        body_link = %Q(<a href="/body/#{ body.url_name }">#{ body.name }</a>)
+        body_link = %Q(<a href="/body/#{body.url_name}">#{body.name}</a>)
 
         allow(info_request).
           to receive(:calculate_status).
@@ -55,8 +55,8 @@ RSpec.describe InfoRequestHelper do
                         'December 31, 2014</time>'
 
         expected = "Currently <strong>waiting for a response</strong> from " \
-                   "#{ body_link }, they should respond promptly and " \
-                   "normally no later than <strong>#{ response_date }" \
+                   "#{body_link}, they should respond promptly and " \
+                   "normally no later than <strong>#{response_date}" \
                    "</strong> (<a href=\"/help/requesting#" \
                    "quickly_response\">details</a>)."
 
@@ -82,7 +82,7 @@ RSpec.describe InfoRequestHelper do
 
     context 'waiting_response_overdue' do
       let(:body_link) do
-        %Q(<a href="/body/#{ body.url_name }">#{ body.name }</a>)
+        %Q(<a href="/body/#{body.url_name}">#{body.name}</a>)
       end
 
       it 'returns a description' do
@@ -100,9 +100,9 @@ RSpec.describe InfoRequestHelper do
                         'December 31, 2014</time>'
 
         expected = "Response to this request is <strong>delayed</strong>. " \
-                   "By law, #{ body_link } should normally have responded " \
+                   "By law, #{body_link} should normally have responded " \
                    "<strong>promptly</strong> and by <strong>" \
-                   "#{ response_date }</strong> " \
+                   "#{response_date}</strong> " \
                    "(<a href=\"/help/requesting#quickly_response\">details</a>)"
 
         expect(status_text(info_request)).to eq(expected)
@@ -127,8 +127,8 @@ RSpec.describe InfoRequestHelper do
 
           expected = "Response to this request is <strong>delayed</strong>. " \
                      "Although not legally required to do so, we would have " \
-                     "expected #{ body_link } to have responded by " \
-                     "<strong>#{ response_date }</strong> " \
+                     "expected #{body_link} to have responded by " \
+                     "<strong>#{response_date}</strong> " \
                      "(<a href=\"/help/requesting#authorities\">" \
                      "details</a>)"
 
@@ -141,7 +141,7 @@ RSpec.describe InfoRequestHelper do
 
     context 'waiting_response_very_overdue' do
       let(:body_link) do
-        %Q(<a href="/body/#{ body.url_name }">#{ body.name }</a>)
+        %Q(<a href="/body/#{body.url_name}">#{body.name}</a>)
       end
 
       it 'returns a description for an internal request' do
@@ -163,7 +163,7 @@ RSpec.describe InfoRequestHelper do
         )
         expected = "Response to this request is <strong>long overdue" \
                    "</strong>. By law, under all circumstances, " \
-                   "#{ body_link } should have responded by now " \
+                   "#{body_link} should have responded by now " \
                    "(<a href=\"/help/requesting#quickly_response\">details" \
                    "</a>). You can <strong>complain</strong> by " \
                    "<a href=\"#{path}\">requesting an internal review</a>."
@@ -196,7 +196,7 @@ RSpec.describe InfoRequestHelper do
           expected = "Response to this request is <strong>long overdue" \
                      "</strong>. " \
                      "Although not legally required to do so, we would have " \
-                     "expected #{ body_link } to have responded by now " \
+                     "expected #{body_link} to have responded by now " \
                      "(<a href=\"/help/requesting#authorities\">details" \
                      "</a>). You can <strong>complain</strong> by " \
                      "<a href=\"#{path}\">requesting an internal review</a>."
@@ -210,7 +210,7 @@ RSpec.describe InfoRequestHelper do
       it 'does not add a followup link for external requests' do
         travel_to(Time.zone.parse('2014-12-31'))
 
-        body_link = %Q(<a href="/body/#{ body.url_name }">#{ body.name }</a>)
+        body_link = %Q(<a href="/body/#{body.url_name}">#{body.name}</a>)
 
         allow(info_request).
           to receive(:calculate_status).
@@ -228,7 +228,7 @@ RSpec.describe InfoRequestHelper do
 
         expected = "Response to this request is <strong>long overdue" \
                    "</strong>. By law, under all circumstances, " \
-                   "#{ body_link } should have responded by now " \
+                   "#{body_link} should have responded by now " \
                    "(<a href=\"/help/requesting#quickly_response\">details" \
                    "</a>)."
 
@@ -240,11 +240,11 @@ RSpec.describe InfoRequestHelper do
 
     context 'not_held' do
       it 'returns a description' do
-        body_link = %Q(<a href="/body/#{ body.url_name }">#{ body.name }</a>)
+        body_link = %Q(<a href="/body/#{body.url_name}">#{body.name}</a>)
 
         allow(info_request).to receive(:calculate_status).and_return("not_held")
 
-        expected = "#{ body_link } <strong>did not have</strong> the " \
+        expected = "#{body_link} <strong>did not have</strong> the " \
                    "information requested."
 
         expect(status_text(info_request)).to eq(expected)
@@ -253,11 +253,11 @@ RSpec.describe InfoRequestHelper do
 
     context 'rejected' do
       it 'returns a description' do
-        body_link = %Q(<a href="/body/#{ body.url_name }">#{ body.name }</a>)
+        body_link = %Q(<a href="/body/#{body.url_name}">#{body.name}</a>)
 
         allow(info_request).to receive(:calculate_status).and_return("rejected")
 
-        expected = "The request was <strong>refused</strong> by #{ body_link }."
+        expected = "The request was <strong>refused</strong> by #{body_link}."
 
         expect(status_text(info_request)).to eq(expected)
       end
@@ -296,7 +296,7 @@ RSpec.describe InfoRequestHelper do
           and_return(nil)
 
         path = new_request_followup_path(info_request.url_title)
-        expected = "#{ body.name } is <strong>waiting for your clarification" \
+        expected = "#{body.name} is <strong>waiting for your clarification" \
                    "</strong>. Please <a href=\"#{path}\">send a follow up " \
                    "message</a>."
 
@@ -313,8 +313,8 @@ RSpec.describe InfoRequestHelper do
                        'sign in</a>'
 
         expected = "The request is <strong>waiting for clarification" \
-                   "</strong>. If you are #{ user_link }, please " \
-                   "#{ sign_in_link } to send a follow up message."
+                   "</strong>. If you are #{user_link}, please " \
+                   "#{sign_in_link} to send a follow up message."
 
         actual = status_text(info_request,
                              is_owning_user: false,
@@ -360,7 +360,7 @@ RSpec.describe InfoRequestHelper do
           to receive(:calculate_status).
           and_return("internal_review")
         expected = "Waiting for an <strong>internal review</strong> by " \
-                   "<a href=\"/body/#{ body.url_name }\">#{ body.name }</a> " \
+                   "<a href=\"/body/#{body.url_name}\">#{body.name}</a> " \
                    "of their handling of this request."
         expect(status_text(info_request)).to eq(expected)
       end

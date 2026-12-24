@@ -109,7 +109,7 @@ Rails.application.configure do
 
   exception_notifier_prefix = '[ERROR] '
   unless AlaveteliConfiguration.domain.blank?
-    exception_notifier_prefix << "[#{ AlaveteliConfiguration.domain }] "
+    exception_notifier_prefix << "[#{AlaveteliConfiguration.domain}] "
   end
 
   notify_exceptions =

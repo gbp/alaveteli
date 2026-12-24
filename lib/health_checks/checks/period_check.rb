@@ -12,11 +12,11 @@ module HealthChecks
       end
 
       def failure_message
-        "#{ super }: #{ subject.call }"
+        "#{super}: #{subject.call}"
       end
 
       def success_message
-        "#{ super }: #{ subject.call }"
+        "#{super}: #{subject.call}"
       end
 
       def ok?

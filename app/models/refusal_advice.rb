@@ -82,7 +82,7 @@ class RefusalAdvice
 
   def build_from_data(key)
     Array(data.dig(legislation.to_sym, key)).map do |value|
-      "#{ self.class }::#{ key.to_s.classify }".constantize.new(value)
+      "#{self.class}::#{key.to_s.classify}".constantize.new(value)
     end
   end
 

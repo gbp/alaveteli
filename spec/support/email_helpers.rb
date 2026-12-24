@@ -45,7 +45,7 @@ def load_mail_server_logs(log)
   when :postfix
     MailServerLog.load_postfix_log_data(io_stream, batch)
   else
-    raise "Unexpected MTA type: #{ mta_log_type }"
+    raise "Unexpected MTA type: #{mta_log_type}"
   end
 end
 

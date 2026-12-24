@@ -192,7 +192,7 @@ class RequestController < ApplicationController
 
     # Maybe we lost the address while they're writing it
     unless @info_request.public_body.is_requestable?
-      render action: "new_#{ @info_request.public_body.not_requestable_reason }"
+      render action: "new_#{@info_request.public_body.not_requestable_reason}"
       return
     end
 
@@ -314,7 +314,7 @@ class RequestController < ApplicationController
     @query = ''
 
     if params.key?(:requested_from)
-      @query << "requested_from:#{ params[:requested_from] } "
+      @query << "requested_from:#{params[:requested_from]} "
     end
 
     @query << params[:q].to_s
@@ -638,7 +638,7 @@ class RequestController < ApplicationController
   # Sends an exception and blocks the comment depending on configuration.
   def handle_spam_subject(user)
     if send_exception_notifications?
-      e = Exception.new("Spam request from user #{ user.id }")
+      e = Exception.new("Spam request from user #{user.id}")
       ExceptionNotifier.notify_exception(e, env: request.env)
     end
 

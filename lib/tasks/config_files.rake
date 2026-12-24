@@ -27,7 +27,7 @@ namespace :config_files do
   def default_replacements
     opts = {
       cpus: ENV.fetch('CPUS') { '1' },
-      mailto: ENV.fetch('MAILTO') { "#{ ENV['DEPLOY_USER'] }@localhost" },
+      mailto: ENV.fetch('MAILTO') { "#{ENV['DEPLOY_USER']}@localhost" },
       rails_env: ENV.fetch('RAILS_ENV') { 'development' },
       ruby_version: ENV.fetch('RUBY_VERSION') { '4.0.10' },
       site: ENV.fetch('SITE') { 'foi' },

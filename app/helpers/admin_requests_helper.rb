@@ -30,11 +30,11 @@ module AdminRequestsHelper
   # FIXME: Remove default arguments when Ruby 2.1 is the lowest supported Ruby
   def hidden_user_explanation(label: nil, state: nil, message: nil)
     unless InfoRequest::State.all.include?(state)
-      raise ArgumentError, "Invalid InfoRequest::State '#{ state }'"
+      raise ArgumentError, "Invalid InfoRequest::State '#{state}'"
     end
 
     content_tag :label, class: 'radio inline' do
-      id = "reason_#{ state }_#{ message }"
+      id = "reason_#{state}_#{message}"
       html_opts = { id: id, data: { message: message } }
       radio_button_tag('reason', state, false, html_opts) + label
     end

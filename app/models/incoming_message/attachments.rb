@@ -62,11 +62,11 @@ module IncomingMessage::Attachments
       if attachment.display_filename != display_filename &&
          attachment.old_display_filename != display_filename
         msg = 'please use same filename as original file has, display: '
-        msg += "'#{ attachment.display_filename }' "
+        msg += "'#{attachment.display_filename}' "
         msg += 'old_display: '
-        msg += "'#{ attachment.old_display_filename }' "
+        msg += "'#{attachment.old_display_filename}' "
         msg += 'original: '
-        msg += "'#{ display_filename }'"
+        msg += "'#{display_filename}'"
         raise ActiveRecord::RecordNotFound, msg
       end
 

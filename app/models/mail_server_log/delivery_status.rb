@@ -60,7 +60,7 @@ class MailServerLog::DeliveryStatus
 
   def inspect
     obj_id = format("0x00%x", (object_id << 1))
-    %Q(#<#{self.class}:#{obj_id} @status=:#{ status }>)
+    %Q(#<#{self.class}:#{obj_id} @status=:#{status}>)
   end
 
   private
@@ -71,7 +71,7 @@ class MailServerLog::DeliveryStatus
     if TranslatedConstants.humanized.keys.include?(status)
       status
     else
-      raise ArgumentError, "Invalid delivery status: #{ status }"
+      raise ArgumentError, "Invalid delivery status: #{status}"
     end
   end
 end

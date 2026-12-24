@@ -68,7 +68,7 @@ class UserProfile::AboutMeController < ApplicationController
 
   def handle_spam_about_me_text(user)
     if send_exception_notifications?
-      e = Exception.new("Spam about me text from user #{ user.id }")
+      e = Exception.new("Spam about me text from user #{user.id}")
       ExceptionNotifier.notify_exception(e, env: request.env)
     end
 

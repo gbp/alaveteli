@@ -16,7 +16,7 @@ class OutgoingMessage
 
       def letter(replacements = {})
         if replacements[:letter]
-          "\n\n#{ replacements[:letter] }"
+          "\n\n#{replacements[:letter]}"
         else
           msg = _("Please pass this on to the person who conducts Freedom " \
                    "of Information reviews.")
@@ -26,7 +26,7 @@ class OutgoingMessage
                    "'{{info_request_title}}'.",
                    replacements)
           msg += "\n\n\n\n"
-          msg += " [ #{ self.class.details_placeholder } ]"
+          msg += " [ #{self.class.details_placeholder} ]"
 
           unless replacements[:embargo]
             msg += "\n\n\n\n"

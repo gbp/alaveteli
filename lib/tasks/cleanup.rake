@@ -41,13 +41,13 @@ namespace :cleanup do
 
         case input
         when 'Y'
-          puts "Banning #{ user.id }\n\n"
+          puts "Banning #{user.id}\n\n"
           user.update!(ban_text: 'Banned for spamming')
         when 'n'
-          puts "Marking #{ user.id } as genuine\n\n"
+          puts "Marking #{user.id} as genuine\n\n"
           user.update!(confirmed_not_spam: true)
         when 's'
-          puts "Skipping #{ user.id }\n\n"
+          puts "Skipping #{user.id}\n\n"
         end
       end
     end

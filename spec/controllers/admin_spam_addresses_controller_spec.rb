@@ -38,7 +38,7 @@ RSpec.describe AdminSpamAddressesController do
     it 'notifies the admin the spam address has been created' do
       allow_any_instance_of(SpamAddress).to receive(:save).and_return(true)
       post :create, params: { spam_address: spam_params }
-      msg = "#{ spam_params[:email] } has been added to the spam addresses list"
+      msg = "#{spam_params[:email]} has been added to the spam addresses list"
       expect(flash[:notice]).to eq(msg)
     end
 
@@ -71,7 +71,7 @@ RSpec.describe AdminSpamAddressesController do
     end
 
     it 'tells the admin the spam address has been deleted' do
-      msg = "#{ @spam.email } has been removed from the spam addresses list"
+      msg = "#{@spam.email} has been removed from the spam addresses list"
       expect(flash[:notice]).to eq(msg)
     end
 

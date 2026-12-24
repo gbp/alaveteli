@@ -117,20 +117,20 @@ class UserSpamScorer
 
   # Class attribute accessors
   CLASS_ATTRIBUTES.each do |key|
-    define_singleton_method "#{ key }=" do |value|
-      instance_variable_set("@#{ key }", value)
+    define_singleton_method "#{key}=" do |value|
+      instance_variable_set("@#{key}", value)
     end
 
     define_singleton_method key do
-      value = instance_variable_get("@#{ key }") ||
-              const_get("DEFAULT_#{ key }".upcase)
-      instance_variable_set("@#{ key }", value)
+      value = instance_variable_get("@#{key}") ||
+              const_get("DEFAULT_#{key}".upcase)
+      instance_variable_set("@#{key}", value)
     end
   end
 
   def self.reset
     CLASS_ATTRIBUTES.each do |key|
-      instance_variable_set("@#{ key }", const_get("DEFAULT_#{ key }".upcase))
+      instance_variable_set("@#{key}", const_get("DEFAULT_#{key}".upcase))
     end
 
     old_methods = custom_scoring_methods.keys
@@ -153,7 +153,7 @@ class UserSpamScorer
 
   def initialize(opts = {})
     CLASS_ATTRIBUTES.each do |key|
-      instance_variable_set("@#{ key }", opts.fetch(key, self.class.send(key)))
+      instance_variable_set("@#{key}", opts.fetch(key, self.class.send(key)))
     end
 
     @score_mappings ||= []

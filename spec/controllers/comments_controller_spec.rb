@@ -419,7 +419,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
           preview: 0
         }
         mail = ActionMailer::Base.deliveries.first
-        expect(mail.subject).to match(/spam annotation from user #{ user.id }/)
+        expect(mail.subject).to match(/spam annotation from user #{user.id}/)
       end
 
       it 'shows an error message' do
@@ -487,7 +487,7 @@ RSpec.describe CommentsController, "when commenting on a request" do
           preview: 0
         }
         mail = ActionMailer::Base.deliveries.first
-        expect(mail.subject).to match(/spam annotation from user #{ user.id }/)
+        expect(mail.subject).to match(/spam annotation from user #{user.id}/)
       end
 
       it 'allows the comment' do

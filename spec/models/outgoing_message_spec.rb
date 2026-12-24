@@ -260,7 +260,7 @@ RSpec.describe OutgoingMessage do
       user = FactoryBot.create(:user, name: 'Spec User 862')
       request = FactoryBot.create(:info_request, user: user)
       message = FactoryBot.build(:initial_request, info_request: request)
-      expected = "Spec User 862 <request-#{ request.id }-#{ request.idhash }@localhost>"
+      expected = "Spec User 862 <request-#{request.id}-#{request.idhash}@localhost>"
       expect(message.from).to eq(expected)
     end
   end
@@ -797,8 +797,8 @@ RSpec.describe OutgoingMessage do
     end
 
     it 'replaces text with masks belonging to the info request' do
-      data = "He emailed #{ @message.info_request.incoming_email }"
-      expected = "He emailed [FOI ##{ @message.info_request.id } email]"
+      data = "He emailed #{@message.info_request.incoming_email}"
+      expected = "He emailed [FOI ##{@message.info_request.id} email]"
       result = @message.apply_masks(data, 'text/plain')
       expect(result).to eq(expected)
     end
@@ -1056,7 +1056,7 @@ RSpec.describe OutgoingMessage do
       it 'removes the enclosing angle brackets' do
         message = FactoryBot.create(:initial_request)
         smtp_id = message.info_request_events.first.params[:smtp_message_id]
-        old_format_smtp_id = "<#{ smtp_id }>"
+        old_format_smtp_id = "<#{smtp_id}>"
         message.
           info_request_events.
             first.
@@ -1165,9 +1165,9 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = 'ogm-14+537f69734b97c-1ebd@localhost'
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
-          2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
+          2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
+          2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
           EOF
 
           expect(message.mta_ids).to eq(['1ZsFHb-0004dK-SM'])
@@ -1181,9 +1181,9 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = 'ogm-14+537f69734b97c-1ebd@localhost'
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2026-02-04 09:28:16 [27817] 1vnK2E-00000002Cfc-2ahs => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
-          2026-02-04 09:28:16 [27814] 1vnK2E-00000002Cfc-2ahs <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2026-02-04 09:28:15 [27814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
+          2026-02-04 09:28:16 [27817] 1vnK2E-00000002Cfc-2ahs => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
+          2026-02-04 09:28:16 [27814] 1vnK2E-00000002Cfc-2ahs <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2026-02-04 09:28:15 [27814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
           EOF
 
           expect(message.mta_ids).to eq(['1vnK2E-00000002Cfc-2ahs'])
@@ -1197,9 +1197,9 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = 'ogm-14+537f69734b97c-1ebd@localhost'
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          Oct  30 19:24:16 host exim[7706]: 2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
-          Oct  30 19:24:16 host exim[7706]: 2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          Oct  30 19:24:15 host exim[7706]: 2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
+          Oct  30 19:24:16 host exim[7706]: 2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
+          Oct  30 19:24:16 host exim[7706]: 2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          Oct  30 19:24:15 host exim[7706]: 2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
           EOF
 
           expect(message.mta_ids).to eq(['1ZsFHb-0004dK-SM'])
@@ -1213,9 +1213,9 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = 'ogm-11+1111111111111-1111@localhost'
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
-          2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
+          2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
+          2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
           EOF
 
           expect(message.mta_ids).to be_empty
@@ -1231,9 +1231,9 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = 'ogm-14+537f69734b97c-1ebd@localhost'
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
-          2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
+          2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
+          2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
           EOF
 
           message.prepare_message_for_resend
@@ -1252,9 +1252,9 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = mail_message.message_id
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2015-10-30 19:24:16 [17817] 2ZsFHb-0004dK-SM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
-          2015-10-30 19:24:16 [17814] 2ZsFHb-0004dK-SM <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
+          2015-10-30 19:24:16 [17817] 2ZsFHb-0004dK-SM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
+          2015-10-30 19:24:16 [17814] 2ZsFHb-0004dK-SM <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
           EOF
 
           message.prepare_message_for_resend
@@ -1276,9 +1276,9 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = mail_message.message_id
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2015-10-30 19:24:16 [17817] 3ZsFHb-0004dK-SM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
-          2015-10-30 19:24:16 [17814] 3ZsFHb-0004dK-SM <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
+          2015-10-30 19:24:16 [17817] 3ZsFHb-0004dK-SM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
+          2015-10-30 19:24:16 [17814] 3ZsFHb-0004dK-SM <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
           EOF
 
           expect(message.mta_ids).
@@ -1293,9 +1293,9 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = 'ogm-14+537f69734b97c-1ebd@localhost'
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
-          2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
+          2015-10-30 19:24:16 [17817] 1ZsFHb-0004dK-SM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
+          2015-10-30 19:24:16 [17814] 1ZsFHb-0004dK-SM <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
           EOF
 
           # Resend the message without importing exim logs for it, simulating a
@@ -1329,9 +1329,9 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = mail_message.message_id
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2015-10-30 19:24:16 [17817] 3ZsFHb-0004dK-SM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
-          2015-10-30 19:24:16 [17814] 3ZsFHb-0004dK-SM <= #{ request_email } U=alaveteli P=local S=2252 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
+          2015-10-30 19:24:16 [17817] 3ZsFHb-0004dK-SM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2297 H=cluster2.gsi.messagelabs.com [127.0.0.1]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail221.messagelabs.com" C="250 ok 1446233056 qp 26062 server-4.tower-221.messagelabs.com!1446233056!7679409!1" QT=1s DT=0s
+          2015-10-30 19:24:16 [17814] 3ZsFHb-0004dK-SM <= #{request_email} U=alaveteli P=local S=2252 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-10-30 19:24:15 [17814] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
           EOF
 
           expect(message.mta_ids).
@@ -1354,10 +1354,10 @@ RSpec.describe OutgoingMessage do
 
             load_mail_server_logs <<-EOF.strip_heredoc
             Jun 15 16:02:40 host postfix/qmgr[5216]: BA6A236F4E08: removed
-            Jun 15 16:02:40 host postfix/smtp[12120]: BA6A236F4E08: to=<#{ body_email }>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
-            Jun 15 16:02:39 host postfix/qmgr[5216]: BA6A236F4E08: from=<#{ request_email }>, size=1499, nrcpt=1 (queue active)
-            Jun 15 16:02:39 host postfix/cleanup[12118]: BA6A236F4E08: message-id=<#{ smtp_message_id }>
-            Jun 15 16:02:39 host postfix/pickup[31710]: BA6A236F4E08: uid=1003 from=<#{ request_email }>
+            Jun 15 16:02:40 host postfix/smtp[12120]: BA6A236F4E08: to=<#{body_email}>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
+            Jun 15 16:02:39 host postfix/qmgr[5216]: BA6A236F4E08: from=<#{request_email}>, size=1499, nrcpt=1 (queue active)
+            Jun 15 16:02:39 host postfix/cleanup[12118]: BA6A236F4E08: message-id=<#{smtp_message_id}>
+            Jun 15 16:02:39 host postfix/pickup[31710]: BA6A236F4E08: uid=1003 from=<#{request_email}>
             EOF
 
             expect(message.mta_ids).to eq(['BA6A236F4E08'])
@@ -1372,10 +1372,10 @@ RSpec.describe OutgoingMessage do
 
             load_mail_server_logs <<-EOF.strip_heredoc
             Jun 15 16:02:40 host postfix/qmgr[5216]: BA6A236F4E08: removed
-            Jun 15 16:02:40 host postfix/smtp[12120]: BA6A236F4E08: to=<#{ body_email }>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
-            Jun 15 16:02:39 host postfix/qmgr[5216]: BA6A236F4E08: from=<#{ request_email }>, size=1499, nrcpt=1 (queue active)
-            Jun 15 16:02:39 host postfix/cleanup[12118]: BA6A236F4E08: message-id=<#{ smtp_message_id }>
-            Jun 15 16:02:39 host postfix/pickup[31710]: BA6A236F4E08: uid=1003 from=<#{ request_email }>
+            Jun 15 16:02:40 host postfix/smtp[12120]: BA6A236F4E08: to=<#{body_email}>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
+            Jun 15 16:02:39 host postfix/qmgr[5216]: BA6A236F4E08: from=<#{request_email}>, size=1499, nrcpt=1 (queue active)
+            Jun 15 16:02:39 host postfix/cleanup[12118]: BA6A236F4E08: message-id=<#{smtp_message_id}>
+            Jun 15 16:02:39 host postfix/pickup[31710]: BA6A236F4E08: uid=1003 from=<#{request_email}>
             EOF
 
             expect(message.mta_ids).to be_empty
@@ -1392,10 +1392,10 @@ RSpec.describe OutgoingMessage do
 
             load_mail_server_logs <<-EOF.strip_heredoc
             Jun 15 16:02:40 host postfix/qmgr[5216]: 1A6A236F4E08: removed
-            Jun 15 16:02:40 host postfix/smtp[12120]: 1A6A236F4E08: to=<#{ body_email }>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
-            Jun 15 16:02:39 host postfix/qmgr[5216]: 1A6A236F4E08: from=<#{ request_email }>, size=1499, nrcpt=1 (queue active)
-            Jun 15 16:02:39 host postfix/cleanup[12118]: 1A6A236F4E08: message-id=<#{ smtp_message_id }>
-            Jun 15 16:02:39 host postfix/pickup[31710]: 1A6A236F4E08: uid=1003 from=<#{ request_email }>
+            Jun 15 16:02:40 host postfix/smtp[12120]: 1A6A236F4E08: to=<#{body_email}>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
+            Jun 15 16:02:39 host postfix/qmgr[5216]: 1A6A236F4E08: from=<#{request_email}>, size=1499, nrcpt=1 (queue active)
+            Jun 15 16:02:39 host postfix/cleanup[12118]: 1A6A236F4E08: message-id=<#{smtp_message_id}>
+            Jun 15 16:02:39 host postfix/pickup[31710]: 1A6A236F4E08: uid=1003 from=<#{request_email}>
             EOF
 
             message.prepare_message_for_resend
@@ -1415,10 +1415,10 @@ RSpec.describe OutgoingMessage do
 
             load_mail_server_logs <<-EOF.strip_heredoc
             Jun 15 16:02:40 host postfix/qmgr[5216]: 2A6A236F4E08: removed
-            Jun 15 16:02:40 host postfix/smtp[12120]: 2A6A236F4E08: to=<#{ body_email }>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
-            Jun 15 16:02:39 host postfix/qmgr[5216]: 2A6A236F4E08: from=<#{ request_email }>, size=1499, nrcpt=1 (queue active)
-            Jun 15 16:02:39 host postfix/cleanup[12118]: 2A6A236F4E08: message-id=<#{ smtp_message_id }>
-            Jun 15 16:02:39 host postfix/pickup[31710]: 2A6A236F4E08: uid=1003 from=<#{ request_email }>
+            Jun 15 16:02:40 host postfix/smtp[12120]: 2A6A236F4E08: to=<#{body_email}>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
+            Jun 15 16:02:39 host postfix/qmgr[5216]: 2A6A236F4E08: from=<#{request_email}>, size=1499, nrcpt=1 (queue active)
+            Jun 15 16:02:39 host postfix/cleanup[12118]: 2A6A236F4E08: message-id=<#{smtp_message_id}>
+            Jun 15 16:02:39 host postfix/pickup[31710]: 2A6A236F4E08: uid=1003 from=<#{request_email}>
             EOF
 
             message.prepare_message_for_resend
@@ -1441,10 +1441,10 @@ RSpec.describe OutgoingMessage do
 
             load_mail_server_logs <<-EOF.strip_heredoc
             Jun 15 16:02:40 host postfix/qmgr[5216]: 3A6A236F4E08: removed
-            Jun 15 16:02:40 host postfix/smtp[12120]: 3A6A236F4E08: to=<#{ body_email }>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
-            Jun 15 16:02:39 host postfix/qmgr[5216]: 3A6A236F4E08: from=<#{ request_email }>, size=1499, nrcpt=1 (queue active)
-            Jun 15 16:02:39 host postfix/cleanup[12118]: 3A6A236F4E08: message-id=<#{ smtp_message_id }>
-            Jun 15 16:02:39 host postfix/pickup[31710]: 3A6A236F4E08: uid=1003 from=<#{ request_email }>
+            Jun 15 16:02:40 host postfix/smtp[12120]: 3A6A236F4E08: to=<#{body_email}>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
+            Jun 15 16:02:39 host postfix/qmgr[5216]: 3A6A236F4E08: from=<#{request_email}>, size=1499, nrcpt=1 (queue active)
+            Jun 15 16:02:39 host postfix/cleanup[12118]: 3A6A236F4E08: message-id=<#{smtp_message_id}>
+            Jun 15 16:02:39 host postfix/pickup[31710]: 3A6A236F4E08: uid=1003 from=<#{request_email}>
             EOF
 
             expect(message.mta_ids).
@@ -1460,10 +1460,10 @@ RSpec.describe OutgoingMessage do
 
             load_mail_server_logs <<-EOF.strip_heredoc
             Jun 15 16:02:40 host postfix/qmgr[5216]: 1A6A236F4E08: removed
-            Jun 15 16:02:40 host postfix/smtp[12120]: 1A6A236F4E08: to=<#{ body_email }>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
-            Jun 15 16:02:39 host postfix/qmgr[5216]: 1A6A236F4E08: from=<#{ request_email }>, size=1499, nrcpt=1 (queue active)
-            Jun 15 16:02:39 host postfix/cleanup[12118]: 1A6A236F4E08: message-id=<#{ smtp_message_id }>
-            Jun 15 16:02:39 host postfix/pickup[31710]: 1A6A236F4E08: uid=1003 from=<#{ request_email }>
+            Jun 15 16:02:40 host postfix/smtp[12120]: 1A6A236F4E08: to=<#{body_email}>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
+            Jun 15 16:02:39 host postfix/qmgr[5216]: 1A6A236F4E08: from=<#{request_email}>, size=1499, nrcpt=1 (queue active)
+            Jun 15 16:02:39 host postfix/cleanup[12118]: 1A6A236F4E08: message-id=<#{smtp_message_id}>
+            Jun 15 16:02:39 host postfix/pickup[31710]: 1A6A236F4E08: uid=1003 from=<#{request_email}>
             EOF
 
             # Resend the message without importing postfix logs for it, simulating a
@@ -1498,10 +1498,10 @@ RSpec.describe OutgoingMessage do
 
             load_mail_server_logs <<-EOF.strip_heredoc
             Jun 15 16:02:40 host postfix/qmgr[5216]: 3A6A236F4E08: removed
-            Jun 15 16:02:40 host postfix/smtp[12120]: 3A6A236F4E08: to=<#{ body_email }>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
-            Jun 15 16:02:39 host postfix/qmgr[5216]: 3A6A236F4E08: from=<#{ request_email }>, size=1499, nrcpt=1 (queue active)
-            Jun 15 16:02:39 host postfix/cleanup[12118]: 3A6A236F4E08: message-id=<#{ smtp_message_id }>
-            Jun 15 16:02:39 host postfix/pickup[31710]: 3A6A236F4E08: uid=1003 from=<#{ request_email }>
+            Jun 15 16:02:40 host postfix/smtp[12120]: 3A6A236F4E08: to=<#{body_email}>, relay=example.com[0.0.0.0]:25, delay=1.2, delays=0.12/0.01/0.96/0.09, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as B7F313A054)
+            Jun 15 16:02:39 host postfix/qmgr[5216]: 3A6A236F4E08: from=<#{request_email}>, size=1499, nrcpt=1 (queue active)
+            Jun 15 16:02:39 host postfix/cleanup[12118]: 3A6A236F4E08: message-id=<#{smtp_message_id}>
+            Jun 15 16:02:39 host postfix/pickup[31710]: 3A6A236F4E08: uid=1003 from=<#{request_email}>
             EOF
 
             expect(message.mta_ids).
@@ -1536,10 +1536,10 @@ RSpec.describe OutgoingMessage do
           2016-02-03 06:58:56 [16211] 1aQrOx-0004DT-PC <= medications-cheapest5@broadband.hu H=nil.ukcod.org.uk [127.0.0.1]:41019 I=[127.0.0.1]:25 P=esmtp S=31163 T="Spam" from <medications-cheapest5@broadband.hu> for foi@unknown.ukcod.org.uk
           2016-02-03 06:58:56 [16212] cwd=/var/spool/exim4 3 args: /usr/sbin/exim4 -Mc 1aQrOx-0004DT-PC
           2016-02-03 06:58:56 [16211] SMTP connection from nil.ukcod.org.uk [127.0.0.1]:41019 I=[127.0.0.1]:25 closed by QUIT
-          2016-02-03 06:58:56 [16287] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ smtp_message_id } -- #{ body_email }
-          2016-02-03 06:58:56 [16287] 1aQrOy-0004Eh-H7 <= #{ request_email } U=alaveteli P=local S=2329 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
+          2016-02-03 06:58:56 [16287] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{smtp_message_id} -- #{body_email}
+          2016-02-03 06:58:56 [16287] 1aQrOy-0004Eh-H7 <= #{request_email} U=alaveteli P=local S=2329 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
           2016-02-03 06:58:56 [16291] cwd=/var/spool/exim4 3 args: /usr/sbin/exim4 -Mc 1aQrOy-0004Eh-H7
-          2016-02-03 06:58:57 [16291] 1aQrOy-0004Eh-H7 => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2394 H=cluster1.uk.example.com [85.158.143.3]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail14.messagelabs.com" C="250 ok 1454482737 qp 41621 server-16.tower-14.example.com!1454482736!6386345!1" QT=1s DT=1s
+          2016-02-03 06:58:57 [16291] 1aQrOy-0004Eh-H7 => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2394 H=cluster1.uk.example.com [85.158.143.3]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail14.messagelabs.com" C="250 ok 1454482737 qp 41621 server-16.tower-14.example.com!1454482736!6386345!1" QT=1s DT=1s
           2016-02-03 06:58:57 [16291] 1aQrOy-0004Eh-H7 Completed QT=1s
           2016-02-03 06:59:17 [16212] 1aQrOx-0004DT-PC => |/home/alaveteli/run-with-rbenv-path /var/www/alaveteli/alaveteli/script/mailin <foi@unknown.ukcod.org.uk> F=<medications-cheapest5@broadband.hu> P=<medications-cheapest5@broadband.hu> R=userforward_unsuffixed T=address_pipe S=31362 QT=22s DT=21s
           2016-02-03 06:59:17 [16212] 1aQrOx-0004DT-PC Completed QT=22s
@@ -1549,8 +1549,8 @@ RSpec.describe OutgoingMessage do
           EOF
 
           expected_lines = <<-EOF.strip_heredoc
-          2016-02-03 06:58:56 [16287] 1aQrOy-0004Eh-H7 <= #{ request_email } U=alaveteli P=local S=2329 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2016-02-03 06:58:57 [16291] 1aQrOy-0004Eh-H7 => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2394 H=cluster1.uk.example.com [85.158.143.3]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail14.messagelabs.com" C="250 ok 1454482737 qp 41621 server-16.tower-14.example.com!1454482736!6386345!1" QT=1s DT=1s
+          2016-02-03 06:58:56 [16287] 1aQrOy-0004Eh-H7 <= #{request_email} U=alaveteli P=local S=2329 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2016-02-03 06:58:57 [16291] 1aQrOy-0004Eh-H7 => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2394 H=cluster1.uk.example.com [85.158.143.3]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Mountain View,O=Symantec Corporation,OU=Symantec.cloud,CN=mail14.messagelabs.com" C="250 ok 1454482737 qp 41621 server-16.tower-14.example.com!1454482736!6386345!1" QT=1s DT=1s
           EOF
 
           expect(message.mail_server_logs.map(&:line)).
@@ -1580,34 +1580,34 @@ RSpec.describe OutgoingMessage do
           resent_smtp_message_id = mail_message.message_id
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2015-09-22 17:36:56 [2035] 1ZeQYq-0000Wm-1V => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=1685 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as 95FC94583B8" QT=0s DT=0s
-          2015-09-22 17:36:56 [2032] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
-          2015-09-22 17:36:56 [2032] 1ZeQYq-0000Wm-1V <= #{ request_email } U=alaveteli P=local S=1645 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-10-21 10:28:01 [10354] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
-          2015-10-21 10:28:01 [10354] 1Zopgf-0002h0-3S <= #{ request_email } U=alaveteli P=local S=1323 id=ogm-+56275aa1046c0-d660@localhost T="Re: #{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-10-21 10:28:01 [10420] 1Zopgf-0002h0-3S => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=1359 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as A84A244B926" QT=0s DT=0s
-          2015-11-06 10:49:25 [23969] 1ZueaD-0006Eb-Cx <= #{ request_email } U=alaveteli P=local S=1901 id=ogm-+563c85b54d2ed-73c6@localhost T="Internal review of #{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-11-06 10:49:26 [24015] 1ZueaD-0006Eb-Cx => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=1945 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as 35671838115" QT=1s DT=1s
-          2015-11-06 10:49:25 [23969] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
-          2015-11-16 20:55:54 [31964] 1ZyQoc-0008JY-DM <= #{ request_email } U=alaveteli P=local S=1910 id=ogm-+564a42da4ea11-8a2e@localhost T="Internal review of #{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-11-16 20:55:55 [31967] 1ZyQoc-0008JY-DM => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=1953 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as 03958448DA3" QT=1s DT=1s
-          2015-11-16 20:55:54 [31964] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
-          2015-11-17 05:50:22 [32285] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
-          2015-11-17 05:50:22 [32285] 1ZyZ9q-0008Oj-JH <= #{ request_email } U=alaveteli P=local S=3413 id=ogm-+564ac01e5ab3c-98e6@localhost T="RE: #{ request_subject } 15" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-11-17 05:50:24 [32288] 1ZyZ9q-0008Oj-JH => #{ body_email } <#{ body_email }> F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=3559 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 318214E002E" QT=2s DT=2s
-          2015-11-22 00:37:01 [17622] 1a0IeK-0004aB-Na => #{ body_email } <#{ body_email }> F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=4137 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 8878A680030" QT=1s DT=0s
-          2015-11-22 00:37:00 [17619] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
-          2015-11-22 00:37:00 [17619] 1a0IeK-0004aB-Na <= #{ request_email } U=alaveteli P=local S=3973 id=#{ resent_smtp_message_id }@localhost T="RE: #{ request_subject } 15" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-12-01 17:05:37 [26935] 1a3oMy-00070R-SQ <= #{ request_email } U=alaveteli P=local S=2016 id=ogm-+565dd360be2ca-2767@localhost T="Re: #{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-12-01 17:05:36 [26935] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{ request_email } -- #{ body_email }
-          2015-12-01 17:05:38 [26938] 1a3oMy-00070R-SQ => #{ body_email } <#{ body_email }> F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=2071 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as D177C4C002F" QT=2s DT=0s
+          2015-09-22 17:36:56 [2035] 1ZeQYq-0000Wm-1V => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=1685 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as 95FC94583B8" QT=0s DT=0s
+          2015-09-22 17:36:56 [2032] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
+          2015-09-22 17:36:56 [2032] 1ZeQYq-0000Wm-1V <= #{request_email} U=alaveteli P=local S=1645 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-10-21 10:28:01 [10354] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
+          2015-10-21 10:28:01 [10354] 1Zopgf-0002h0-3S <= #{request_email} U=alaveteli P=local S=1323 id=ogm-+56275aa1046c0-d660@localhost T="Re: #{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-10-21 10:28:01 [10420] 1Zopgf-0002h0-3S => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=1359 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as A84A244B926" QT=0s DT=0s
+          2015-11-06 10:49:25 [23969] 1ZueaD-0006Eb-Cx <= #{request_email} U=alaveteli P=local S=1901 id=ogm-+563c85b54d2ed-73c6@localhost T="Internal review of #{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-11-06 10:49:26 [24015] 1ZueaD-0006Eb-Cx => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=1945 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as 35671838115" QT=1s DT=1s
+          2015-11-06 10:49:25 [23969] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
+          2015-11-16 20:55:54 [31964] 1ZyQoc-0008JY-DM <= #{request_email} U=alaveteli P=local S=1910 id=ogm-+564a42da4ea11-8a2e@localhost T="Internal review of #{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-11-16 20:55:55 [31967] 1ZyQoc-0008JY-DM => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=1953 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as 03958448DA3" QT=1s DT=1s
+          2015-11-16 20:55:54 [31964] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
+          2015-11-17 05:50:22 [32285] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
+          2015-11-17 05:50:22 [32285] 1ZyZ9q-0008Oj-JH <= #{request_email} U=alaveteli P=local S=3413 id=ogm-+564ac01e5ab3c-98e6@localhost T="RE: #{request_subject} 15" from <#{request_email}> for #{body_email} #{body_email}
+          2015-11-17 05:50:24 [32288] 1ZyZ9q-0008Oj-JH => #{body_email} <#{body_email}> F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=3559 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 318214E002E" QT=2s DT=2s
+          2015-11-22 00:37:01 [17622] 1a0IeK-0004aB-Na => #{body_email} <#{body_email}> F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=4137 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 8878A680030" QT=1s DT=0s
+          2015-11-22 00:37:00 [17619] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
+          2015-11-22 00:37:00 [17619] 1a0IeK-0004aB-Na <= #{request_email} U=alaveteli P=local S=3973 id=#{resent_smtp_message_id}@localhost T="RE: #{request_subject} 15" from <#{request_email}> for #{body_email} #{body_email}
+          2015-12-01 17:05:37 [26935] 1a3oMy-00070R-SQ <= #{request_email} U=alaveteli P=local S=2016 id=ogm-+565dd360be2ca-2767@localhost T="Re: #{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-12-01 17:05:36 [26935] cwd=/var/www/alaveteli/alaveteli 7 args: /usr/sbin/sendmail -i -t -f #{request_email} -- #{body_email}
+          2015-12-01 17:05:38 [26938] 1a3oMy-00070R-SQ => #{body_email} <#{body_email}> F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=2071 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as D177C4C002F" QT=2s DT=0s
           EOF
 
           expected_lines = <<-EOF.strip_heredoc
-          2015-09-22 17:36:56 [2035] 1ZeQYq-0000Wm-1V => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=1685 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as 95FC94583B8" QT=0s DT=0s
-          2015-09-22 17:36:56 [2032] 1ZeQYq-0000Wm-1V <= #{ request_email } U=alaveteli P=local S=1645 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2015-11-22 00:37:01 [17622] 1a0IeK-0004aB-Na => #{ body_email } <#{ body_email }> F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=4137 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 8878A680030" QT=1s DT=0s
-          2015-11-22 00:37:00 [17619] 1a0IeK-0004aB-Na <= #{ request_email } U=alaveteli P=local S=3973 id=#{ resent_smtp_message_id }@localhost T="RE: #{ request_subject } 15" from <#{ request_email }> for #{ body_email } #{ body_email }
+          2015-09-22 17:36:56 [2035] 1ZeQYq-0000Wm-1V => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=1685 H=mail.example.com [62.208.144.158]:25 C="250 2.0.0 Ok: queued as 95FC94583B8" QT=0s DT=0s
+          2015-09-22 17:36:56 [2032] 1ZeQYq-0000Wm-1V <= #{request_email} U=alaveteli P=local S=1645 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2015-11-22 00:37:01 [17622] 1a0IeK-0004aB-Na => #{body_email} <#{body_email}> F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=4137 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 8878A680030" QT=1s DT=0s
+          2015-11-22 00:37:00 [17619] 1a0IeK-0004aB-Na <= #{request_email} U=alaveteli P=local S=3973 id=#{resent_smtp_message_id}@localhost T="RE: #{request_subject} 15" from <#{request_email}> for #{body_email} #{body_email}
           EOF
 
           expect(message.mail_server_logs.map(&:line)).
@@ -1622,21 +1622,21 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = 'ogm-14+537f69734b97c-1ebd@localhost'
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2017-01-01 16:26:56 [6537] 1cNiyG-0001hR-8R <= #{ request_email } U=alaveteli P=local S=2489 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
+          2017-01-01 16:26:56 [6537] 1cNiyG-0001hR-8R <= #{request_email} U=alaveteli P=local S=2489 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
           2017-01-01 16:26:56 [6540] cwd=/var/spool/exim4 3 args: /usr/sbin/exim4 -Mc 1cNiyG-0001hR-8R
-          2017-01-01 16:26:57 [6540] 1cNiyG-0001hR-8R => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=send_to_smarthost T=remote_smtp S=2555 H=mail.example.com [62.208.144.158]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="CN=mx0.mysociety.org" C="250 OK id=1cNiyG-00040U-Ls" QT=1s DT=1s
+          2017-01-01 16:26:57 [6540] 1cNiyG-0001hR-8R => #{body_email} F=<#{request_email}> P=<#{request_email}> R=send_to_smarthost T=remote_smtp S=2555 H=mail.example.com [62.208.144.158]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="CN=mx0.mysociety.org" C="250 OK id=1cNiyG-00040U-Ls" QT=1s DT=1s
           2017-01-01 16:26:57 [6540] 1cNiyG-0001hR-8R Completed QT=1s
-          2017-01-01 16:26:57 [15406] 1cNiyG-00040U-Ls <= #{ request_email } H=mail.example.com [127.0.0.1]:57486 I=[127.0.0.1]:25 P=esmtps X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no S=2773 id=ogm-609600+58692dd023de0-dcdd@whatdotheyknow.com T="#{ request_subject }" from <#{ request_email }> for #{ body_email }
+          2017-01-01 16:26:57 [15406] 1cNiyG-00040U-Ls <= #{request_email} H=mail.example.com [127.0.0.1]:57486 I=[127.0.0.1]:25 P=esmtps X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no S=2773 id=ogm-609600+58692dd023de0-dcdd@whatdotheyknow.com T="#{request_subject}" from <#{request_email}> for #{body_email}
           2017-01-01 16:26:57 [15407] cwd=/disk1/spool/exim4 3 args: /usr/sbin/exim4 -Mc 1cNiyG-00040U-Ls
-          2017-01-01 16:26:57 [15407] 1cNiyG-00040U-Ls => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup_returnpath_dkim T=remote_smtp_dkim_returnpath S=2845 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 8630B4C0035" QT=1s DT=0s
+          2017-01-01 16:26:57 [15407] 1cNiyG-00040U-Ls => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup_returnpath_dkim T=remote_smtp_dkim_returnpath S=2845 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 8630B4C0035" QT=1s DT=0s
           2017-01-01 16:26:57 [15407] 1cNiyG-00040U-Ls Completed QT=1s
           EOF
 
           expected_lines = <<-EOF.strip_heredoc
-          2017-01-01 16:26:56 [6537] 1cNiyG-0001hR-8R <= #{ request_email } U=alaveteli P=local S=2489 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2017-01-01 16:26:57 [6540] 1cNiyG-0001hR-8R => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=send_to_smarthost T=remote_smtp S=2555 H=mail.example.com [62.208.144.158]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="CN=mx0.mysociety.org" C="250 OK id=1cNiyG-00040U-Ls" QT=1s DT=1s
-          2017-01-01 16:26:57 [15406] 1cNiyG-00040U-Ls <= #{ request_email } H=mail.example.com [127.0.0.1]:57486 I=[127.0.0.1]:25 P=esmtps X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no S=2773 id=ogm-609600+58692dd023de0-dcdd@whatdotheyknow.com T="#{ request_subject }" from <#{ request_email }> for #{ body_email }
-          2017-01-01 16:26:57 [15407] 1cNiyG-00040U-Ls => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup_returnpath_dkim T=remote_smtp_dkim_returnpath S=2845 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 8630B4C0035" QT=1s DT=0s
+          2017-01-01 16:26:56 [6537] 1cNiyG-0001hR-8R <= #{request_email} U=alaveteli P=local S=2489 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2017-01-01 16:26:57 [6540] 1cNiyG-0001hR-8R => #{body_email} F=<#{request_email}> P=<#{request_email}> R=send_to_smarthost T=remote_smtp S=2555 H=mail.example.com [62.208.144.158]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="CN=mx0.mysociety.org" C="250 OK id=1cNiyG-00040U-Ls" QT=1s DT=1s
+          2017-01-01 16:26:57 [15406] 1cNiyG-00040U-Ls <= #{request_email} H=mail.example.com [127.0.0.1]:57486 I=[127.0.0.1]:25 P=esmtps X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no S=2773 id=ogm-609600+58692dd023de0-dcdd@whatdotheyknow.com T="#{request_subject}" from <#{request_email}> for #{body_email}
+          2017-01-01 16:26:57 [15407] 1cNiyG-00040U-Ls => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup_returnpath_dkim T=remote_smtp_dkim_returnpath S=2845 H=prefilter.emailsecurity.trendmicro.eu [150.70.226.147]:25 X=TLS1.2:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=US,ST=California,L=Cupertino,O=Trend Micro Inc.,CN=*.emailsecurity.trendmicro.eu" C="250 2.0.0 Ok: queued as 8630B4C0035" QT=1s DT=0s
           EOF
 
           expect(message.mail_server_logs.map(&:line)).
@@ -1651,17 +1651,17 @@ RSpec.describe OutgoingMessage do
           smtp_message_id = 'ogm-14+537f69734b97c-1ebd@localhost'
 
           load_mail_server_logs <<-EOF.strip_heredoc
-          2014-03-25 15:35:42 [3719] 1WSTOA-0000xz-JF <= #{ request_email } U=alaveteli P=local S=2949 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2014-03-25 15:35:50 [3723] 1WSTOA-0000xz-JF SMTP error from remote mail server after RCPT TO:<#{ body_email }>: host mx.canterbury.ac.uk [127.0.0.1]: 451-127.0.0.2 is not yet authorized to deliver mail from\\n451-<#{ request_email }> to <#{ body_email }>.\\n451 Please try later.
-          2014-03-25 15:35:55 [3721] 1WSTOA-0000xz-JF == #{ body_email } R=dnslookup T=remote_smtp defer (-44): SMTP error from remote mail server after RCPT TO:<#{ body_email }>: host mx.core.canterbury.ac.uk [127.0.0.1]: 451-127.0.0.2 is not yet authorized to deliver mail from\\n451-<#{ request_email }> to <#{ body_email }>.\\n451 Please try later.
-          2014-03-25 15:51:01 [7248] 1WSTOA-0000xz-JF => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=3003 H=mx.core.canterbury.ac.uk [127.0.0.1]:25 X=TLS1.0:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=GB,postalCode=CT1 1QU,ST=Kent,L=CANTERBURY,STREET=North Holmes Road,O=Canterbury Christ Church University,OU=Computing Services,CN=mx.core.canterbury.ac.uk" C="250 OK id=1WSTcz-0002ft-2W" QT=15m19s DT=1s
+          2014-03-25 15:35:42 [3719] 1WSTOA-0000xz-JF <= #{request_email} U=alaveteli P=local S=2949 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2014-03-25 15:35:50 [3723] 1WSTOA-0000xz-JF SMTP error from remote mail server after RCPT TO:<#{body_email}>: host mx.canterbury.ac.uk [127.0.0.1]: 451-127.0.0.2 is not yet authorized to deliver mail from\\n451-<#{request_email}> to <#{body_email}>.\\n451 Please try later.
+          2014-03-25 15:35:55 [3721] 1WSTOA-0000xz-JF == #{body_email} R=dnslookup T=remote_smtp defer (-44): SMTP error from remote mail server after RCPT TO:<#{body_email}>: host mx.core.canterbury.ac.uk [127.0.0.1]: 451-127.0.0.2 is not yet authorized to deliver mail from\\n451-<#{request_email}> to <#{body_email}>.\\n451 Please try later.
+          2014-03-25 15:51:01 [7248] 1WSTOA-0000xz-JF => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=3003 H=mx.core.canterbury.ac.uk [127.0.0.1]:25 X=TLS1.0:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=GB,postalCode=CT1 1QU,ST=Kent,L=CANTERBURY,STREET=North Holmes Road,O=Canterbury Christ Church University,OU=Computing Services,CN=mx.core.canterbury.ac.uk" C="250 OK id=1WSTcz-0002ft-2W" QT=15m19s DT=1s
           EOF
 
           expected_lines = <<-EOF.strip_heredoc
-          2014-03-25 15:35:42 [3719] 1WSTOA-0000xz-JF <= #{ request_email } U=alaveteli P=local S=2949 id=#{ smtp_message_id } T="#{ request_subject }" from <#{ request_email }> for #{ body_email } #{ body_email }
-          2014-03-25 15:35:50 [3723] 1WSTOA-0000xz-JF SMTP error from remote mail server after RCPT TO:<#{ body_email }>: host mx.canterbury.ac.uk [127.0.0.1]: 451-127.0.0.2 is not yet authorized to deliver mail from\\n451-<#{ request_email }> to <#{ body_email }>.\\n451 Please try later.
-          2014-03-25 15:35:55 [3721] 1WSTOA-0000xz-JF == #{ body_email } R=dnslookup T=remote_smtp defer (-44): SMTP error from remote mail server after RCPT TO:<#{ body_email }>: host mx.core.canterbury.ac.uk [127.0.0.1]: 451-127.0.0.2 is not yet authorized to deliver mail from\\n451-<#{ request_email }> to <#{ body_email }>.\\n451 Please try later.
-          2014-03-25 15:51:01 [7248] 1WSTOA-0000xz-JF => #{ body_email } F=<#{ request_email }> P=<#{ request_email }> R=dnslookup T=remote_smtp S=3003 H=mx.core.canterbury.ac.uk [127.0.0.1]:25 X=TLS1.0:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=GB,postalCode=CT1 1QU,ST=Kent,L=CANTERBURY,STREET=North Holmes Road,O=Canterbury Christ Church University,OU=Computing Services,CN=mx.core.canterbury.ac.uk" C="250 OK id=1WSTcz-0002ft-2W" QT=15m19s DT=1s
+          2014-03-25 15:35:42 [3719] 1WSTOA-0000xz-JF <= #{request_email} U=alaveteli P=local S=2949 id=#{smtp_message_id} T="#{request_subject}" from <#{request_email}> for #{body_email} #{body_email}
+          2014-03-25 15:35:50 [3723] 1WSTOA-0000xz-JF SMTP error from remote mail server after RCPT TO:<#{body_email}>: host mx.canterbury.ac.uk [127.0.0.1]: 451-127.0.0.2 is not yet authorized to deliver mail from\\n451-<#{request_email}> to <#{body_email}>.\\n451 Please try later.
+          2014-03-25 15:35:55 [3721] 1WSTOA-0000xz-JF == #{body_email} R=dnslookup T=remote_smtp defer (-44): SMTP error from remote mail server after RCPT TO:<#{body_email}>: host mx.core.canterbury.ac.uk [127.0.0.1]: 451-127.0.0.2 is not yet authorized to deliver mail from\\n451-<#{request_email}> to <#{body_email}>.\\n451 Please try later.
+          2014-03-25 15:51:01 [7248] 1WSTOA-0000xz-JF => #{body_email} F=<#{request_email}> P=<#{request_email}> R=dnslookup T=remote_smtp S=3003 H=mx.core.canterbury.ac.uk [127.0.0.1]:25 X=TLS1.0:DHE_RSA_AES_128_CBC_SHA1:128 CV=no DN="C=GB,postalCode=CT1 1QU,ST=Kent,L=CANTERBURY,STREET=North Holmes Road,O=Canterbury Christ Church University,OU=Computing Services,CN=mx.core.canterbury.ac.uk" C="250 OK id=1WSTcz-0002ft-2W" QT=15m19s DT=1s
           EOF
 
           expect(message.mail_server_logs.map(&:line)).
@@ -1684,12 +1684,12 @@ RSpec.describe OutgoingMessage do
 
           load_mail_server_logs <<-EOF.strip_heredoc
           Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: removed
-          Jun 15 20:59:18 host postfix/pickup[17736]: 053EF36F5B67: uid=1003 from=<#{ request_email }>
-          Jun 15 20:59:18 host postfix/cleanup[4358]: 053EF36F5B67: message-id=<#{ smtp_message_id }>
-          Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: from=<#{ request_email }>, size=2070, nrcpt=1 (queue active)
-          Jun 15 20:59:18 host postfix/smtp[3848]: 053EF36F5B67: to=<#{ body_email }>, relay=relay.example.com[165.12.251.85]:25, delay=0.98, delays=0.08/0/0.5/0.4, dsn=2.0.0, status=sent (250 ok:  Message 114541484 accepted)
+          Jun 15 20:59:18 host postfix/pickup[17736]: 053EF36F5B67: uid=1003 from=<#{request_email}>
+          Jun 15 20:59:18 host postfix/cleanup[4358]: 053EF36F5B67: message-id=<#{smtp_message_id}>
+          Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: from=<#{request_email}>, size=2070, nrcpt=1 (queue active)
+          Jun 15 20:59:18 host postfix/smtp[3848]: 053EF36F5B67: to=<#{body_email}>, relay=relay.example.com[165.12.251.85]:25, delay=0.98, delays=0.08/0/0.5/0.4, dsn=2.0.0, status=sent (250 ok:  Message 114541484 accepted)
           Jun 16 10:34:56 host postfix/qmgr[5216]: A442636F4E08: removed
-          Jun 16 10:34:56 host postfix/pipe[26650]: A442636F4E08: to=<alaveteli@localhostlocalhost>, orig_to=<#{ request_email }>, relay=alaveteli, delay=18, delays=0.62/0.01/0/17, dsn=2.0.0, status=sent (delivered via alaveteli service)
+          Jun 16 10:34:56 host postfix/pipe[26650]: A442636F4E08: to=<alaveteli@localhostlocalhost>, orig_to=<#{request_email}>, relay=alaveteli, delay=18, delays=0.62/0.01/0/17, dsn=2.0.0, status=sent (delivered via alaveteli service)
           Jun 16 10:34:39 host postfix/qmgr[5216]: A442636F4E08: from=<prvs=968dc94c7=HIGHERED@localhost>, size=19457, nrcpt=1 (queue active)
           Jun 16 10:34:39 host postfix/cleanup[26647]: A442636F4E08: message-id=<A7F31C6BA7A3024C8E805A815F5394B07E42EDCDAE@FWEXN065V5.nation.radix>
           Jun 16 10:34:38 host postfix/smtpd[26643]: A442636F4E08: client=mail-it0-f70.google.com[209.85.214.70]
@@ -1697,20 +1697,20 @@ RSpec.describe OutgoingMessage do
           Jun 18 17:19:47 host postfix/smtpd[26963]: D830936F4187: client=mail-io0-f200.google.com[209.85.223.200]
           Jun 18 17:19:48 host postfix/cleanup[26945]: D830936F4187: message-id=<743C78C714FB92458715463CFD0F5CDD01CB40B46176@FWEXN066V6.nation.radix>
           Jun 18 17:19:48 host postfix/qmgr[5216]: D830936F4187: from=<prvs=9709ca2f8=HIGHERED@localhost>, size=5836, nrcpt=1 (queue active)
-          Jun 18 17:20:07 host postfix/pipe[26967]: D830936F4187: to=<alaveteli@localhost>, orig_to=<#{ request_email }>, relay=alaveteli, delay=19, delays=0.49/0.02/0/19, dsn=2.0.0, status=sent (delivered via alaveteli service)
+          Jun 18 17:20:07 host postfix/pipe[26967]: D830936F4187: to=<alaveteli@localhost>, orig_to=<#{request_email}>, relay=alaveteli, delay=19, delays=0.49/0.02/0/19, dsn=2.0.0, status=sent (delivered via alaveteli service)
           Jun 18 17:19:40 host postfix/qmgr[5216]: 2307536F4187: removed
           Jun 18 17:19:40 host postfix/smtp[26445]: 2307536F4187: to=<HIGHERED@localhost>, relay=relay.example.com[165.12.251.25]:25, delay=1.2, delays=0.22/0/0.58/0.44, dsn=2.0.0, status=sent (250 ok:  Message 190847410 accepted)
-          Jun 18 17:19:39 host postfix/qmgr[5216]: 2307536F4187: from=<#{ request_email }>, size=3074, nrcpt=1 (queue active)
+          Jun 18 17:19:39 host postfix/qmgr[5216]: 2307536F4187: from=<#{request_email}>, size=3074, nrcpt=1 (queue active)
           Jun 18 17:19:39 host postfix/cleanup[26945]: 2307536F4187: message-id=<ogm-+5764f60a85acc-dfd9@localhost>
-          Jun 18 17:19:39 host postfix/pickup[2960]: 2307536F4187: uid=1003 from=<#{ request_email }>
+          Jun 18 17:19:39 host postfix/pickup[2960]: 2307536F4187: uid=1003 from=<#{request_email}>
           EOF
 
           expected_lines = <<-EOF.strip_heredoc
           Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: removed
-          Jun 15 20:59:18 host postfix/pickup[17736]: 053EF36F5B67: uid=1003 from=<#{ request_email }>
-          Jun 15 20:59:18 host postfix/cleanup[4358]: 053EF36F5B67: message-id=<#{ smtp_message_id }>
-          Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: from=<#{ request_email }>, size=2070, nrcpt=1 (queue active)
-          Jun 15 20:59:18 host postfix/smtp[3848]: 053EF36F5B67: to=<#{ body_email }>, relay=relay.example.com[165.12.251.85]:25, delay=0.98, delays=0.08/0/0.5/0.4, dsn=2.0.0, status=sent (250 ok:  Message 114541484 accepted)
+          Jun 15 20:59:18 host postfix/pickup[17736]: 053EF36F5B67: uid=1003 from=<#{request_email}>
+          Jun 15 20:59:18 host postfix/cleanup[4358]: 053EF36F5B67: message-id=<#{smtp_message_id}>
+          Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: from=<#{request_email}>, size=2070, nrcpt=1 (queue active)
+          Jun 15 20:59:18 host postfix/smtp[3848]: 053EF36F5B67: to=<#{body_email}>, relay=relay.example.com[165.12.251.85]:25, delay=0.98, delays=0.08/0/0.5/0.4, dsn=2.0.0, status=sent (250 ok:  Message 114541484 accepted)
           EOF
 
           expect(message.mail_server_logs.map(&:line)).
@@ -1741,12 +1741,12 @@ RSpec.describe OutgoingMessage do
 
           load_mail_server_logs <<-EOF.strip_heredoc
           Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: removed
-          Jun 15 20:59:18 host postfix/pickup[17736]: 053EF36F5B67: uid=1003 from=<#{ request_email }>
-          Jun 15 20:59:18 host postfix/cleanup[4358]: 053EF36F5B67: message-id=<#{ smtp_message_id }>
-          Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: from=<#{ request_email }>, size=2070, nrcpt=1 (queue active)
-          Jun 15 20:59:18 host postfix/smtp[3848]: 053EF36F5B67: to=<#{ body_email }>, relay=relay.example.com[165.12.251.85]:25, delay=0.98, delays=0.08/0/0.5/0.4, dsn=2.0.0, status=sent (250 ok:  Message 114541484 accepted)
+          Jun 15 20:59:18 host postfix/pickup[17736]: 053EF36F5B67: uid=1003 from=<#{request_email}>
+          Jun 15 20:59:18 host postfix/cleanup[4358]: 053EF36F5B67: message-id=<#{smtp_message_id}>
+          Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: from=<#{request_email}>, size=2070, nrcpt=1 (queue active)
+          Jun 15 20:59:18 host postfix/smtp[3848]: 053EF36F5B67: to=<#{body_email}>, relay=relay.example.com[165.12.251.85]:25, delay=0.98, delays=0.08/0/0.5/0.4, dsn=2.0.0, status=sent (250 ok:  Message 114541484 accepted)
           Jun 16 10:34:56 host postfix/qmgr[5216]: A442636F4E08: removed
-          Jun 16 10:34:56 host postfix/pipe[26650]: A442636F4E08: to=<alaveteli@localhostlocalhost>, orig_to=<#{ request_email }>, relay=alaveteli, delay=18, delays=0.62/0.01/0/17, dsn=2.0.0, status=sent (delivered via alaveteli service)
+          Jun 16 10:34:56 host postfix/pipe[26650]: A442636F4E08: to=<alaveteli@localhostlocalhost>, orig_to=<#{request_email}>, relay=alaveteli, delay=18, delays=0.62/0.01/0/17, dsn=2.0.0, status=sent (delivered via alaveteli service)
           Jun 16 10:34:39 host postfix/qmgr[5216]: A442636F4E08: from=<prvs=968dc94c7=HIGHERED@localhost>, size=19457, nrcpt=1 (queue active)
           Jun 16 10:34:39 host postfix/cleanup[26647]: A442636F4E08: message-id=<A7F31C6BA7A3024C8E805A815F5394B07E42EDCDAE@FWEXN065V5.nation.radix>
           Jun 16 10:34:38 host postfix/smtpd[26643]: A442636F4E08: client=mail-it0-f70.google.com[209.85.214.70]
@@ -1754,25 +1754,25 @@ RSpec.describe OutgoingMessage do
           Jun 18 17:19:47 host postfix/smtpd[26963]: D830936F4187: client=mail-io0-f200.google.com[209.85.223.200]
           Jun 18 17:19:48 host postfix/cleanup[26945]: D830936F4187: message-id=<743C78C714FB92458715463CFD0F5CDD01CB40B46176@FWEXN066V6.nation.radix>
           Jun 18 17:19:48 host postfix/qmgr[5216]: D830936F4187: from=<prvs=9709ca2f8=HIGHERED@localhost>, size=5836, nrcpt=1 (queue active)
-          Jun 18 17:20:07 host postfix/pipe[26967]: D830936F4187: to=<alaveteli@localhost>, orig_to=<#{ request_email }>, relay=alaveteli, delay=19, delays=0.49/0.02/0/19, dsn=2.0.0, status=sent (delivered via alaveteli service)
+          Jun 18 17:20:07 host postfix/pipe[26967]: D830936F4187: to=<alaveteli@localhost>, orig_to=<#{request_email}>, relay=alaveteli, delay=19, delays=0.49/0.02/0/19, dsn=2.0.0, status=sent (delivered via alaveteli service)
           Jun 18 17:19:40 host postfix/qmgr[5216]: 2307536F4187: removed
           Jun 18 17:19:40 host postfix/smtp[26445]: 2307536F4187: to=<HIGHERED@localhost>, relay=relay.example.com[165.12.251.25]:25, delay=1.2, delays=0.22/0/0.58/0.44, dsn=2.0.0, status=sent (250 ok:  Message 190847410 accepted)
-          Jun 18 17:19:39 host postfix/qmgr[5216]: 2307536F4187: from=<#{ request_email }>, size=3074, nrcpt=1 (queue active)
-          Jun 18 17:19:39 host postfix/cleanup[26945]: 2307536F4187: message-id=<#{ resent_smtp_message_id }>
-          Jun 18 17:19:39 host postfix/pickup[2960]: 2307536F4187: uid=1003 from=<#{ request_email }>
+          Jun 18 17:19:39 host postfix/qmgr[5216]: 2307536F4187: from=<#{request_email}>, size=3074, nrcpt=1 (queue active)
+          Jun 18 17:19:39 host postfix/cleanup[26945]: 2307536F4187: message-id=<#{resent_smtp_message_id}>
+          Jun 18 17:19:39 host postfix/pickup[2960]: 2307536F4187: uid=1003 from=<#{request_email}>
           EOF
 
           expected_lines = <<-EOF.strip_heredoc
           Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: removed
-          Jun 15 20:59:18 host postfix/pickup[17736]: 053EF36F5B67: uid=1003 from=<#{ request_email }>
-          Jun 15 20:59:18 host postfix/cleanup[4358]: 053EF36F5B67: message-id=<#{ smtp_message_id }>
-          Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: from=<#{ request_email }>, size=2070, nrcpt=1 (queue active)
-          Jun 15 20:59:18 host postfix/smtp[3848]: 053EF36F5B67: to=<#{ body_email }>, relay=relay.example.com[165.12.251.85]:25, delay=0.98, delays=0.08/0/0.5/0.4, dsn=2.0.0, status=sent (250 ok:  Message 114541484 accepted)
+          Jun 15 20:59:18 host postfix/pickup[17736]: 053EF36F5B67: uid=1003 from=<#{request_email}>
+          Jun 15 20:59:18 host postfix/cleanup[4358]: 053EF36F5B67: message-id=<#{smtp_message_id}>
+          Jun 15 20:59:18 host postfix/qmgr[5216]: 053EF36F5B67: from=<#{request_email}>, size=2070, nrcpt=1 (queue active)
+          Jun 15 20:59:18 host postfix/smtp[3848]: 053EF36F5B67: to=<#{body_email}>, relay=relay.example.com[165.12.251.85]:25, delay=0.98, delays=0.08/0/0.5/0.4, dsn=2.0.0, status=sent (250 ok:  Message 114541484 accepted)
           Jun 18 17:19:40 host postfix/qmgr[5216]: 2307536F4187: removed
           Jun 18 17:19:40 host postfix/smtp[26445]: 2307536F4187: to=<HIGHERED@localhost>, relay=relay.example.com[165.12.251.25]:25, delay=1.2, delays=0.22/0/0.58/0.44, dsn=2.0.0, status=sent (250 ok:  Message 190847410 accepted)
-          Jun 18 17:19:39 host postfix/qmgr[5216]: 2307536F4187: from=<#{ request_email }>, size=3074, nrcpt=1 (queue active)
-          Jun 18 17:19:39 host postfix/cleanup[26945]: 2307536F4187: message-id=<#{ resent_smtp_message_id }>
-          Jun 18 17:19:39 host postfix/pickup[2960]: 2307536F4187: uid=1003 from=<#{ request_email }>
+          Jun 18 17:19:39 host postfix/qmgr[5216]: 2307536F4187: from=<#{request_email}>, size=3074, nrcpt=1 (queue active)
+          Jun 18 17:19:39 host postfix/cleanup[26945]: 2307536F4187: message-id=<#{resent_smtp_message_id}>
+          Jun 18 17:19:39 host postfix/pickup[2960]: 2307536F4187: uid=1003 from=<#{request_email}>
           EOF
 
           expect(message.mail_server_logs.map(&:line)).

@@ -11,7 +11,7 @@ class InfoRequest
       SPECIALIZED_CLASSES.fetch(name).new(info_request, mail)
     rescue KeyError
       raise UnknownResponseRejectionError,
-            "Unknown allow_new_responses_from '#{ name }'"
+            "Unknown allow_new_responses_from '#{name}'"
     end
   end
 end

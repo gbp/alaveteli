@@ -384,7 +384,7 @@ RSpec.describe InfoRequestBatch do
         message_body = info_request.outgoing_messages.first.body
         public_body_name = info_request.public_body.name
 
-        expect(message_body).to include("Estimado #{ public_body_name }")
+        expect(message_body).to include("Estimado #{public_body_name}")
       end
     end
   end

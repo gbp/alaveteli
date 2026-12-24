@@ -236,7 +236,7 @@ RSpec.describe Users::MessagesController do
         }
 
         expect(ActionMailer::Base.deliveries.first.subject).
-          to match(/spam user message from user #{ sender.id }/)
+          to match(/spam user message from user #{sender.id}/)
       end
 
       it 'shows an error message' do
@@ -303,7 +303,7 @@ RSpec.describe Users::MessagesController do
         }
 
         expect(ActionMailer::Base.deliveries.first.subject).
-          to match(/spam user message from user #{ sender.id }/)
+          to match(/spam user message from user #{sender.id}/)
       end
 
       it 'sends the message' do

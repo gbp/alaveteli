@@ -124,7 +124,7 @@ class Users::MessagesController < UserController
   # Sends an exception and blocks the message depending on configuration.
   def handle_spam_user_message(user)
     if send_exception_notifications?
-      e = Exception.new("Possible spam user message from user #{ user.id }")
+      e = Exception.new("Possible spam user message from user #{user.id}")
       ExceptionNotifier.notify_exception(e, env: request.env)
     end
 

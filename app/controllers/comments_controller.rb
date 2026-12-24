@@ -60,7 +60,7 @@ class CommentsController < ApplicationController
   end
 
   def find_info_request
-    raise "Unknown type #{ params[:type] }" unless params[:type] == 'request'
+    raise "Unknown type #{params[:type]}" unless params[:type] == 'request'
 
     @info_request = InfoRequest.find_by_url_title!(params[:url_title])
     render_hidden if cannot?(:read, @info_request)
@@ -111,7 +111,7 @@ class CommentsController < ApplicationController
     return unless spam_comment?(@comment.body, @user)
 
     if send_exception_notifications?
-      e = Exception.new("Possible spam annotation from user #{ @user.id }")
+      e = Exception.new("Possible spam annotation from user #{@user.id}")
       ExceptionNotifier.notify_exception(e, env: request.env)
     end
 

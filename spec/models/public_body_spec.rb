@@ -1506,7 +1506,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       it 'will not import if there is an existing body without the tag' do
         csv = <<-CSV.strip_heredoc
         #id,request_email,name,tag_string,home_page
-        #{ @body.id },#{ @body.request_email },"#{ @body.name }",,#{ @body.home_page }
+        #{@body.id},#{@body.request_email},"#{@body.name}",,#{@body.home_page}
         CSV
 
         # csv, tag, tag_behaviour, dry_run, editor
@@ -1525,7 +1525,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       it 'created with tags, different tags in csv, add import tag' do
         csv = <<-CSV.strip_heredoc
         #id,request_email,name,tag_string,home_page
-        #{ @body.id },#{ @body.request_email },"#{ @body.name }","first_tag new_tag",#{ @body.home_page }
+        #{@body.id},#{@body.request_email},"#{@body.name}","first_tag new_tag",#{@body.home_page}
         CSV
 
         # csv, tag, tag_behaviour, dry_run, editor
@@ -1537,7 +1537,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       it 'created with tags, different tags in csv, replace import tag' do
         csv = <<-CSV.strip_heredoc
         #id,request_email,name,tag_string,home_page
-        #{ @body.id },#{ @body.request_email },"#{ @body.name }","first_tag new_tag",#{ @body.home_page }
+        #{@body.id},#{@body.request_email},"#{@body.name}","first_tag new_tag",#{@body.home_page}
         CSV
 
         # csv, tag, tag_behaviour, dry_run, editor
@@ -1612,7 +1612,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       it 'appends when no tag_string is specified' do
         csv = <<-CSV.strip_heredoc
         #id,request_email,name,tag_string,home_page
-        #{ @body.id },#{ @body.request_email },"#{ @body.name }",,#{ @body.home_page }
+        #{@body.id},#{@body.request_email},"#{@body.name}",,#{@body.home_page}
         CSV
 
         # csv, tag, tag_behaviour, dry_run, editor
@@ -1625,7 +1625,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       it 'appends when a tag_string is specified' do
         csv = <<-CSV.strip_heredoc
         #id,request_email,name,tag_string,home_page
-        #{ @body.id },#{ @body.request_email },"#{ @body.name }",new_tag,#{ @body.home_page }
+        #{@body.id},#{@body.request_email},"#{@body.name}",new_tag,#{@body.home_page}
         CSV
 
         # csv, tag, tag_behaviour, dry_run, editor
@@ -1638,7 +1638,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       it 'replaces when no tag_string is specified' do
         csv = <<-CSV.strip_heredoc
         #id,request_email,name,tag_string,home_page
-        #{ @body.id },#{ @body.request_email },"#{ @body.name }",,#{ @body.home_page }
+        #{@body.id},#{@body.request_email},"#{@body.name}",,#{@body.home_page}
         CSV
 
         # csv, tag, tag_behaviour, dry_run, editor
@@ -1651,7 +1651,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       it 'replaces when a tag_string is specified' do
         csv = <<-CSV.strip_heredoc
         #id,request_email,name,tag_string,home_page
-        #{ @body.id },#{ @body.request_email },"#{ @body.name }",new_tag,#{ @body.home_page }
+        #{@body.id},#{@body.request_email},"#{@body.name}",new_tag,#{@body.home_page}
         CSV
 
         # csv, tag, tag_behaviour, dry_run, editor
@@ -1670,7 +1670,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       it 'created with tags, different tags in csv, add tags' do
         csv = <<-CSV.strip_heredoc
         #id,request_email,name,tag_string,home_page
-        #{ @body.id },#{ @body.request_email },"#{ @body.name }","first_tag new_tag",#{ @body.home_page }
+        #{@body.id},#{@body.request_email},"#{@body.name}","first_tag new_tag",#{@body.home_page}
         CSV
 
         # csv, tag, tag_behaviour, dry_run, editor
@@ -1683,7 +1683,7 @@ RSpec.describe PublicBody, " when loading CSV files" do
       it 'created with tags, different tags in csv, replace' do
         csv = <<-CSV.strip_heredoc
         #id,request_email,name,tag_string,home_page
-        #{ @body.id },#{ @body.request_email },"#{ @body.name }","first_tag new_tag",#{ @body.home_page }
+        #{@body.id},#{@body.request_email},"#{@body.name}","first_tag new_tag",#{@body.home_page}
         CSV
 
         # csv, tag, tag_behaviour, dry_run, editor

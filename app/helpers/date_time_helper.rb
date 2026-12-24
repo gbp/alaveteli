@@ -19,12 +19,12 @@ module DateTimeHelper
   # Raises ArgumentError if the format is unrecognized
   def simple_date(date, opts = {})
     opts = { format: :html }.merge(opts)
-    date_formatter = "simple_date_#{ opts[:format] }"
+    date_formatter = "simple_date_#{opts[:format]}"
 
     if respond_to?(date_formatter)
       send(date_formatter, date)
     else
-      raise ArgumentError, "Unrecognized format :#{ opts[:format] }"
+      raise ArgumentError, "Unrecognized format :#{opts[:format]}"
     end
   end
 

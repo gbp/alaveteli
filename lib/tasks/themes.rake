@@ -50,7 +50,7 @@ namespace :themes do
     # remove trailing slashes
     old_theme_directory.gsub!(/\/\z/, '')
 
-    moved_directory = "#{ old_theme_directory }-moved"
+    moved_directory = "#{old_theme_directory}-moved"
     begin
       File.rename old_theme_directory, moved_directory
     rescue Errno::ENOTEMPTY, Errno::EEXIST

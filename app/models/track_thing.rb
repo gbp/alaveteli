@@ -64,13 +64,13 @@ class TrackThing < ApplicationRecord
 
   def self.track_type_description(track_type)
     TranslatedConstants.track_types.
-      fetch(track_type) { raise "internal error #{ track_type }" }
+      fetch(track_type) { raise "internal error #{track_type}" }
   end
 
   def self.create_track_for_request(info_request)
     new(track_type: 'request_updates',
         info_request: info_request,
-        track_query: "request:#{ info_request.url_title }")
+        track_query: "request:#{info_request.url_title}")
   end
 
   def self.create_track_for_all_new_requests
@@ -85,9 +85,9 @@ class TrackThing < ApplicationRecord
   end
 
   def self.create_track_for_public_body(public_body, event_type = nil)
-    query = "requested_from:#{ public_body.url_name }"
+    query = "requested_from:#{public_body.url_name}"
     if InfoRequestEvent::EVENT_TYPES.include?(event_type)
-      query += " variety:#{ event_type }"
+      query += " variety:#{event_type}"
     end
     new(track_type: 'public_body_updates',
         public_body: public_body,
@@ -97,8 +97,8 @@ class TrackThing < ApplicationRecord
   def self.create_track_for_user(user)
     new(track_type: 'user_updates',
         tracked_user: user,
-        track_query: "requested_by:#{ user.url_name }" \
-        " OR commented_by: #{ user.url_name }")
+        track_query: "requested_by:#{user.url_name}" \
+        " OR commented_by: #{user.url_name}")
   end
 
   def self.create_track_for_search_query(query, variety_postfix = nil)
@@ -169,10 +169,10 @@ class TrackThing < ApplicationRecord
   private
 
   def params_for(track_type)
-    if respond_to?("#{ track_type }_params", true)
-      send("#{ track_type }_params")
+    if respond_to?("#{track_type}_params", true)
+      send("#{track_type}_params")
     else
-      raise "unknown tracking type #{ track_type }"
+      raise "unknown tracking type #{track_type}"
     end
   end
 

@@ -9,7 +9,7 @@ class AdminSpamAddressesController < AdminController
   def create
     @spam_address = SpamAddress.new(spam_address_params)
     if @spam_address.save
-      notice = "#{ @spam_address.email } has been added to the spam addresses list"
+      notice = "#{@spam_address.email} has been added to the spam addresses list"
       redirect_to admin_spam_addresses_path, notice: notice
     else
       @spam_addresses = SpamAddress.all
@@ -19,7 +19,7 @@ class AdminSpamAddressesController < AdminController
 
   def destroy
     @spam_address.destroy
-    notice = "#{ @spam_address.email } has been removed from the spam addresses list"
+    notice = "#{@spam_address.email} has been removed from the spam addresses list"
     redirect_to admin_spam_addresses_path, notice: notice
   end
 

@@ -27,7 +27,7 @@ class OutgoingMessage
 
       def letter(replacements = {})
         if replacements[:letter]
-          "\n\n#{ replacements[:letter] }"
+          "\n\n#{replacements[:letter]}"
         else
           ''
         end

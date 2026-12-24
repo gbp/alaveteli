@@ -931,9 +931,9 @@ class InfoRequest < ApplicationRecord
 
     if last_sent.nil?
       raise "internal error, last_event_forming_initial_request gets nil for " \
-            "request #{ id } outgoing messages count " \
-            "#{ outgoing_messages.size } all events: " \
-            "#{ info_request_events.to_yaml }"
+            "request #{id} outgoing messages count " \
+            "#{outgoing_messages.size} all events: " \
+            "#{info_request_events.to_yaml}"
     end
 
     last_sent
@@ -1663,7 +1663,7 @@ class InfoRequest < ApplicationRecord
     if will_be_rejected && response_rejection.reject(response_rejector.reason)
       # update without changing the updated_at field
       update_column(:rejected_incoming_count, rejected_incoming_count.next)
-      logger.info "Rejected incoming mail: #{ response_rejector.reason } request: #{ id }"
+      logger.info "Rejected incoming mail: #{response_rejector.reason} request: #{id}"
       false
     else
       true

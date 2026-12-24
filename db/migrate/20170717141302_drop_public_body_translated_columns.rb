@@ -17,10 +17,10 @@ class DropPublicBodyTranslatedColumns < ActiveRecord::Migration[4.2] # 4.1
 
           if translation.save
             puts "Created default locale translation for public body " \
-                 "#{ record.id }"
+                 "#{record.id}"
           else
             puts "WARNING: Could not create default locale translation for " \
-                 "public body #{ record.id }"
+                 "public body #{record.id}"
           end
         end
       end
@@ -53,7 +53,7 @@ class DropPublicBodyTranslatedColumns < ActiveRecord::Migration[4.2] # 4.1
         translated = record.translations.first unless translated.persisted?
 
         if translated.new_record? || translated.nil?
-          puts "No translations for public body #{ record.id }"
+          puts "No translations for public body #{record.id}"
           next
         end
 

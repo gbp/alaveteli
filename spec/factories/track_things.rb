@@ -26,8 +26,8 @@ FactoryBot.define do
       track_type { 'user_updates' }
       after(:create) do |track_thing, _evaluator|
         url_name = track_thing.tracked_user.url_name
-        track_thing.track_query = "requested_by:#{ url_name }" \
-                                  " OR commented_by: #{ url_name }"
+        track_thing.track_query = "requested_by:#{url_name}" \
+                                  " OR commented_by: #{url_name}"
         track_thing.save!
       end
     end
@@ -39,9 +39,9 @@ FactoryBot.define do
       end
       after(:create) do |track_thing, evaluator|
         track_thing.track_query = "requested_from:" \
-                                  "#{ track_thing.public_body.url_name }"
+                                  "#{track_thing.public_body.url_name}"
         if evaluator.variety
-          track_thing.track_query += " variety:#{ evaluator.variety }"
+          track_thing.track_query += " variety:#{evaluator.variety}"
         end
         track_thing.save!
       end
@@ -51,7 +51,7 @@ FactoryBot.define do
       track_type { 'request_updates' }
       after(:create) do |track_thing, _evaluator|
         track_thing.track_query = "request:" \
-                                  "#{ track_thing.info_request.url_title }"
+                                  "#{track_thing.info_request.url_title}"
         track_thing.save!
       end
     end

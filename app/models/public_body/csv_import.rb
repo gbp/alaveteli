@@ -152,7 +152,7 @@ module PublicBody::CsvImport
       AlaveteliLocalization.with_locale(locale) do
         changed = set_locale_fields_from_csv_row(is_new, locale, row, options)
         unless changed.empty?
-          options[:notes].push "line #{ line }: #{ edit_info[:action] } '#{ name }' (locale: #{ locale }):\n\t#{ changed.to_json }"
+          options[:notes].push "line #{line}: #{edit_info[:action]} '#{name}' (locale: #{locale}):\n\t#{changed.to_json}"
           self.last_edit_comment = edit_info[:comment]
           self.publication_scheme = publication_scheme || ""
           self.last_edit_editor = options[:editor]
@@ -161,8 +161,8 @@ module PublicBody::CsvImport
             save!
           rescue ActiveRecord::RecordInvalid
             errors.each do |error|
-              options[:errors].push "error: line #{ line }: " \
-                "#{ error.full_message } for authority '#{ name }'"
+              options[:errors].push "error: line #{line}: " \
+                "#{error.full_message} for authority '#{name}'"
             end
             next
           end

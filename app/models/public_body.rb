@@ -119,7 +119,7 @@ class PublicBody < ApplicationRecord
                unless: :no_xapian_reindex
 
   # Every public body except for the internal admin one is visible
-  scope :visible, -> { where("public_bodies.id <> #{ PublicBody.internal_admin_body.id }") }
+  scope :visible, -> { where("public_bodies.id <> #{PublicBody.internal_admin_body.id}") }
 
   acts_as_versioned
 

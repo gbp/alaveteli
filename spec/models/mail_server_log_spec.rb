@@ -350,7 +350,7 @@ RSpec.describe MailServerLog do
     context ':redact option is truthy' do
       it 'redacts the info request id hash' do
         log = FactoryBot.create(:mail_server_log)
-        line = log.line += " #{ log.info_request.incoming_email }"
+        line = log.line += " #{log.info_request.incoming_email}"
         idhash = log.info_request.idhash
         log.update!(line: line)
         expect(log.line(redact: true)).to_not include(idhash)
@@ -358,7 +358,7 @@ RSpec.describe MailServerLog do
 
       it 'redacts the info request id when decorated' do
         log = FactoryBot.create(:mail_server_log)
-        line = log.line += " #{ log.info_request.incoming_email }"
+        line = log.line += " #{log.info_request.incoming_email}"
         idhash = log.info_request.idhash
         log.update!(line: line)
         expect(log.line(redact: true, decorate: true).to_s).

@@ -61,7 +61,7 @@ RSpec.describe AlaveteliRateLimiter::IPRateLimiter do
 
       path =
         Pathname.
-          new(Rails.root + "tmp/#{ subject.rule.name }_ip_rate_limiter.pstore")
+          new(Rails.root + "tmp/#{subject.rule.name}_ip_rate_limiter.pstore")
 
       expected =
         AlaveteliRateLimiter::Backends::PStoreDatabase.new(path: path)
@@ -159,7 +159,7 @@ RSpec.describe AlaveteliRateLimiter::IPRateLimiter do
 
       path =
         Pathname.
-          new(Rails.root + "tmp/#{ rule.name }_ip_rate_limiter.pstore")
+          new(Rails.root + "tmp/#{rule.name}_ip_rate_limiter.pstore")
 
       backend =
         AlaveteliRateLimiter::Backends::PStoreDatabase.new(path: path)

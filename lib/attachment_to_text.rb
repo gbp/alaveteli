@@ -176,7 +176,7 @@ class AttachmentToText
         )
 
         # LibreOffice writes no output when it fails or times out
-        output = "#{ File.basename(file.path) }.txt"
+        output = "#{File.basename(file.path)}.txt"
         File.exist?(output) ? File.read(output) : ''
       end
     end
@@ -197,7 +197,7 @@ class AttachmentToText
           timeout: 5.minutes
         )
 
-        pdf = "#{ File.basename(file.path) }.pdf"
+        pdf = "#{File.basename(file.path)}.pdf"
 
         AlaveteliExternalCommand.run(
           'pdftotext', pdf, '-', binary_output: false, timeout: 5.minutes

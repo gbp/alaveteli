@@ -324,7 +324,7 @@ class MailServerLog < ApplicationRecord
     when :postfix
       PostfixLine
     else
-      raise "Unexpected MTA type: #{ mta }"
+      raise "Unexpected MTA type: #{mta}"
     end
   end
 

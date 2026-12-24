@@ -99,7 +99,7 @@ RSpec.describe Projects::InvitesController, spec_meta do
       it 'saves a post redirect' do
         post_redirect = get_last_post_redirect
 
-        expect(post_redirect.uri).to eq "/p/#{ project.invite_token }"
+        expect(post_redirect.uri).to eq "/p/#{project.invite_token}"
         expect(post_redirect.reason_params).to eq(web: 'To join this project')
       end
 
