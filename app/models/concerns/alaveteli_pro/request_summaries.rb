@@ -4,7 +4,7 @@ module AlaveteliPro
 
     included do
       has_one :request_summary, as: :summarisable,
-                                class_name: "AlaveteliPro::RequestSummary",
+                                class_name: 'AlaveteliPro::RequestSummary',
                                 dependent: :destroy
       after_commit :create_or_update_request_summary,
                    on: [:create, :update]
@@ -42,18 +42,18 @@ module AlaveteliPro
     end
 
     def request_summary_body
-      raise NotImplementedError("You must implement this method in the " \
-                                "class that includes this concern")
+      raise NotImplementedError('You must implement this method in the ' \
+                                'class that includes this concern')
     end
 
     def request_summary_public_body_names
-      raise NotImplementedError("You must implement this method in the " \
-                                "class that includes this concern")
+      raise NotImplementedError('You must implement this method in the ' \
+                                'class that includes this concern')
     end
 
     def request_summary_categories
-      raise NotImplementedError("You must implement this method in the " \
-                                "class that includes this concern")
+      raise NotImplementedError('You must implement this method in the ' \
+                                'class that includes this concern')
     end
   end
 end

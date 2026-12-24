@@ -136,12 +136,12 @@ module ReindexTask
 end
 
 namespace :reindex do
-  desc "Reindex events in batches"
+  desc 'Reindex events in batches'
   task events: :environment do
     reindex_log = Logger.new("#{Rails.root}/log/reindex_events.log")
-    last_id = ENV["LAST_EVENT_ID"] || 0
-    batch_size = (ENV["BATCH_SIZE"] || 300).to_i # default to 300
-    sleep_time = (ENV["SLEEP_TIME"] || 300).to_i # default to 5 minutes
+    last_id = ENV['LAST_EVENT_ID'] || 0
+    batch_size = (ENV['BATCH_SIZE'] || 300).to_i # default to 300
+    sleep_time = (ENV['SLEEP_TIME'] || 300).to_i # default to 5 minutes
 
     reindex_log.info("run started... #{Time.now}")
 
@@ -157,7 +157,7 @@ namespace :reindex do
         # wait so that the next batch gets collected by the next indexing run
         sleep sleep_time
       end
-      reindex_log.info("reindex queuing complete!")
+      reindex_log.info('reindex queuing complete!')
     rescue Exception => e
       reindex_log.error("** Error while processing event #{current_id}, " \
                         "last event successfully queued was: #{last_id}")
@@ -167,12 +167,12 @@ namespace :reindex do
     end
   end
 
-  desc "Reindex public bodies in batches"
+  desc 'Reindex public bodies in batches'
   task public_bodies: :environment do
     reindex_log = Logger.new("#{Rails.root}/log/reindex_public_bodies.log")
-    last_id = ENV["LAST_PUBLIC_BODY_ID"] || 0
-    batch_size = (ENV["BATCH_SIZE"] || 300).to_i # default to 300
-    sleep_time = (ENV["SLEEP_TIME"] || 300).to_i # default to 5 minutes
+    last_id = ENV['LAST_PUBLIC_BODY_ID'] || 0
+    batch_size = (ENV['BATCH_SIZE'] || 300).to_i # default to 300
+    sleep_time = (ENV['SLEEP_TIME'] || 300).to_i # default to 5 minutes
 
     reindex_log.info("run started... #{Time.now}")
 
@@ -188,7 +188,7 @@ namespace :reindex do
         # wait so that the next batch gets collected by the next indexing run
         sleep sleep_time
       end
-      reindex_log.info("reindex queuing complete!")
+      reindex_log.info('reindex queuing complete!')
     rescue Exception => e
       reindex_log.error("** Error while processing body #{current_id}, " \
                         "last body successfully queued was: #{last_id}")
@@ -198,12 +198,12 @@ namespace :reindex do
     end
   end
 
-  desc "Reindex users in batches"
+  desc 'Reindex users in batches'
   task users: :environment do
     reindex_log = Logger.new("#{Rails.root}/log/reindex_users.log")
-    last_id = ENV["LAST_USER_ID"] || 0
-    batch_size = (ENV["BATCH_SIZE"] || 300).to_i # default to 300
-    sleep_time = (ENV["SLEEP_TIME"] || 300).to_i # default to 5 minutes
+    last_id = ENV['LAST_USER_ID'] || 0
+    batch_size = (ENV['BATCH_SIZE'] || 300).to_i # default to 300
+    sleep_time = (ENV['SLEEP_TIME'] || 300).to_i # default to 5 minutes
 
     reindex_log.info("run started... #{Time.now}")
 
@@ -219,7 +219,7 @@ namespace :reindex do
         # wait so that the next batch gets collected by the next indexing run
         sleep sleep_time
       end
-      reindex_log.info("reindex queuing complete!")
+      reindex_log.info('reindex queuing complete!')
     rescue Exception => e
       reindex_log.error("** Error while processing user #{current_id}, " \
                         "last user successfully queued was: #{last_id}")

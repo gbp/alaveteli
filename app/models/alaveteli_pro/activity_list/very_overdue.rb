@@ -6,7 +6,7 @@ module AlaveteliPro
       end
 
       def call_to_action
-        _("Request an internal review")
+        _('Request an internal review')
       end
 
       def call_to_action_url

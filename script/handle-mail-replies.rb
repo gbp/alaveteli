@@ -101,6 +101,6 @@ def main(in_test_mode)
   end
 end
 
-in_test_mode = (ARGV[0] == "--test")
+in_test_mode = (ARGV[0] == '--test')
 status = main(in_test_mode)
 exit(status) if in_test_mode

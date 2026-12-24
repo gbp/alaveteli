@@ -41,7 +41,7 @@ RSpec.describe AlaveteliPro::Embargo, type: :model do
       embargo.embargo_duration = duration
       expect(embargo).to be_valid
     end
-    embargo.embargo_duration = "not_in_list"
+    embargo.embargo_duration = 'not_in_list'
     expect(embargo).not_to be_valid
   end
 
@@ -51,12 +51,12 @@ RSpec.describe AlaveteliPro::Embargo, type: :model do
   end
 
   it 'has an embargo duration of three months by default' do
-    expect(AlaveteliPro::Embargo.new.embargo_duration).to eq "3_months"
+    expect(AlaveteliPro::Embargo.new.embargo_duration).to eq '3_months'
   end
 
   it 'allows the embargo duration to be set' do
-    expect(AlaveteliPro::Embargo.new(embargo_duration: "6_months").
-      embargo_duration).to eq "6_months"
+    expect(AlaveteliPro::Embargo.new(embargo_duration: '6_months').
+      embargo_duration).to eq '6_months'
   end
 
   describe 'setting publish_at' do
@@ -64,14 +64,14 @@ RSpec.describe AlaveteliPro::Embargo, type: :model do
 
     it 'sets publish_at from duration during creation' do
       embargo = AlaveteliPro::Embargo.create(info_request: info_request,
-                               embargo_duration: "3_months")
+                               embargo_duration: '3_months')
       expect(embargo.publish_at).to eq AlaveteliPro::Embargo.three_months_from_now
     end
 
     it "doesn't set publish_at from duration if its already set" do
       embargo = AlaveteliPro::Embargo.create(info_request: info_request,
                                publish_at: Time.zone.now.beginning_of_day,
-                               embargo_duration: "3_months")
+                               embargo_duration: '3_months')
       expect(embargo.publish_at).to eq Time.zone.today
     end
   end
@@ -81,7 +81,7 @@ RSpec.describe AlaveteliPro::Embargo, type: :model do
 
     it 'sets expiring_notification_at from publish_at during creation' do
       embargo = AlaveteliPro::Embargo.create(info_request: info_request,
-                                             embargo_duration: "3_months")
+                                             embargo_duration: '3_months')
       expect(embargo).to be_valid
       expect(embargo.persisted?).to be true
       expected = AlaveteliPro::Embargo.three_months_from_now - 1.week
@@ -91,7 +91,7 @@ RSpec.describe AlaveteliPro::Embargo, type: :model do
     it "doesn't set expiring_notification_at if it's already set" do
       embargo = AlaveteliPro::Embargo.create(
         info_request: info_request,
-        embargo_duration: "3_months",
+        embargo_duration: '3_months',
         expiring_notification_at: Time.zone.now.beginning_of_day)
       expect(embargo.expiring_notification_at).to eq Time.zone.today
     end
@@ -299,7 +299,7 @@ RSpec.describe AlaveteliPro::Embargo, type: :model do
   describe '#calculate_expiring_notification_at' do
     let(:embargo) { FactoryBot.create(:embargo) }
 
-    it "returns a date 1 week less than the publish_at" do
+    it 'returns a date 1 week less than the publish_at' do
       expected = embargo.publish_at - 1.week
       expect(embargo.calculate_expiring_notification_at).to eq expected
     end
@@ -400,7 +400,7 @@ RSpec.describe AlaveteliPro::Embargo, type: :model do
       end
 
       context "if it's run just once after the extension" do
-        it "only logs an event for the later expiry" do
+        it 'only logs an event for the later expiry' do
           expiring_soon_embargo.extend(embargo_extension)
           travel_to(expiring_soon_embargo.publish_at - 6.days) do
             expect { log_expiring_events }.to change { event_count }.by(1)
@@ -409,15 +409,15 @@ RSpec.describe AlaveteliPro::Embargo, type: :model do
       end
     end
 
-    context "when the request has use_notifications: true" do
-      it "notifies the user of the event" do
+    context 'when the request has use_notifications: true' do
+      it 'notifies the user of the event' do
         expect { log_expiring_events }.
           to change { Notification.count }.by(2)
       end
     end
 
-    context "when the request has use_notifications: false" do
-      it "does not notify the user of the event" do
+    context 'when the request has use_notifications: false' do
+      it 'does not notify the user of the event' do
         log_expiring_events
         non_notifications_event = InfoRequestEvent.where(
           event_type: 'embargo_expiring',

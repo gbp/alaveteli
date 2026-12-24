@@ -7,7 +7,7 @@ namespace :reminder do
     ReminderMailer.public_holidays(
                      config['CONTACT_NAME'],
                      config['CONTACT_EMAIL'],
-                     "Reminder - update public holidays"
+                     'Reminder - update public holidays'
                    ).deliver_now
   end
 end

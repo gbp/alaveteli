@@ -77,7 +77,7 @@ RSpec.describe User, 'associations' do
   end
 end
 
-RSpec.describe User, "making up the URL name" do
+RSpec.describe User, 'making up the URL name' do
   before do
     @user = User.new
   end
@@ -95,7 +95,7 @@ RSpec.describe User, "making up the URL name" do
   end
 end
 
-RSpec.describe User, "banning the user" do
+RSpec.describe User, 'banning the user' do
   it 'does not change the URL name' do
     user = FactoryBot.create(:user, name: 'nasty user 123')
     user.update(ban_text: 'You are banned')
@@ -114,7 +114,7 @@ RSpec.describe User, "banning the user" do
   end
 end
 
-RSpec.describe User, "showing the name" do
+RSpec.describe User, 'showing the name' do
   before do
     @user = User.new
     @user.name = 'Some Name '
@@ -126,7 +126,7 @@ RSpec.describe User, "showing the name" do
 
   describe 'if user has been banned' do
     before do
-      @user.ban_text = "Naughty user"
+      @user.ban_text = 'Naughty user'
     end
 
     it 'should show an "Account suspended" suffix' do
@@ -388,7 +388,7 @@ RSpec.describe User, 'when saving' do
   end
 end
 
-RSpec.describe User, "when reindexing referencing models" do
+RSpec.describe User, 'when reindexing referencing models' do
   let(:user) { FactoryBot.create(:user) }
   let!(:comment) { FactoryBot.create(:comment, :with_event, user: user) }
   let(:comment_event) { comment.reload.info_request_events.last }
@@ -441,16 +441,16 @@ RSpec.describe User, "when reindexing referencing models" do
   end
 end
 
-RSpec.describe User, "when checking abilities" do
+RSpec.describe User, 'when checking abilities' do
   before do
     @user = users(:bob_smith_user)
   end
 
-  it "should not get admin links" do
+  it 'should not get admin links' do
     expect(@user.admin_page_links?).to be false
   end
 
-  it "should not exceed limits" do
+  it 'should not exceed limits' do
     expect(@user.exceeded_request_limits?).to be false
     expect(@user.exceeded_followup_limits?).to be false
     expect(@user.exceeded_comment_limits?).to be false
@@ -505,35 +505,35 @@ RSpec.describe User, 'previous names' do
   end
 end
 
-RSpec.describe User, " when making name and email address" do
-  it "should generate a name and email" do
+RSpec.describe User, ' when making name and email address' do
+  it 'should generate a name and email' do
     @user = User.new
-    @user.name = "Sensible User"
-    @user.email = "sensible@localhost"
+    @user.name = 'Sensible User'
+    @user.email = 'sensible@localhost'
 
-    expect(@user.name_and_email).to eq("Sensible User <sensible@localhost>")
+    expect(@user.name_and_email).to eq('Sensible User <sensible@localhost>')
   end
 
-  it "should quote name and email with funny characters in the name" do
+  it 'should quote name and email with funny characters in the name' do
     @user = User.new
-    @user.name = "Silly @ User"
-    @user.email = "silly@localhost"
+    @user.name = 'Silly @ User'
+    @user.email = 'silly@localhost'
 
-    expect(@user.name_and_email).to eq("\"Silly @ User\" <silly@localhost>")
+    expect(@user.name_and_email).to eq('"Silly @ User" <silly@localhost>')
   end
 end
 
 # TODO: not finished
-RSpec.describe User, "when setting a profile photo" do
+RSpec.describe User, 'when setting a profile photo' do
   before do
     @user = User.new
-    @user.name = "Sensible User"
-    @user.email = "sensible@localhost"
-    @user.password = "sensiblepassword"
+    @user.name = 'Sensible User'
+    @user.email = 'sensible@localhost'
+    @user.password = 'sensiblepassword'
   end
 
-  it "should attach it to the user" do
-    data = load_file_fixture("parrot.png")
+  it 'should attach it to the user' do
+    data = load_file_fixture('parrot.png')
     profile_photo = ProfilePhoto.new(data: data)
     @user.set_profile_photo(profile_photo)
     expect(profile_photo.user).to eq(@user)
@@ -602,19 +602,19 @@ RSpec.describe User, '#should_be_emailed?' do
   end
 end
 
-RSpec.describe User, "when emails have bounced" do
-  it "should record bounces" do
-    User.record_bounce_for_email("bob@localhost", "A bounce message")
+RSpec.describe User, 'when emails have bounced' do
+  it 'should record bounces' do
+    User.record_bounce_for_email('bob@localhost', 'A bounce message')
 
-    user = User.find_user_by_email("bob@localhost")
+    user = User.find_user_by_email('bob@localhost')
     expect(user.email_bounced_at).not_to be_nil
-    expect(user.email_bounce_message).to eq("A bounce message")
+    expect(user.email_bounce_message).to eq('A bounce message')
   end
 
   it 'records valid UTF-8 for a bounce message with invalid UTF-8' do
-    User.record_bounce_for_email("bob@localhost", "Invalid utf-8 \x96")
-    user = User.find_user_by_email("bob@localhost")
-    expect(user.email_bounce_message).to eq("Invalid utf-8 –")
+    User.record_bounce_for_email('bob@localhost', "Invalid utf-8 \x96")
+    user = User.find_user_by_email('bob@localhost')
+    expect(user.email_bounce_message).to eq('Invalid utf-8 –')
   end
 end
 
@@ -744,7 +744,7 @@ RSpec.describe User do
   describe '.cached_urls' do
     it 'includes the correct paths' do
       user = FactoryBot.create(:user)
-      expect(user.cached_urls).to eq(["/user/" + user.url_name])
+      expect(user.cached_urls).to eq(['/user/' + user.url_name])
     end
   end
 
@@ -766,7 +766,7 @@ RSpec.describe User do
   describe '#password=' do
     it 'creates a hashed password when the password is set' do
       expect(subject.hashed_password).to be_nil
-      subject.password = "a test password"
+      subject.password = 'a test password'
       expect(subject.hashed_password).not_to be_nil
     end
   end
@@ -2051,7 +2051,7 @@ RSpec.describe User do
   end
 
   describe 'pro scope' do
-    it "only includes pro user" do
+    it 'only includes pro user' do
       pro_user = FactoryBot.create(:pro_user)
       user = FactoryBot.create(:user)
       expect(User.pro.include?(pro_user)).to be true
@@ -2072,7 +2072,7 @@ RSpec.describe User do
       FactoryBot.create(:resent_event, info_request: info_request)
     end
 
-    it "returns events in descending created_at order" do
+    it 'returns events in descending created_at order' do
       expect(user.info_request_events.first).to eq resent_event
       expect(user.info_request_events.second).to eq comment_event
       expect(user.info_request_events.third).to eq response_event
@@ -2201,7 +2201,7 @@ RSpec.describe User do
                                daily_summary_minute: 56)
     end
 
-    context "when the time is in the future" do
+    context 'when the time is in the future' do
       let(:expected_time) { Time.zone.now.change(hour: 7, min: 56) }
 
       it "returns today's date with the daily summary time set" do
@@ -2212,7 +2212,7 @@ RSpec.describe User do
       end
     end
 
-    context "when the time is in the past" do
+    context 'when the time is in the past' do
       let(:expected_time) { Time.zone.now.change(hour: 7, min: 56) + 1.day }
 
       it "returns tomorrow's date with the daily summary time set" do
@@ -2246,16 +2246,16 @@ RSpec.describe User do
     end
   end
 
-  describe "#notify" do
+  describe '#notify' do
     let(:info_request_event) { FactoryBot.create(:response_event) }
     let(:user) { info_request_event.info_request.user }
 
-    it "creates a notification" do
+    it 'creates a notification' do
       expect { user.notify(info_request_event) }.
         to change { Notification.count }.by 1
     end
 
-    it "calls notification_frequency" do
+    it 'calls notification_frequency' do
       expect(user).to receive(:notification_frequency)
       user.notify(info_request_event)
     end
@@ -2283,7 +2283,7 @@ RSpec.describe User do
     end
   end
 
-  describe "#flipper_id" do
+  describe '#flipper_id' do
     let(:user) { FactoryBot.create(:user) }
 
     it "returns the user's id, prefixed with the class name" do
@@ -2412,8 +2412,8 @@ RSpec.describe User do
 
     let(:user) { FactoryBot.build(:user) }
 
-    it "adds anchors with rel nofollow links to plain text links" do
-      user.about_me = link = "http://example.com"
+    it 'adds anchors with rel nofollow links to plain text links' do
+      user.about_me = link = 'http://example.com'
       is_expected.to include(%Q[<a href="#{link}" rel="nofollow">#{link}</a>])
     end
   end

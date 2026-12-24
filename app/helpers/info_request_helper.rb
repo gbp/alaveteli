@@ -5,7 +5,7 @@ module InfoRequestHelper
 
   def status_text(info_request, opts = {})
     if info_request.awaiting_description
-      status = "awaiting_description"
+      status = 'awaiting_description'
     else
       status = info_request.calculate_status
     end
@@ -69,9 +69,9 @@ module InfoRequestHelper
     str += content_tag(:strong,
                        simple_date(info_request.date_response_required_by))
     str += ' '
-    str += "("
+    str += '('
     str += details_help_link(info_request.public_body)
-    str += ")."
+    str += ').'
   end
 
   def status_text_waiting_response_overdue(info_request, _opts = {})
@@ -92,9 +92,9 @@ module InfoRequestHelper
     str += content_tag(:strong,
                        simple_date(info_request.date_response_required_by))
     str += ' '
-    str += "("
+    str += '('
     str += details_help_link(info_request.public_body)
-    str += ")"
+    str += ')'
   end
 
   def status_text_waiting_response_very_overdue(info_request, _opts = {})
@@ -110,9 +110,9 @@ module InfoRequestHelper
                public_body_link: public_body_link(info_request.public_body))
     end
     str += ' '
-    str += "("
+    str += '('
     str += details_help_link(info_request.public_body)
-    str += ")."
+    str += ').'
 
     unless info_request.is_external?
       str += ' '
@@ -161,7 +161,7 @@ module InfoRequestHelper
       str += ' '
       str += _('Please')
       str += ' '
-      str += link_to _("send a follow up message"),
+      str += link_to _('send a follow up message'),
                      respond_to_last_path(info_request)
       str += '.'
     else
@@ -174,7 +174,7 @@ module InfoRequestHelper
         str += _('If you are {{user_link}}, please',
                  user_link: user_link_for_request(info_request))
         str += ' '
-        str += link_to _("sign in"), signin_path(r: redirect_to)
+        str += link_to _('sign in'), signin_path(r: redirect_to)
         str += ' '
         str += _('to send a follow up message.')
       end
@@ -279,11 +279,11 @@ module InfoRequestHelper
     image = if File.exist?(full_filename)
       "content_type/#{ img_filename }"
     else
-      "content_type/icon_unknown.png"
+      'content_type/icon_unknown.png'
     end
 
-    link_to image_tag(image, class: "attachment__image",
-                             alt: "Attachment"),
+    link_to image_tag(image, class: 'attachment__image',
+                             alt: 'Attachment'),
             attachment_path(attachment),
             'aria-hidden': true
   end

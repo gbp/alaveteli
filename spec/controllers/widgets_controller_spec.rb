@@ -65,7 +65,7 @@ RSpec.describe WidgetsController do
 
     it 'should not send an x-frame-options header' do
       get :show, params: { request_url_title: @info_request.url_title }
-      expect(response.headers["X-Frame-Options"]).to be_nil
+      expect(response.headers['X-Frame-Options']).to be_nil
     end
 
     context 'for a non-logged-in user with a tracking cookie' do
@@ -173,7 +173,7 @@ RSpec.describe WidgetsController do
         @info_request.prominence = 'hidden'
         @info_request.save!
         get :show, params: { request_url_title: @info_request.url_title }
-        expect(response.code).to eq("403")
+        expect(response.code).to eq('403')
       end
 
       it 'does not look for an existing vote' do
@@ -223,7 +223,7 @@ RSpec.describe WidgetsController do
         @info_request.prominence = 'hidden'
         @info_request.save!
         get :show, params: { request_url_title: @info_request.url_title }
-        expect(response.code).to eq("403")
+        expect(response.code).to eq('403')
       end
     end
   end

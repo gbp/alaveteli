@@ -15,7 +15,7 @@ RSpec.describe AlaveteliPro::AccountMailer do
                      message
     end
 
-    it "sends the email to the pro contact address" do
+    it 'sends the email to the pro contact address' do
       expect(@message.to).to eq [AlaveteliConfiguration.pro_contact_email]
     end
 
@@ -28,7 +28,7 @@ RSpec.describe AlaveteliPro::AccountMailer do
     end
 
     it 'has a subject including "account request"' do
-      expect(@message.subject).to match("account request")
+      expect(@message.subject).to match('account request')
     end
 
     it 'includes the email address' do

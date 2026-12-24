@@ -75,7 +75,7 @@ module ReadOnly
   def check_read_only_feature(feature)
     return false unless read_only_feature?(feature)
 
-    flash[:notice] = _("{{site_name}} is currently in maintenance. {{message}}",
+    flash[:notice] = _('{{site_name}} is currently in maintenance. {{message}}',
                        site_name: site_name, message: read_only_message)
 
     redirect_to frontpage_url

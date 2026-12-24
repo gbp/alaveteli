@@ -6,7 +6,7 @@ RSpec.describe RequestMailbox do
       ActionMailer::Base.deliveries = []
     end
 
-    it "should append it to the appropriate request" do
+    it 'should append it to the appropriate request' do
       ir = info_requests(:fancy_dog_request)
       expect(ir.incoming_messages.count).to eq(1) # in the fixture
       receive_incoming_mail('incoming-request-plain.eml',
@@ -22,7 +22,7 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    it "should append it to the appropriate request if there is only one guess of information request" do
+    it 'should append it to the appropriate request if there is only one guess of information request' do
       ir = info_requests(:fancy_dog_request)
       expect(ir.incoming_messages.count).to eq(1) # in the fixture
       receive_incoming_mail(
@@ -31,7 +31,7 @@ RSpec.describe RequestMailbox do
       )
       expect(ir.incoming_messages.count).to eq(2) # one more arrives
       expect(ir.info_request_events[-1].incoming_message_id).not_to be_nil
-      expect(ir.info_request_events[-2].params[:editor]).to eq("automatic")
+      expect(ir.info_request_events[-2].params[:editor]).to eq('automatic')
 
       deliveries = ActionMailer::Base.deliveries
       expect(deliveries.size).to eq(1)
@@ -41,7 +41,7 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    it "should append the email to each exact request address, unless that request has already received the email" do
+    it 'should append the email to each exact request address, unless that request has already received the email' do
       ir = info_requests(:fancy_dog_request)
       inbound_email = <<~EML
         From: EMAIL_FROM
@@ -120,7 +120,7 @@ RSpec.describe RequestMailbox do
       expect(info_request_2.incoming_messages.count).to eq(1)
     end
 
-    it "should store mail in holding pen and send to admin when the email is not to any information request" do
+    it 'should store mail in holding pen and send to admin when the email is not to any information request' do
       ir = info_requests(:fancy_dog_request)
       expect(ir.incoming_messages.count).to eq(1)
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(0)
@@ -130,7 +130,7 @@ RSpec.describe RequestMailbox do
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(1)
       last_event = InfoRequest.holding_pen_request.info_request_events.last
       expect(last_event.params[:rejected_reason]).
-        to eq("Could not identify the request from the email address")
+        to eq('Could not identify the request from the email address')
 
       deliveries = ActionMailer::Base.deliveries
       expect(deliveries.size).to eq(1)
@@ -139,13 +139,13 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    it "puts messages with a malformed To: in the holding pen" do
+    it 'puts messages with a malformed To: in the holding pen' do
       request = FactoryBot.create(:info_request)
       receive_incoming_mail('incoming-request-plain.eml', to: 'asdfg')
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(1)
     end
 
-    it "attaches messages with an info request address in the Received headers to the appropriate request" do
+    it 'attaches messages with an info request address in the Received headers to the appropriate request' do
       ir = info_requests(:fancy_dog_request)
       expect(ir.incoming_messages.count).to eq(1) # in the fixture
       mail_content = <<~EOF
@@ -170,7 +170,7 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    it "should parse attachments from mails sent with apple mail" do
+    it 'should parse attachments from mails sent with apple mail' do
       ir = info_requests(:fancy_dog_request)
       expect(ir.incoming_messages.count).to eq(1)
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(0)
@@ -180,7 +180,7 @@ RSpec.describe RequestMailbox do
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(1)
       last_event = InfoRequest.holding_pen_request.info_request_events.last
       expect(last_event.params[:rejected_reason]).
-        to eq("Could not identify the request from the email address")
+        to eq('Could not identify the request from the email address')
 
       im = IncomingMessage.last
       # Check that the attachments haven't been somehow loaded from a
@@ -201,7 +201,7 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    it "should store mail in holding pen and send to admin when the from email is empty and only authorities can reply" do
+    it 'should store mail in holding pen and send to admin when the from email is empty and only authorities can reply' do
       ir = info_requests(:fancy_dog_request)
       ir.allow_new_responses_from = 'authority_only'
       ir.handle_rejected_responses = 'holding_pen'
@@ -210,7 +210,7 @@ RSpec.describe RequestMailbox do
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(0)
       receive_incoming_mail('incoming-request-plain.eml',
                              to: ir.incoming_email,
-                             from: "")
+                             from: '')
       expect(ir.incoming_messages.count).to eq(1)
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(1)
       last_event = InfoRequest.holding_pen_request.info_request_events.last
@@ -224,7 +224,7 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    it "should store mail in holding pen and send to admin when the from email is unknown and only authorities can reply" do
+    it 'should store mail in holding pen and send to admin when the from email is unknown and only authorities can reply' do
       ir = info_requests(:fancy_dog_request)
       ir.allow_new_responses_from = 'authority_only'
       ir.handle_rejected_responses = 'holding_pen'
@@ -233,7 +233,7 @@ RSpec.describe RequestMailbox do
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(0)
       receive_incoming_mail('incoming-request-plain.eml',
                             to: ir.incoming_email,
-                            from: "frob@nowhere.com")
+                            from: 'frob@nowhere.com')
       expect(ir.incoming_messages.count).to eq(1)
       expect(InfoRequest.holding_pen_request.incoming_messages.count).to eq(1)
       last_event = InfoRequest.holding_pen_request.info_request_events.last
@@ -247,7 +247,7 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    context "when sent from known spam address" do
+    context 'when sent from known spam address' do
       before do
         @spam_address = FactoryBot.create(:spam_address)
       end
@@ -309,11 +309,11 @@ RSpec.describe RequestMailbox do
       mail = deliveries[0]
       expect(mail.to).to eq(['geraldinequango@localhost'])
       expect(mail.multipart?).to eq(false)
-      expect(mail.body).to include("marked to no longer receive responses")
+      expect(mail.body).to include('marked to no longer receive responses')
       deliveries.clear
     end
 
-    it "should return incoming mail to sender if not authority when a request is stopped for non-authority spam" do
+    it 'should return incoming mail to sender if not authority when a request is stopped for non-authority spam' do
       # mark request as anti-spam
       ir = info_requests(:fancy_dog_request)
       ir.allow_new_responses_from = 'authority_only'
@@ -325,7 +325,7 @@ RSpec.describe RequestMailbox do
       expect(ir.incoming_messages.count).to eq(1) # in the fixture
       receive_incoming_mail('incoming-request-plain.eml',
                             to: ir.incoming_email,
-                            from: "Geraldine <geraldinequango@localhost>")
+                            from: 'Geraldine <geraldinequango@localhost>')
       expect(ir.incoming_messages.count).to eq(2) # one more arrives
 
       # ... should get "responses arrived" message for original requester
@@ -340,7 +340,7 @@ RSpec.describe RequestMailbox do
       expect(ir.incoming_messages.count).to eq(2) # in fixture and above
       receive_incoming_mail('incoming-request-plain.eml',
                             to: ir.incoming_email,
-                            from: "dummy-address@dummy.localhost")
+                            from: 'dummy-address@dummy.localhost')
       expect(ir.incoming_messages.count).to eq(2) # nothing should arrive
 
       # ... should be a bounce message back to sender
@@ -351,7 +351,7 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    it "discards rejected responses with a malformed From: when set to bounce" do
+    it 'discards rejected responses with a malformed From: when set to bounce' do
       ir = info_requests(:fancy_dog_request)
       ir.allow_new_responses_from = 'nobody'
       ir.handle_rejected_responses = 'bounce'
@@ -360,7 +360,7 @@ RSpec.describe RequestMailbox do
 
       receive_incoming_mail('incoming-request-plain.eml',
                             to: ir.incoming_email,
-                            from: "")
+                            from: '')
       expect(ir.incoming_messages.count).to eq(1)
 
       deliveries = ActionMailer::Base.deliveries
@@ -368,7 +368,7 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    it "should send all new responses to holding pen if a request is marked to do so" do
+    it 'should send all new responses to holding pen if a request is marked to do so' do
       # mark request as anti-spam
       ir = info_requests(:fancy_dog_request)
       ir.allow_new_responses_from = 'nobody'
@@ -397,7 +397,7 @@ RSpec.describe RequestMailbox do
       deliveries.clear
     end
 
-    it "should destroy the messages sent to a request if marked to do so" do
+    it 'should destroy the messages sent to a request if marked to do so' do
       ActionMailer::Base.deliveries.clear
       # mark request as anti-spam
       ir = info_requests(:fancy_dog_request)

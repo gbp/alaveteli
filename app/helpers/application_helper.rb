@@ -48,7 +48,7 @@ module ApplicationHelper
       end
     end
 
-    error_messages = "".html_safe
+    error_messages = ''.html_safe
 
     objects.each do |object|
       object.errors.each do |error|
@@ -80,7 +80,7 @@ module ApplicationHelper
     ago_text = _('{{length_of_time}} ago', length_of_time: time_ago_in_words(date))
     text = ago_text if ago_only
 
-    exact_date = I18n.l(date, format: "%e %B %Y %H:%M:%S")
+    exact_date = I18n.l(date, format: '%e %B %Y %H:%M:%S')
     text ||= "#{exact_date} (#{ago_text})" if ago
 
     time_tag(date, text || exact_date, title: date)
@@ -114,10 +114,10 @@ module ApplicationHelper
     file_path =
       if theme_installed?
         view_paths.paths.first.to_s.
-          gsub("/lib/views", "/app/assets/#{asset_path}")
+          gsub('/lib/views', "/app/assets/#{asset_path}")
       else
         view_paths.paths.first.to_s.
-          gsub("/app/views", "/app/assets/#{asset_path}")
+          gsub('/app/views', "/app/assets/#{asset_path}")
       end
     File.exist?(file_path)
   end
@@ -176,7 +176,7 @@ module ApplicationHelper
     cacheable_param_list = %w[controller action view]
     return if params.empty? || (params.keys - cacheable_param_list).any?
 
-    ["request-list", params[:view]]
+    ['request-list', params[:view]]
   end
 
   def event_description(event)

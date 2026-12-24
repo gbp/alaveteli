@@ -21,8 +21,8 @@ RSpec.describe Comment do
 
   describe '.visible' do
     before(:each) do
-      @visible_request = FactoryBot.create(:info_request, prominence: "normal")
-      @hidden_request = FactoryBot.create(:info_request, prominence: "hidden")
+      @visible_request = FactoryBot.create(:info_request, prominence: 'normal')
+      @hidden_request = FactoryBot.create(:info_request, prominence: 'hidden')
     end
 
     it 'should treat new comments to be visible by default' do
@@ -75,7 +75,7 @@ RSpec.describe Comment do
       expect(Comment.not_embargoed.include?(@embargoed_comment)).to be false
     end
 
-    it "includes comments on requests without embargoes" do
+    it 'includes comments on requests without embargoes' do
       expect(Comment.not_embargoed.include?(@request_comment)).to be true
     end
   end
@@ -216,8 +216,8 @@ RSpec.describe Comment do
   describe '.cached_urls' do
     it 'includes the correct paths' do
       comment = FactoryBot.create(:comment)
-      request_path = "/request/" + comment.info_request.url_title
-      user_wall_path = "/user/" + comment.user.url_name + "/wall"
+      request_path = '/request/' + comment.info_request.url_title
+      user_wall_path = '/user/' + comment.user.url_name + '/wall'
       expect(comment.cached_urls).to eq([request_path, user_wall_path])
     end
   end
@@ -263,8 +263,8 @@ RSpec.describe Comment do
 
     let(:comment) { FactoryBot.build(:comment) }
 
-    it "adds anchors with rel nofollow links to plain text links" do
-      comment.body = link = "http://example.com"
+    it 'adds anchors with rel nofollow links to plain text links' do
+      comment.body = link = 'http://example.com'
       is_expected.to include(%Q[<a href="#{link}" rel="nofollow">#{link}</a>])
     end
   end
@@ -282,30 +282,30 @@ RSpec.describe Comment do
     let(:user) { FactoryBot.create(:user) }
 
     it 'sets attention_requested to true' do
-      comment.report!("Vexatious comment", "Comment is bad, please hide", user)
+      comment.report!('Vexatious comment', 'Comment is bad, please hide', user)
       expect(comment.attention_requested).to eq(true)
     end
 
     it 'sends a message a message to admins' do
-      expected = "FOI response requires admin (waiting_response) " \
+      expected = 'FOI response requires admin (waiting_response) ' \
                  "- #{comment.info_request.title}"
-      comment.report!("Vexatious comment", "Comment is bad, please hide", user)
+      comment.report!('Vexatious comment', 'Comment is bad, please hide', user)
       notification = ActionMailer::Base.deliveries.last
       expect(notification.subject).to eq(expected)
     end
 
     it 'prepends the reason to the message before sending' do
       expected = "Reason: Vexatious comment\n\nComment is bad, please hide"
-      comment.report!("Vexatious comment", "Comment is bad, please hide", user)
+      comment.report!('Vexatious comment', 'Comment is bad, please hide', user)
       notification = ActionMailer::Base.deliveries.last
       expect(notification.body).to match(expected)
     end
 
-    it "includes a note about the comment in the admin email" do
+    it 'includes a note about the comment in the admin email' do
       expected =
-        "The user wishes to draw attention to the comment: " \
+        'The user wishes to draw attention to the comment: ' \
         "#{comment_url(comment, host: AlaveteliConfiguration.domain)}"
-      comment.report!("Vexatious comment", "Comment is bad, please hide", user)
+      comment.report!('Vexatious comment', 'Comment is bad, please hide', user)
       notification = ActionMailer::Base.deliveries.last
       expect(notification.body).to match(expected)
     end
@@ -313,15 +313,15 @@ RSpec.describe Comment do
     it 'logs the report_comment event' do
       comment.info_request_events.
         where(event_type: 'report_comment').destroy_all
-      comment.report!("Vexatious comment", "Comment is bad, please hide", user)
+      comment.report!('Vexatious comment', 'Comment is bad, please hide', user)
       comment.reload
       most_recent_event = comment.info_request_events.last
 
       expect(most_recent_event.event_type).to eq('report_comment')
       expect(most_recent_event.params).
-        to include(reason: "Vexatious comment")
+        to include(reason: 'Vexatious comment')
       expect(most_recent_event.params).
-        to include(message: "Comment is bad, please hide")
+        to include(message: 'Comment is bad, please hide')
     end
   end
 
@@ -334,7 +334,7 @@ RSpec.describe Comment do
     end
 
     it 'returns the last report event' do
-      comment.report!("Vexatious comment", "report", user)
+      comment.report!('Vexatious comment', 'report', user)
       comment.info_request.log_event(
         'edit_comment',
         comment_id: comment.id,
@@ -344,8 +344,8 @@ RSpec.describe Comment do
       )
       comment.reload
 
-      expect(comment.info_request_events.last.event_type).to eq("edit_comment")
-      expect(comment.last_report.event_type).to eq("report_comment")
+      expect(comment.info_request_events.last.event_type).to eq('edit_comment')
+      expect(comment.last_report.event_type).to eq('report_comment')
     end
   end
 
@@ -359,7 +359,7 @@ RSpec.describe Comment do
 
     it 'returns the expected timestamp' do
       expected = DateTime.now
-      comment.report!("Vexatious comment", "reported", user)
+      comment.report!('Vexatious comment', 'reported', user)
       expect(comment.reload.last_reported_at).
         to be_within(3.seconds).of(expected)
     end

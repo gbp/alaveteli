@@ -29,9 +29,9 @@ namespace :xapian do
   desc 'Completely rebuilds Xapian search index (must specify all models)'
   task destroy_and_rebuild_index: :environment do
     def coerce_arg(arg, default)
-      if arg == "false"
+      if arg == 'false'
         false
-      elsif arg == "true"
+      elsif arg == 'true'
         true
       elsif arg.nil?
         default
@@ -40,10 +40,10 @@ namespace :xapian do
       end
     end
     if ENV['models'].nil?
-      raise "specify ALL your models with models=\"ModelName1 ModelName2\" as parameter"
+      raise 'specify ALL your models with models="ModelName1 ModelName2" as parameter'
     end
     ActsAsXapian.destroy_and_rebuild_index(
-                               ENV['models'].split(" ").map(&:constantize),
+                               ENV['models'].split(' ').map(&:constantize),
                                coerce_arg(ENV['verbose'], false),
                                coerce_arg(ENV['terms'], true),
                                coerce_arg(ENV['values'], true),
@@ -55,10 +55,10 @@ namespace :xapian do
   desc 'Run a query, return YAML of results'
   task query: :environment do
     if ENV['models'].nil?
-      raise "specify models=\"ModelName1 ModelName2\" as parameter"
+      raise 'specify models="ModelName1 ModelName2" as parameter'
     end
-    raise "specify query=\"your terms\" as parameter" if ENV['query'].nil?
-    s = ActsAsXapian::Search.new(ENV['models'].split(" ").map(&:constantize),
+    raise 'specify query="your terms" as parameter' if ENV['query'].nil?
+    s = ActsAsXapian::Search.new(ENV['models'].split(' ').map(&:constantize),
                                  ENV['query'],
                                  offset: (ENV['offset'] || 0), limit: (ENV['limit'] || 10),
                                  sort_by_prefix: (ENV['sort_by_prefix'] || nil),

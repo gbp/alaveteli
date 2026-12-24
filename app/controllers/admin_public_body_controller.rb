@@ -45,7 +45,7 @@ class AdminPublicBodyController < AdminController
       @change_request = PublicBodyChangeRequest.find(params[:change_request_id])
     end
     if @change_request
-      @change_request_user_response = render_to_string(template: "admin_public_body_change_requests/add_accepted",
+      @change_request_user_response = render_to_string(template: 'admin_public_body_change_requests/add_accepted',
                                                        formats: [:text])
       @public_body.name = @change_request.public_body_name
       @public_body.request_email = @change_request.public_body_email
@@ -63,7 +63,7 @@ class AdminPublicBodyController < AdminController
       @public_body = PublicBody.new(public_body_params)
       if @public_body.save
         if @change_request
-          response_text = params[:response].gsub(_("[Authority URL will be inserted here]"),
+          response_text = params[:response].gsub(_('[Authority URL will be inserted here]'),
                                                  public_body_url(@public_body, only_path: false))
           @change_request.close!
           @change_request.send_response(params[:subject], response_text)
@@ -126,15 +126,15 @@ class AdminPublicBodyController < AdminController
       return
     end
 
-    @public_body.tag_string = ""
+    @public_body.tag_string = ''
     @public_body.destroy
-    flash[:notice] = "PublicBody was successfully destroyed."
+    flash[:notice] = 'PublicBody was successfully destroyed.'
     redirect_to admin_bodies_url
   end
 
   def import_csv
-    @notes = ""
-    @errors = ""
+    @notes = ''
+    @errors = ''
     if request.post?
       dry_run_only = params['commit'] != 'Upload'
       # (FIXME: both of these cases could now be changed to use
@@ -161,7 +161,7 @@ class AdminPublicBodyController < AdminController
 
         if errors.empty?
           if dry_run_only
-            notes.push("Dry run was successful, real run would do as above.")
+            notes.push('Dry run was successful, real run would do as above.')
             # Store the csv file for ease of performing the real run
             @temporary_csv_file = store_csv_data(csv_contents)
           else
@@ -174,9 +174,9 @@ class AdminPublicBodyController < AdminController
                                          admin_current_user,
                                          AlaveteliLocalization.
                                            available_locales)
-            raise "dry run mismatched real run" if !errors.empty?
+            raise 'dry run mismatched real run' if !errors.empty?
 
-            notes.push("Import was successful.")
+            notes.push('Import was successful.')
           end
         end
         @errors = errors.join("\n")
@@ -219,9 +219,9 @@ class AdminPublicBodyController < AdminController
     @locale = AlaveteliLocalization.locale
     AlaveteliLocalization.with_locale(@locale) do
       @query = params[:query]
-      @query = nil if @query == ""
+      @query = nil if @query == ''
       @page = params[:page]
-      @page = nil if @page == ""
+      @page = nil if @page == ''
 
       @public_bodies = measure_search(
         public_body_scope.

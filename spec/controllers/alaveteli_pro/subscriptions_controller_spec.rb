@@ -50,7 +50,7 @@ RSpec.describe AlaveteliPro::SubscriptionsController, feature: :pro_pricing do
 
       it 'renders error message' do
         expect(flash[:error]).to eq("Sorry, you can't sign up to Alaveteli " \
-                                    "Professional at this time.")
+                                    'Professional at this time.')
       end
     end
 
@@ -616,7 +616,7 @@ RSpec.describe AlaveteliPro::SubscriptionsController, feature: :pro_pricing do
 
         it 'welcomes the new user' do
           authorise
-          partial_file = "alaveteli_pro/subscriptions/signup_message"
+          partial_file = 'alaveteli_pro/subscriptions/signup_message'
           expect(flash[:notice]).to eq(partial: partial_file)
         end
 

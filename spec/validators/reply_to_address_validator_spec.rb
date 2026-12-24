@@ -40,36 +40,36 @@ RSpec.describe ReplyToAddressValidator do
   end
 
   describe '.valid?' do
-    it "returns true a valid email is fine" do
+    it 'returns true a valid email is fine' do
       expect(ReplyToAddressValidator.valid?('team@mysociety.org')).to eq true
     end
 
-    it "returns false if postmaster email is bad" do
+    it 'returns false if postmaster email is bad' do
       expect(ReplyToAddressValidator.valid?('postmaster@mysociety.org')).
         to eq false
     end
 
-    it "returns false if Mailer-Daemon email is bad" do
+    it 'returns false if Mailer-Daemon email is bad' do
       expect(ReplyToAddressValidator.valid?('Mailer-Daemon@mysociety.org')).
         to eq false
     end
 
-    it "returns false if case mangled MaIler-DaemOn email is bad" do
+    it 'returns false if case mangled MaIler-DaemOn email is bad' do
       expect(ReplyToAddressValidator.valid?('MaIler-DaemOn@mysociety.org')).
         to eq false
     end
 
-    it "returns false if Auto_Reply email is bad" do
+    it 'returns false if Auto_Reply email is bad' do
       expect(ReplyToAddressValidator.valid?('Auto_Reply@mysociety.org')).
         to eq false
     end
 
-    it "returns false if DoNotReply email is bad" do
+    it 'returns false if DoNotReply email is bad' do
       expect(ReplyToAddressValidator.valid?('DoNotReply@tube.tfl.org.uk')).
         to eq false
     end
 
-    it "returns false if no reply email is bad" do
+    it 'returns false if no reply email is bad' do
       expect(ReplyToAddressValidator.valid?('noreply@tube.tfl.org.uk')).
         to eq false
       expect(ReplyToAddressValidator.valid?('no.reply@tube.tfl.org.uk')).

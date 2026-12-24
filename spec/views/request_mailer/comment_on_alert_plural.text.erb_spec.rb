@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "request_mailer/comment_on_alert_plural" do
+RSpec.describe 'request_mailer/comment_on_alert_plural' do
   let(:request) { FactoryBot.create(:info_request) }
   let(:comment) { FactoryBot.create(:comment) }
 
@@ -9,7 +9,7 @@ RSpec.describe "request_mailer/comment_on_alert_plural" do
       and_return("l'Information")
   end
 
-  it "does not add HTMLEntities to the FOI law title" do
+  it 'does not add HTMLEntities to the FOI law title' do
     allow(request).to receive(:legislation).and_return(
       FactoryBot.build(:legislation, short: "Test's Law")
     )
@@ -19,7 +19,7 @@ RSpec.describe "request_mailer/comment_on_alert_plural" do
     expect(response).to match("your Test's Law request")
   end
 
-  it "does not add HTMLEntities to the site name" do
+  it 'does not add HTMLEntities to the site name' do
     assign(:info_request, request)
     assign(:comment, comment)
     render

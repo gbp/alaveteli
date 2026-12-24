@@ -38,7 +38,7 @@ class Admin::CensorRulesController < AdminController
 
   def destroy
     @censor_rule.destroy!
-    flash[:notice] = "Censor rule was successfully destroyed."
+    flash[:notice] = 'Censor rule was successfully destroyed.'
     redirect_to_subject
   end
 

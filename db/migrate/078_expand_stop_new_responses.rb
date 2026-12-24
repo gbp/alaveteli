@@ -12,6 +12,6 @@ class ExpandStopNewResponses < ActiveRecord::Migration[4.2] # 2.1
   end
 
   def self.down
-    raise "No code for reversing this"
+    raise 'No code for reversing this'
   end
 end

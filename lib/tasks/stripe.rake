@@ -1,5 +1,5 @@
 namespace :stripe do
-  desc "Create the Stripe webhook endpoint"
+  desc 'Create the Stripe webhook endpoint'
   task create_webhook_endpoint: :environment do
     endpoint = AlaveteliPro::WebhookEndpoints.webhook_endpoint_url
 

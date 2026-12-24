@@ -27,10 +27,10 @@ class AddSearchDocument < ActiveRecord::Migration[8.0]
     # indices there too.
     # On smaller deployments, it shouldn't really make a difference.
     create_table(
-      "search_documents",
+      'search_documents',
       primary_key: [:searchable_type, :sd_id],
       force: :cascade,
-      options: "PARTITION BY LIST (searchable_type)"
+      options: 'PARTITION BY LIST (searchable_type)'
     ) do |t|
       t.bigserial(:sd_id)
       t.belongs_to(:searchable, polymorphic: true)
@@ -69,7 +69,7 @@ class AddSearchDocument < ActiveRecord::Migration[8.0]
       direction.up do
         # do not drop the extension on the way down, as it may be used elsewhere
         # by local setups
-        execute("create extension if not exists unaccent")
+        execute('create extension if not exists unaccent')
 
         # create a table partition for each model.
         MODELS_FOR_SEARCH_DOCUMENT_PARTITIONS.each do |model|

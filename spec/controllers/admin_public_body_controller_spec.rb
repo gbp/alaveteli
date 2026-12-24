@@ -2,38 +2,38 @@ require 'spec_helper'
 
 RSpec.describe AdminPublicBodyController do
   describe 'GET #index' do
-    it "returns successfully" do
+    it 'returns successfully' do
       get :index
       expect(response).to be_successful
     end
 
     it "searches for 'humpa' with the legacy search" do
-      get :index, params: { query: "humpa", search_engine: "legacy" }
+      get :index, params: { query: 'humpa', search_engine: 'legacy' }
       expect(assigns[:public_bodies]).
         to eq([public_bodies(:humpadink_public_body)])
     end
 
     it "searches for 'humpa' in another locale  with the legacy search" do
       cookies[:locale] = 'es'
-      get :index, params: { query: "humpa", search_engine: "legacy" }
+      get :index, params: { query: 'humpa', search_engine: 'legacy' }
       expect(assigns[:public_bodies]).
         to eq([public_bodies(:humpadink_public_body)])
     end
 
-    it "eager loads associations for the legacy search" do
-      get :index, params: { query: "humpa", search_engine: "legacy" }
+    it 'eager loads associations for the legacy search' do
+      get :index, params: { query: 'humpa', search_engine: 'legacy' }
       body = assigns[:public_bodies].first
       expect(body.association(:tags)).to be_loaded
       expect(body.association(:translations)).to be_loaded
     end
 
-    it "lists all authorities in name order" do
+    it 'lists all authorities in name order' do
       get :index
       names = assigns[:public_bodies].map(&:name)
       expect(names).to eq(names.sort_by(&:downcase))
     end
 
-    it "lists the best match first with the new search",
+    it 'lists the best match first with the new search',
        :postgresql, :reindex_inline do
       weak = FactoryBot.create(:public_body, name: 'Otter Watch')
       strong = FactoryBot.create(:public_body, name: 'Otter Otter Otter Watch')
@@ -41,9 +41,9 @@ RSpec.describe AdminPublicBodyController do
       expect(assigns[:public_bodies].first).to eq(strong)
     end
 
-    it "searches for a request email with the new search", :postgresql do
-      get :index, params: { query: "humpadink-requests@localhost",
-                            search_engine: "new" }
+    it 'searches for a request email with the new search', :postgresql do
+      get :index, params: { query: 'humpadink-requests@localhost',
+                            search_engine: 'new' }
       expect(assigns[:public_bodies]).
         to eq([public_bodies(:humpadink_public_body)])
     end
@@ -56,13 +56,13 @@ RSpec.describe AdminPublicBodyController do
     let(:admin_user) { FactoryBot.create(:admin_user) }
     let(:pro_admin_user) { FactoryBot.create(:pro_admin_user) }
 
-    it "returns successfully" do
+    it 'returns successfully' do
       sign_in admin_user
       get :show, params: { id: public_body.id }
       expect(response).to be_successful
     end
 
-    it "shows a public body in another locale" do
+    it 'shows a public body in another locale' do
       AlaveteliLocalization.with_locale('es') do
         public_body.name = 'El Public Body'
         public_body.save!
@@ -115,7 +115,7 @@ RSpec.describe AdminPublicBodyController do
       expect(assigns(:public_body)).to be_new_record
     end
 
-    it "builds new translations for all locales" do
+    it 'builds new translations for all locales' do
       get :new
 
       translations = assigns[:public_body].
@@ -148,12 +148,12 @@ RSpec.describe AdminPublicBodyController do
         change_request = FactoryBot.create(:add_body_request)
         get :new, params: { change_request_id: change_request.id }
         expect(assigns[:change_request_user_response]).
-          to match("Thanks for your suggestion to add A New Body")
+          to match('Thanks for your suggestion to add A New Body')
       end
     end
   end
 
-  describe "POST #create" do
+  describe 'POST #create' do
     context 'on success' do
       before(:each) do
         @params = { public_body: { name: 'New Quango',
@@ -294,9 +294,9 @@ RSpec.describe AdminPublicBodyController do
         post :create,
              params: {
                public_body: {
-                 name: "New Quango",
-                 short_name: "",
-                 tag_string: "blah",
+                 name: 'New Quango',
+                 short_name: '',
+                 tag_string: 'blah',
                  request_email: 'newquango@localhost',
                  last_edit_comment: 'From test code'
                },
@@ -323,7 +323,7 @@ RSpec.describe AdminPublicBodyController do
     end
   end
 
-  describe "GET #edit" do
+  describe 'GET #edit' do
     before do
       @body = FactoryBot.create(:public_body)
       AlaveteliLocalization.with_locale('es') do
@@ -352,12 +352,12 @@ RSpec.describe AdminPublicBodyController do
       expect(response).to render_template('edit')
     end
 
-    it "edits a public body in another locale" do
+    it 'edits a public body in another locale' do
       cookies[:locale] = 'en'
       get :edit, params: { id: 3 }
 
       # When editing a body, the controller returns all available translations
-      expect(assigns[:public_body].find_translation_by_locale("es").name).
+      expect(assigns[:public_body].find_translation_by_locale('es').name).
         to eq('El Department for Humpadinking')
       expect(assigns[:public_body].name).to eq('Department for Humpadinking')
       expect(response).to render_template('edit')
@@ -388,12 +388,12 @@ RSpec.describe AdminPublicBodyController do
 
       it 'should assign a default response text to the view' do
         expect(assigns[:change_request_user_response]).
-          to match("Thanks for your suggestion to update the email address")
+          to match('Thanks for your suggestion to update the email address')
       end
     end
   end
 
-  describe "POST #update" do
+  describe 'POST #update' do
     before do
       @body = FactoryBot.create(:public_body)
       AlaveteliLocalization.with_locale('es') do
@@ -469,8 +469,8 @@ RSpec.describe AdminPublicBodyController do
                          name: @body.name(:en),
                          translations_attributes: {
                            'es' => {
-                             locale: "es",
-                             name: "Example Public Body ES"
+                             locale: 'es',
+                             name: 'Example Public Body ES'
                            }
                          }
                        }
@@ -490,7 +490,7 @@ RSpec.describe AdminPublicBodyController do
         put :update, params: {
                        id: @body.id,
                        public_body: {
-                         name: "Example Public Body en_GB"
+                         name: 'Example Public Body en_GB'
                        }
                      }
 
@@ -508,12 +508,12 @@ RSpec.describe AdminPublicBodyController do
                           name: @body.name(:en),
                           translations_attributes: {
                             'es' => {
-                              locale: "es",
-                              name: "Example Public Body ES"
+                              locale: 'es',
+                              name: 'Example Public Body ES'
                             },
                             'fr' => {
-                              locale: "fr",
-                              name: "Example Public Body FR"
+                              locale: 'fr',
+                              name: 'Example Public Body FR'
                             }
                           }
                         }
@@ -539,11 +539,11 @@ RSpec.describe AdminPublicBodyController do
             translations_attributes: {
               # Update existing translation
               'es' => { id: @body.translation_for(:es).id,
-                        locale: "es",
-                        name: "Renamed Example Public Body ES" },
+                        locale: 'es',
+                        name: 'Renamed Example Public Body ES' },
               # Add new translation
-              'fr' => { locale: "fr",
-                        name: "Example Public Body FR" }
+              'fr' => { locale: 'fr',
+                        name: 'Example Public Body FR' }
             }
           }
         }
@@ -623,8 +623,8 @@ RSpec.describe AdminPublicBodyController do
         post :update, params: {
                         id: @change_request.public_body_id,
                         public_body: {
-                          name: "New Quango",
-                          short_name: "",
+                          name: 'New Quango',
+                          short_name: '',
                           request_email: 'newquango@localhost',
                           last_edit_comment: 'From test code'
                         },
@@ -650,8 +650,8 @@ RSpec.describe AdminPublicBodyController do
     end
   end
 
-  describe "POST #destroy" do
-    it "does not destroy a public body that has associated requests" do
+  describe 'POST #destroy' do
+    it 'does not destroy a public body that has associated requests' do
       id = public_bodies(:humpadink_public_body).id
       n = PublicBody.count
       post :destroy, params: { id: id }
@@ -663,7 +663,7 @@ RSpec.describe AdminPublicBodyController do
       expect(PublicBody.count).to eq(n)
     end
 
-    it "destroys a public body" do
+    it 'destroys a public body' do
       n = PublicBody.count
       post :destroy, params: { id: public_bodies(:forlorn_public_body).id }
       expect(response).to redirect_to admin_bodies_path
@@ -671,7 +671,7 @@ RSpec.describe AdminPublicBodyController do
     end
   end
 
-  describe "GET #import_csv" do
+  describe 'GET #import_csv' do
     describe 'when handling a GET request' do
       it 'should get the page successfully' do
         get :import_csv
@@ -717,18 +717,18 @@ RSpec.describe AdminPublicBodyController do
           params = { temporary_csv_file: 'bad_name',
                      original_csv_file: 'original_contents.txt',
                      commit: 'Dry run' }
-          expected_error = "Invalid filename in upload_csv: bad_name"
+          expected_error = 'Invalid filename in upload_csv: bad_name'
           expect {
             post :import_csv, params: params
           }.to raise_error(expected_error)
         end
 
         it 'should raise an error if the temp file does not exist' do
-          temp_name = "csv_upload-20461231-394"
+          temp_name = 'csv_upload-20461231-394'
           params = { temporary_csv_file: temp_name,
                      original_csv_file: 'original_contents.txt',
                      commit: 'Dry run' }
-          expected_error = "Missing file in upload_csv: csv_upload-20461231-394"
+          expected_error = 'Missing file in upload_csv: csv_upload-20461231-394'
           expect {
             post :import_csv, params: params
           }.to raise_error(expected_error)
@@ -747,12 +747,12 @@ RSpec.describe AdminPublicBodyController do
     end
   end
 
-  describe "when administering public bodies and paying attention to authentication" do
+  describe 'when administering public bodies and paying attention to authentication' do
     before do
       allow(controller).to receive(:authenticate).and_call_original
     end
 
-    it "disallows non-authenticated users to do anything" do
+    it 'disallows non-authenticated users to do anything' do
       n = PublicBody.count
       post :destroy, params: { id: 3 }
       expect(response).
@@ -760,7 +760,7 @@ RSpec.describe AdminPublicBodyController do
       expect(PublicBody.count).to eq(n)
     end
 
-    it "allows superusers to do stuff" do
+    it 'allows superusers to do stuff' do
       sign_in users(:admin_user)
       n = PublicBody.count
       post :destroy, params: { id: public_bodies(:forlorn_public_body).id }

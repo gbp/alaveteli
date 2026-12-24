@@ -94,14 +94,14 @@ RSpec.describe SearchDocument, :reindex_inline do
 
   context 'de-duplicating records matched via several sections' do
     it 'returns the record once and counts it once' do
-      user = FactoryBot.create(:user, name: "Danny Dedupe")
+      user = FactoryBot.create(:user, name: 'Danny Dedupe')
       # the record is indexed on create; add a second section to simulate
       # the multi-part content produced by attachments and similar.
       user.upsert_content('english', 2)
       expect(SearchDocument.where(searchable: user).count).to eq(2)
 
       results = User.newsearch(
-        "Dedupe", admin_mode: true, exact_mode: true, language: 'english'
+        'Dedupe', admin_mode: true, exact_mode: true, language: 'english'
       )
 
       expect(results).to match_array([user])
@@ -146,10 +146,10 @@ RSpec.describe SearchDocument, :reindex_inline do
     # The query is upper-case so it does not match the lower-cased url_name
     # either, isolating the case_sensitive behaviour.
     it 'matches substrings case-sensitively by default' do
-      user = FactoryBot.create(:user, name: "Charlotte Case")
+      user = FactoryBot.create(:user, name: 'Charlotte Case')
 
       results = SearchDocument.hybrid_search(
-        "ASE", model: User, admin_mode: true, exact_mode: true,
+        'ASE', model: User, admin_mode: true, exact_mode: true,
                language: 'english'
       )
 
@@ -157,10 +157,10 @@ RSpec.describe SearchDocument, :reindex_inline do
     end
 
     it 'matches substrings of any case when case_sensitive is false' do
-      user = FactoryBot.create(:user, name: "Charlotte Case")
+      user = FactoryBot.create(:user, name: 'Charlotte Case')
 
       results = SearchDocument.hybrid_search(
-        "ASE",
+        'ASE',
         model: User,
         admin_mode: true,
         exact_mode: true,
@@ -195,11 +195,11 @@ RSpec.describe SearchDocument, :reindex_inline do
   context 'searching within a provided base relation' do
     it 'restricts the search to the given relation' do
       with_default_locale(:en) do
-        keep = FactoryBot.create(:user, name: "Ria Relation")
-        drop = FactoryBot.create(:user, name: "Rory Relation")
+        keep = FactoryBot.create(:user, name: 'Ria Relation')
+        drop = FactoryBot.create(:user, name: 'Rory Relation')
 
         results = SearchDocument.hybrid_search(
-          "Relation",
+          'Relation',
           relation: User.where.not(id: drop.id),
           admin_mode: true,
           language: 'english'
@@ -211,11 +211,11 @@ RSpec.describe SearchDocument, :reindex_inline do
 
     it 'composes with conditions chained after the search' do
       with_default_locale(:en) do
-        a = FactoryBot.create(:user, name: "Charlie Chain")
-        b = FactoryBot.create(:user, name: "Chloe Chain")
+        a = FactoryBot.create(:user, name: 'Charlie Chain')
+        b = FactoryBot.create(:user, name: 'Chloe Chain')
 
         results = User.
-                  newsearch("Chain", admin_mode: true, language: 'english').
+                  newsearch('Chain', admin_mode: true, language: 'english').
                   where.not(id: b.id)
 
         expect(results).to match_array([a])
@@ -227,7 +227,7 @@ RSpec.describe SearchDocument, :reindex_inline do
     context 'outgoing messages' do
       subject {
         SearchDocument.hybrid_search(
-          "some information",
+          'some information',
           admin_mode: true
         )
       }
@@ -247,7 +247,7 @@ RSpec.describe SearchDocument, :reindex_inline do
     context 'incoming messages' do
       subject {
         SearchDocument.hybrid_search(
-          "house",
+          'house',
           admin_mode: true
         )
       }
@@ -268,7 +268,7 @@ RSpec.describe SearchDocument, :reindex_inline do
     context 'attachments' do
       subject {
         SearchDocument.hybrid_search(
-          "powered by",
+          'powered by',
           admin_mode: true
         )
       }

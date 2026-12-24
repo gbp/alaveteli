@@ -1,7 +1,7 @@
 require 'spec_helper'
-require "cancan/matchers"
+require 'cancan/matchers'
 
-RSpec.shared_examples_for "a class with message prominence" do
+RSpec.shared_examples_for 'a class with message prominence' do
   context 'if the prominence is hidden' do
     let(:prominence) { 'hidden' }
 
@@ -74,7 +74,7 @@ RSpec.describe Ability do
     end
   end
 
-  describe "reading FoiAttachment" do
+  describe 'reading FoiAttachment' do
     let(:info_request) { FactoryBot.create(:info_request_with_incoming) }
     let(:incoming_message) { info_request.incoming_messages.first }
     let!(:resource) { incoming_message.foi_attachments.first }
@@ -84,7 +84,7 @@ RSpec.describe Ability do
       resource.update(prominence: prominence)
     end
 
-    it_behaves_like "a class with message prominence"
+    it_behaves_like 'a class with message prominence'
 
     context 'when resource is readable but incoming message is not' do
       let(:prominence) { 'normal' }
@@ -127,7 +127,7 @@ RSpec.describe Ability do
     end
   end
 
-  describe "reading IncomingMessages" do
+  describe 'reading IncomingMessages' do
     let(:info_request) { FactoryBot.create(:info_request_with_incoming) }
     let!(:resource) { info_request.incoming_messages.first }
     let!(:owner_ability) { Ability.new(info_request.user) }
@@ -136,7 +136,7 @@ RSpec.describe Ability do
       resource.update(prominence: prominence)
     end
 
-    it_behaves_like "a class with message prominence"
+    it_behaves_like 'a class with message prominence'
 
     context 'when resource is readable but info request is not' do
       let(:prominence) { 'normal' }
@@ -168,7 +168,7 @@ RSpec.describe Ability do
     end
   end
 
-  describe "reading OutgoingMessages" do
+  describe 'reading OutgoingMessages' do
     let(:info_request) { FactoryBot.create(:info_request) }
     let!(:resource) { info_request.outgoing_messages.first }
     let!(:owner_ability) { Ability.new(info_request.user) }
@@ -177,7 +177,7 @@ RSpec.describe Ability do
       resource.update(prominence: prominence)
     end
 
-    it_behaves_like "a class with message prominence"
+    it_behaves_like 'a class with message prominence'
 
     context 'when resource is readable but info request is not' do
       let(:prominence) { 'normal' }
@@ -192,11 +192,11 @@ RSpec.describe Ability do
     end
   end
 
-  describe "reading InfoRequests" do
+  describe 'reading InfoRequests' do
     let!(:resource) { FactoryBot.create(:info_request, prominence: prominence) }
     let!(:owner_ability) { Ability.new(resource.user) }
 
-    it_behaves_like "a class with message prominence"
+    it_behaves_like 'a class with message prominence'
 
     context 'when the request is embargoed' do
       let!(:resource) { FactoryBot.create(:embargoed_request, prominence: prominence) }
@@ -665,69 +665,69 @@ RSpec.describe Ability do
     end
   end
 
-  describe "updating request state of InfoRequests" do
-    context "given an old and unclassified request" do
+  describe 'updating request state of InfoRequests' do
+    context 'given an old and unclassified request' do
       let(:request) { FactoryBot.create(:old_unclassified_request) }
 
-      context "when logged out" do
+      context 'when logged out' do
         let(:ability) { Ability.guest }
 
-        it "should return false" do
+        it 'should return false' do
           expect(ability).not_to be_able_to(:update_request_state, request)
         end
       end
 
-      context "when logged in but not owner of request" do
+      context 'when logged in but not owner of request' do
         let(:user) { FactoryBot.create(:user) }
         let(:ability) { Ability.new(user) }
 
-        it "should return true" do
+        it 'should return true' do
           expect(ability).to be_able_to(:update_request_state, request)
         end
       end
 
-      context "when owner of request" do
+      context 'when owner of request' do
         let(:user) { request.user }
         let(:ability) { Ability.new(user) }
 
-        it "should return true" do
+        it 'should return true' do
           expect(ability).to be_able_to(:update_request_state, request)
         end
       end
     end
 
-    context "given a new request" do
+    context 'given a new request' do
       let(:request) { FactoryBot.create(:info_request) }
 
-      context "when logged out" do
+      context 'when logged out' do
         let(:ability) { Ability.guest }
 
-        it "should return false" do
+        it 'should return false' do
           expect(ability).not_to be_able_to(:update_request_state, request)
         end
       end
 
-      context "when logged in" do
-        context "as owner of request" do
+      context 'when logged in' do
+        context 'as owner of request' do
           let(:ability) { Ability.new(request.user) }
 
-          it "should return true" do
+          it 'should return true' do
             expect(ability).to be_able_to(:update_request_state, request)
           end
         end
 
-        context "as an admin" do
+        context 'as an admin' do
           let(:ability) { Ability.new(FactoryBot.create(:admin_user)) }
 
-          it "should return true" do
+          it 'should return true' do
             expect(ability).to be_able_to(:update_request_state, request)
           end
         end
 
-        context "but not owner of request" do
+        context 'but not owner of request' do
           let(:ability) { Ability.new(FactoryBot.create(:user)) }
 
-          it "should return false" do
+          it 'should return false' do
             expect(ability).not_to be_able_to(:update_request_state, request)
           end
         end
@@ -753,7 +753,7 @@ RSpec.describe Ability do
         context 'as owner of the project' do
           let(:ability) { Ability.new(project.owner, project: project) }
 
-          it "should return true" do
+          it 'should return true' do
             expect(ability).to be_able_to(:update_request_state, request)
           end
         end
@@ -801,35 +801,35 @@ RSpec.describe Ability do
     end
   end
 
-  describe "reading InfoRequestBatches" do
+  describe 'reading InfoRequestBatches' do
     let(:admin_ability) { Ability.new(FactoryBot.create(:admin_user)) }
     let(:pro_admin_ability) { Ability.new(FactoryBot.create(:pro_admin_user)) }
     let(:pro_user_ability) { Ability.new(FactoryBot.create(:pro_user)) }
     let(:other_user_ability) { Ability.new(FactoryBot.create(:user)) }
 
-    context "when the batch is embargoed" do
+    context 'when the batch is embargoed' do
       let(:resource) { FactoryBot.create(:info_request_batch, :embargoed) }
 
-      context "when the user owns the batch" do
+      context 'when the user owns the batch' do
         let(:ability) { Ability.new(resource.user) }
 
-        it "should return true" do
+        it 'should return true' do
           with_feature_enabled(:alaveteli_pro) do
             expect(ability).to be_able_to(:read, resource)
           end
         end
       end
 
-      context "when the user is a pro_admin" do
-        it "should return true" do
+      context 'when the user is a pro_admin' do
+        it 'should return true' do
           with_feature_enabled(:alaveteli_pro) do
             expect(pro_admin_ability).to be_able_to(:read, resource)
           end
         end
       end
 
-      context "when the user is an admin" do
-        it "should return false" do
+      context 'when the user is an admin' do
+        it 'should return false' do
           with_feature_enabled(:alaveteli_pro) do
             expect(admin_ability).not_to be_able_to(:read, resource)
           end
@@ -837,15 +837,15 @@ RSpec.describe Ability do
       end
 
       context "when the user is a pro but doesn't own the batch" do
-        it "should return false" do
+        it 'should return false' do
           with_feature_enabled(:alaveteli_pro) do
             expect(pro_user_ability).not_to be_able_to(:read, resource)
           end
         end
       end
 
-      context "when the user is a normal user" do
-        it "should return false" do
+      context 'when the user is a normal user' do
+        it 'should return false' do
           with_feature_enabled(:alaveteli_pro) do
             expect(other_user_ability).not_to be_able_to(:read, resource)
           end
@@ -853,7 +853,7 @@ RSpec.describe Ability do
       end
     end
 
-    context "when the batch is not embargoed" do
+    context 'when the batch is not embargoed' do
       let(:resource) { FactoryBot.create(:info_request_batch) }
       let(:all_the_abilities) do
         [
@@ -866,7 +866,7 @@ RSpec.describe Ability do
         ]
       end
 
-      it "should always return true" do
+      it 'should always return true' do
         all_the_abilities.each do |ability|
           expect(ability).to be_able_to(:read, resource)
         end
@@ -874,19 +874,19 @@ RSpec.describe Ability do
     end
   end
 
-  describe "updating InfoRequestBatches" do
+  describe 'updating InfoRequestBatches' do
     let(:admin_ability) { Ability.new(FactoryBot.create(:admin_user)) }
     let(:pro_admin_ability) { Ability.new(FactoryBot.create(:pro_admin_user)) }
     let(:pro_user_ability) { Ability.new(FactoryBot.create(:pro_user)) }
     let(:other_user_ability) { Ability.new(FactoryBot.create(:user)) }
 
-    context "when the batch is embargoed" do
+    context 'when the batch is embargoed' do
       let(:resource) do
         FactoryBot.create(:info_request_batch, :embargoed,
                           user: FactoryBot.create(:pro_user))
       end
 
-      context "when the user owns the batch" do
+      context 'when the user owns the batch' do
         it 'allows pro users to update the batch' do
           ability = Ability.new(resource.user)
           with_feature_enabled(:alaveteli_pro) do
@@ -903,16 +903,16 @@ RSpec.describe Ability do
         end
       end
 
-      context "when the user is a pro_admin" do
-        it "should return true" do
+      context 'when the user is a pro_admin' do
+        it 'should return true' do
           with_feature_enabled(:alaveteli_pro) do
             expect(pro_admin_ability).to be_able_to(:update, resource)
           end
         end
       end
 
-      context "when the user is an admin" do
-        it "should return false" do
+      context 'when the user is an admin' do
+        it 'should return false' do
           with_feature_enabled(:alaveteli_pro) do
             expect(admin_ability).not_to be_able_to(:update, resource)
           end
@@ -920,15 +920,15 @@ RSpec.describe Ability do
       end
 
       context "when the user is a pro but doesn't own the batch" do
-        it "should return false" do
+        it 'should return false' do
           with_feature_enabled(:alaveteli_pro) do
             expect(pro_user_ability).not_to be_able_to(:update, resource)
           end
         end
       end
 
-      context "when the user is a normal user" do
-        it "should return false" do
+      context 'when the user is a normal user' do
+        it 'should return false' do
           with_feature_enabled(:alaveteli_pro) do
             expect(other_user_ability).not_to be_able_to(:update, resource)
           end
@@ -936,29 +936,29 @@ RSpec.describe Ability do
       end
     end
 
-    context "when the batch is not embargoed" do
+    context 'when the batch is not embargoed' do
       let(:resource) { FactoryBot.create(:info_request_batch) }
 
-      context "when the user owns the batch" do
+      context 'when the user owns the batch' do
         let(:ability) { Ability.new(resource.user) }
 
-        it "should return true" do
+        it 'should return true' do
           with_feature_enabled(:alaveteli_pro) do
             expect(ability).to be_able_to(:update, resource)
           end
         end
       end
 
-      context "when the user is a pro_admin" do
-        it "should return true" do
+      context 'when the user is a pro_admin' do
+        it 'should return true' do
           with_feature_enabled(:alaveteli_pro) do
             expect(pro_admin_ability).to be_able_to(:update, resource)
           end
         end
       end
 
-      context "when the user is an admin" do
-        it "should return true" do
+      context 'when the user is an admin' do
+        it 'should return true' do
           with_feature_enabled(:alaveteli_pro) do
             expect(admin_ability).to be_able_to(:update, resource)
           end
@@ -966,15 +966,15 @@ RSpec.describe Ability do
       end
 
       context "when the user is a pro but doesn't own the batch" do
-        it "should return false" do
+        it 'should return false' do
           with_feature_enabled(:alaveteli_pro) do
             expect(pro_user_ability).not_to be_able_to(:update, resource)
           end
         end
       end
 
-      context "when the user is a normal user" do
-        it "should return false" do
+      context 'when the user is a normal user' do
+        it 'should return false' do
           with_feature_enabled(:alaveteli_pro) do
             expect(other_user_ability).not_to be_able_to(:update, resource)
           end
@@ -983,52 +983,52 @@ RSpec.describe Ability do
     end
   end
 
-  describe "accessing Alaveteli Pro" do
+  describe 'accessing Alaveteli Pro' do
     subject(:ability) { Ability.new(user) }
 
-    context "when the user is a pro" do
+    context 'when the user is a pro' do
       let(:user) { FactoryBot.create(:pro_user) }
-      it "should return true" do
+      it 'should return true' do
         with_feature_enabled(:alaveteli_pro) do
           expect(ability).to be_able_to(:access, :alaveteli_pro)
         end
       end
     end
 
-    context "when the user is an admin" do
+    context 'when the user is an admin' do
       let(:user) { FactoryBot.create(:admin_user) }
 
-      it "should return false" do
+      it 'should return false' do
         with_feature_enabled(:alaveteli_pro) do
           expect(ability).not_to be_able_to(:access, :alaveteli_pro)
         end
       end
     end
 
-    context "when the user is a pro admin" do
+    context 'when the user is a pro admin' do
       let(:user) { FactoryBot.create(:pro_admin_user) }
 
-      it "should return true" do
+      it 'should return true' do
         with_feature_enabled(:alaveteli_pro) do
           expect(ability).to be_able_to(:access, :alaveteli_pro)
         end
       end
     end
 
-    context "when the user is a normal user" do
+    context 'when the user is a normal user' do
       let(:user) { FactoryBot.create(:user) }
 
-      it "should return false" do
+      it 'should return false' do
         with_feature_enabled(:alaveteli_pro) do
           expect(ability).not_to be_able_to(:access, :alaveteli_pro)
         end
       end
     end
 
-    context "when the user is nil" do
+    context 'when the user is nil' do
       let(:user) { nil }
 
-      it "should return false" do
+      it 'should return false' do
         with_feature_enabled(:alaveteli_pro) do
           expect(ability).not_to be_able_to(:access, :alaveteli_pro)
         end
@@ -1036,7 +1036,7 @@ RSpec.describe Ability do
     end
   end
 
-  describe "Creating Embargoes" do
+  describe 'Creating Embargoes' do
     let(:pro_admin_user) { FactoryBot.create(:pro_admin_user) }
 
     context 'the info request owner is a pro user' do
@@ -1050,7 +1050,7 @@ RSpec.describe Ability do
         end
       end
 
-      it "allows pro admins to add an embargo" do
+      it 'allows pro admins to add an embargo' do
         with_feature_enabled(:alaveteli_pro) do
           ability = Ability.new(pro_admin_user)
           expect(ability).to be_able_to(:create_embargo, info_request)
@@ -1090,7 +1090,7 @@ RSpec.describe Ability do
         end
       end
 
-      it "prevents pro admins adding an embargo" do
+      it 'prevents pro admins adding an embargo' do
         with_feature_enabled(:alaveteli_pro) do
           ability = Ability.new(pro_admin_user)
           expect(ability).not_to be_able_to(:create_embargo, info_request)
@@ -1118,7 +1118,7 @@ RSpec.describe Ability do
     end
   end
 
-  describe "Updating Embargoes" do
+  describe 'Updating Embargoes' do
     let(:embargo) do
       FactoryBot.create(:embargo, user: FactoryBot.create(:pro_user))
     end
@@ -1126,7 +1126,7 @@ RSpec.describe Ability do
     let(:admin_user) { FactoryBot.create(:admin_user) }
     let(:pro_admin_user) { FactoryBot.create(:pro_admin_user) }
 
-    it "allows pro info request owners to update it" do
+    it 'allows pro info request owners to update it' do
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.new(embargo.info_request.user)
         expect(ability).to be_able_to(:update, embargo)
@@ -1142,7 +1142,7 @@ RSpec.describe Ability do
       end
     end
 
-    it "allows pro admins to update it" do
+    it 'allows pro admins to update it' do
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.new(pro_admin_user)
         expect(ability).to be_able_to(:update, embargo)
@@ -1156,14 +1156,14 @@ RSpec.describe Ability do
       end
     end
 
-    it "doesnt allow anonymous users to update it" do
+    it 'doesnt allow anonymous users to update it' do
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.guest
         expect(ability).not_to be_able_to(:update, embargo)
       end
     end
 
-    it "doesnt allow other users to update it" do
+    it 'doesnt allow other users to update it' do
       other_user = FactoryBot.create(:user)
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.new(other_user)
@@ -1172,7 +1172,7 @@ RSpec.describe Ability do
     end
   end
 
-  describe "Destroying Embargoes" do
+  describe 'Destroying Embargoes' do
     let(:embargo) do
       FactoryBot.create(:embargo, user: FactoryBot.create(:pro_user))
     end
@@ -1195,7 +1195,7 @@ RSpec.describe Ability do
       end
     end
 
-    it "allows pro admins to destroy it" do
+    it 'allows pro admins to destroy it' do
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.new(pro_admin_user)
         expect(ability).to be_able_to(:destroy, embargo)
@@ -1209,14 +1209,14 @@ RSpec.describe Ability do
       end
     end
 
-    it "doesnt allow anonymous users to destroy it" do
+    it 'doesnt allow anonymous users to destroy it' do
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.guest
         expect(ability).not_to be_able_to(:destroy, embargo)
       end
     end
 
-    it "doesnt allow other users to destroy it" do
+    it 'doesnt allow other users to destroy it' do
       other_user = FactoryBot.create(:user)
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.new(other_user)
@@ -1225,7 +1225,7 @@ RSpec.describe Ability do
     end
   end
 
-  describe "Destroying Batch Embargoes" do
+  describe 'Destroying Batch Embargoes' do
     let(:batch) do
       FactoryBot.create(:info_request_batch, :embargoed,
                         user: FactoryBot.create(:pro_user))
@@ -1249,7 +1249,7 @@ RSpec.describe Ability do
       end
     end
 
-    it "allows pro admins to destroy it" do
+    it 'allows pro admins to destroy it' do
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.new(pro_admin_user)
         expect(ability).to be_able_to(:destroy_embargo, batch)
@@ -1263,14 +1263,14 @@ RSpec.describe Ability do
       end
     end
 
-    it "doesnt allow anonymous users to destroy it" do
+    it 'doesnt allow anonymous users to destroy it' do
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.guest
         expect(ability).not_to be_able_to(:destroy_embargo, batch)
       end
     end
 
-    it "doesnt allow other users to destroy it" do
+    it 'doesnt allow other users to destroy it' do
       other_user = FactoryBot.create(:user)
       with_feature_enabled(:alaveteli_pro) do
         ability = Ability.new(other_user)
@@ -1279,7 +1279,7 @@ RSpec.describe Ability do
     end
   end
 
-  describe "Logging in as a user" do
+  describe 'Logging in as a user' do
     let(:user) { FactoryBot.create(:user) }
     let(:pro_user) { FactoryBot.create(:pro_user) }
     let(:admin_user) { FactoryBot.create(:admin_user) }

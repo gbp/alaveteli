@@ -26,7 +26,7 @@ module ProminenceHelper
              :help_contact_path, :signin_path, to: :@helper
 
     def self.default_prominence_reason
-      _("There are various reasons why we might have done this, sorry we " \
+      _('There are various reasons why we might have done this, sorry we ' \
         "can't be more specific here.")
     end
 

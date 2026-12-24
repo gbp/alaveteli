@@ -7,7 +7,7 @@ module InfoRequest::HoldingPen
     # The "holding pen" is a special request which stores incoming emails whose
     # destination request is unknown.
     def holding_pen_request
-      ir = InfoRequest.find_by_url_title("holding_pen")
+      ir = InfoRequest.find_by_url_title('holding_pen')
 
       if ir.nil?
         ir = InfoRequest.new(

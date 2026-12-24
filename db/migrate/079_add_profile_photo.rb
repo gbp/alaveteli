@@ -7,9 +7,9 @@ class AddProfilePhoto < ActiveRecord::Migration[4.2] # 2.1
 
     add_column :users, :profile_photo_id, :integer, null: true
 
-    if ActiveRecord::Base.connection.adapter_name == "PostgreSQL"
-      execute "ALTER TABLE profile_photos ADD CONSTRAINT fk_profile_photos_user FOREIGN KEY (user_id) REFERENCES users(id)"
-      execute "ALTER TABLE users ADD CONSTRAINT fk_users_profile_photo FOREIGN KEY (profile_photo_id) REFERENCES profile_photos(id)"
+    if ActiveRecord::Base.connection.adapter_name == 'PostgreSQL'
+      execute 'ALTER TABLE profile_photos ADD CONSTRAINT fk_profile_photos_user FOREIGN KEY (user_id) REFERENCES users(id)'
+      execute 'ALTER TABLE users ADD CONSTRAINT fk_users_profile_photo FOREIGN KEY (profile_photo_id) REFERENCES profile_photos(id)'
     end
   end
 

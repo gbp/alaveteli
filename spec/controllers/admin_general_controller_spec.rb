@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 RSpec.describe AdminGeneralController do
-  describe "GET #index" do
+  describe 'GET #index' do
     let(:admin_user) { FactoryBot.create(:admin_user) }
     let(:pro_admin_user) { FactoryBot.create(:pro_admin_user) }
 
@@ -9,7 +9,7 @@ RSpec.describe AdminGeneralController do
       InfoRequest.destroy_all
     end
 
-    it "should render the front page" do
+    it 'should render the front page' do
       sign_in admin_user
       get :index
       expect(response).to render_template('index')
@@ -316,7 +316,7 @@ RSpec.describe AdminGeneralController do
     end
 
     it 'sets the title appropriately' do
-      expect(assigns[:events_title]).to eq("All events in the last 2 days")
+      expect(assigns[:events_title]).to eq('All events in the last 2 days')
     end
 
     context 'when start_date is set' do
@@ -325,7 +325,7 @@ RSpec.describe AdminGeneralController do
       end
 
       it 'sets the title appropriately' do
-        expect(assigns[:events_title]).to eq("All events, all time")
+        expect(assigns[:events_title]).to eq('All events, all time')
       end
     end
 
@@ -342,7 +342,7 @@ RSpec.describe AdminGeneralController do
 
       it 'sets the title appropriately' do
         expect(assigns[:events_title]).to eq(
-          "Request events in the last 2 days"
+          'Request events in the last 2 days'
         )
       end
     end
@@ -360,7 +360,7 @@ RSpec.describe AdminGeneralController do
 
       it 'sets the title appropriately' do
         expect(assigns[:events_title]).to eq(
-          "Authority changes in the last 2 days"
+          'Authority changes in the last 2 days'
         )
       end
     end
@@ -418,11 +418,11 @@ RSpec.describe AdminGeneralController do
       get :stats
       expect(assigns[:tracks_by_type]).
         to eq({
-          "search_query" => 1,
-          "public_body_updates" => 2,
-          "request_updates" => 4,
-          "all_successful_requests" => 6,
-          "all_new_requests" => 7 })
+          'search_query' => 1,
+          'public_body_updates' => 2,
+          'request_updates' => 4,
+          'all_successful_requests' => 6,
+          'all_new_requests' => 7 })
     end
   end
 end

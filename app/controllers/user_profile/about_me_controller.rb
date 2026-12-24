@@ -30,10 +30,10 @@ class UserProfile::AboutMeController < ApplicationController
 
     if @user.save
       if @user.profile_photo
-        flash[:notice] = _("You have now changed the text about you on your profile.")
+        flash[:notice] = _('You have now changed the text about you on your profile.')
         redirect_to user_url(@user)
       else
-        flash[:notice] = { partial: "user/update_profile_text" }
+        flash[:notice] = { partial: 'user/update_profile_text' }
         redirect_to set_profile_photo_url
       end
     else

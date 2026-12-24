@@ -1,7 +1,7 @@
 require 'spec_helper'
 
-RSpec.describe("notification_mailer/info_request_batches/messages/_embargo_expiring") do
-  let!(:public_body_1) { FactoryBot.create(:public_body, name: "One & Two") }
+RSpec.describe('notification_mailer/info_request_batches/messages/_embargo_expiring') do
+  let!(:public_body_1) { FactoryBot.create(:public_body, name: 'One & Two') }
   let!(:public_body_2) { FactoryBot.create(:public_body) }
   let(:public_bodies) { [public_body_1, public_body_2] }
   let!(:batch_request) do
@@ -31,7 +31,7 @@ RSpec.describe("notification_mailer/info_request_batches/messages/_embargo_expir
     notifications
   end
   let(:template) do
-    "notification_mailer/info_request_batches/messages/embargo_expiring"
+    'notification_mailer/info_request_batches/messages/embargo_expiring'
   end
 
   before do
@@ -40,11 +40,11 @@ RSpec.describe("notification_mailer/info_request_batches/messages/_embargo_expir
   end
 
   it "doesn't escape HTMLEntities in public body names" do
-    expect(response).to include("One & Two")
-    expect(response).not_to include("One &amp; Two")
+    expect(response).to include('One & Two')
+    expect(response).not_to include('One &amp; Two')
   end
 
-  it "prints a link for each notification" do
+  it 'prints a link for each notification' do
     batch_notifications.each do |notification|
       info_request = notification.info_request_event.info_request
       public_body_name = info_request.public_body.name
@@ -54,25 +54,25 @@ RSpec.describe("notification_mailer/info_request_batches/messages/_embargo_expir
     end
   end
 
-  context "when there are multiple responses" do
-    it "prints pluralised messages" do
-      expect(response).to have_text("2 requests will be made public")
-      expect(response).to have_text("If you do not wish these requests to " \
-                                    "go public at that time, please click " \
-                                    "on the links below to keep them " \
-                                    "private for longer.")
+  context 'when there are multiple responses' do
+    it 'prints pluralised messages' do
+      expect(response).to have_text('2 requests will be made public')
+      expect(response).to have_text('If you do not wish these requests to ' \
+                                    'go public at that time, please click ' \
+                                    'on the links below to keep them ' \
+                                    'private for longer.')
     end
   end
 
   context "when there's just one response" do
-    it "prints singular messages" do
+    it 'prints singular messages' do
       response = render partial: template,
                         locals: { notifications: [batch_notifications.first] }
-      expect(response).to have_text("1 request will be made public")
-      expect(response).to have_text("If you do not wish this request to " \
-                                    "go public at that time, please click " \
-                                    "on the link below to keep it " \
-                                    "private for longer.")
+      expect(response).to have_text('1 request will be made public')
+      expect(response).to have_text('If you do not wish this request to ' \
+                                    'go public at that time, please click ' \
+                                    'on the link below to keep it ' \
+                                    'private for longer.')
     end
   end
 end

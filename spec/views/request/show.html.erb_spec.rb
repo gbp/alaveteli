@@ -1,18 +1,18 @@
 require 'spec_helper'
 
-RSpec.describe "request/show" do
-  let(:mock_body) { FactoryBot.create(:public_body, name: "test body") }
+RSpec.describe 'request/show' do
+  let(:mock_body) { FactoryBot.create(:public_body, name: 'test body') }
 
   let(:mock_user) do
-    FactoryBot.create(:user, name: "test user",
-                             url_name: "test_user",
+    FactoryBot.create(:user, name: 'test user',
+                             url_name: 'test_user',
                              profile_photo: nil)
   end
 
   let(:admin_user) { FactoryBot.create(:admin_user) }
 
   let(:mock_request) do
-    FactoryBot.create(:info_request, title: "Test request",
+    FactoryBot.create(:info_request, title: 'Test request',
                                      public_body: mock_body,
                                      user: mock_user)
   end
@@ -37,36 +37,36 @@ RSpec.describe "request/show" do
     render
   end
 
-  it "should show the request" do
+  it 'should show the request' do
     request_page
-    expect(rendered).to have_css("h1",text: "Test request")
+    expect(rendered).to have_css('h1',text: 'Test request')
   end
 
-  describe "when told to show the top describe state form" do
+  describe 'when told to show the top describe state form' do
     before do
       assign :show_top_describe_state_form, true
     end
 
-    it "should show the first form for describing the state of the request" do
+    it 'should show the first form for describing the state of the request' do
       request_page
       expect(rendered).
-        to have_css("div.describe_state_form#describe_state_form_1")
+        to have_css('div.describe_state_form#describe_state_form_1')
     end
   end
 
-  describe "when told to show the bottom describe state form" do
+  describe 'when told to show the bottom describe state form' do
     before do
       assign :show_bottom_describe_state_form, true
     end
 
-    it "should show the second form for describing the state of the request" do
+    it 'should show the second form for describing the state of the request' do
       request_page
       expect(rendered).
-        to have_css("div.describe_state_form#describe_state_form_2")
+        to have_css('div.describe_state_form#describe_state_form_2')
     end
   end
 
-  describe "when the user is the request owner" do
+  describe 'when the user is the request owner' do
     before do
       assign :is_owning_user, true
     end
@@ -75,13 +75,13 @@ RSpec.describe "request/show" do
       before do
         allow(mock_request).
           to receive(:calculate_status).
-          and_return("waiting_clarification")
+          and_return('waiting_clarification')
       end
 
-      context "and there is a last response" do
+      context 'and there is a last response' do
         let(:mock_response) { FactoryBot.create(:incoming_message) }
 
-        it "should show a link to follow up the last response with clarification" do
+        it 'should show a link to follow up the last response with clarification' do
           allow(mock_request).
             to receive(:get_last_public_response).
             and_return(mock_response)
@@ -93,70 +93,70 @@ RSpec.describe "request/show" do
           expect(response.body).
             to have_css(
               "a[href='#{expected_url}']",
-              text: "send a follow up message")
+              text: 'send a follow up message')
         end
       end
 
-      context "and there is no last response" do
+      context 'and there is no last response' do
         before do
           allow(mock_request).
             to receive(:get_last_public_response).
             and_return(nil)
         end
 
-        it "should show a link to follow up the request without reference to a specific response" do
+        it 'should show a link to follow up the request without reference to a specific response' do
           request_page
           expected_url = new_request_followup_path(mock_request.url_title)
           expect(response.body).
             to have_css(
               "a[href='#{expected_url}']",
-              text: "send a follow up message")
+              text: 'send a follow up message')
         end
       end
     end
   end
 
-  describe "when the request is being viewed by an admin" do
+  describe 'when the request is being viewed by an admin' do
     before :each do
       assign :user, admin_user
       # Admins own every request
       assign :is_owning_user, true
     end
 
-    context "and the request is waiting for a response and very overdue" do
+    context 'and the request is waiting for a response and very overdue' do
       before do
         allow(mock_request).
           to receive(:calculate_status).
-          and_return("waiting_response_very_overdue")
+          and_return('waiting_response_very_overdue')
         request_page
       end
 
-      it "should give a link to requesting an internal review" do
+      it 'should give a link to requesting an internal review' do
         expect(response.body).to have_css(
-          "div#request_status",
-          text: "requesting an internal review")
+          'div#request_status',
+          text: 'requesting an internal review')
       end
     end
 
-    context "and the request is waiting clarification" do
+    context 'and the request is waiting clarification' do
       before do
         allow(mock_request).
-          to receive(:calculate_status).and_return("waiting_clarification")
+          to receive(:calculate_status).and_return('waiting_clarification')
         request_page
       end
 
-      it "should give a link to make a followup" do
+      it 'should give a link to make a followup' do
         expect(response.body).to have_css(
-          "div#request_status a",
-          text: "send a follow up message")
+          'div#request_status a',
+          text: 'send a follow up message')
       end
     end
   end
 
-  describe "when showing an external request" do
+  describe 'when showing an external request' do
     before :each do
-      allow(mock_request).to receive(:is_external?).and_return("true")
-      allow(mock_request).to receive(:awaiting_description?).and_return("true")
+      allow(mock_request).to receive(:is_external?).and_return('true')
+      allow(mock_request).to receive(:awaiting_description?).and_return('true')
     end
 
     context 'when viewing anonymously' do
@@ -182,7 +182,7 @@ RSpec.describe "request/show" do
         it 'should not give a link to requesting an internal review' do
           expect(rendered).not_to have_css(
             'p#request_status',
-            text: "requesting an internal review")
+            text: 'requesting an internal review')
         end
       end
 
@@ -196,13 +196,13 @@ RSpec.describe "request/show" do
         it 'should not give a link to make a followup' do
           expect(rendered).not_to have_css(
             'p#request_status a',
-            text: "send a follow up message")
+            text: 'send a follow up message')
         end
 
         it 'should not give a link to sign in (in the request status <p>)' do
           expect(rendered).not_to have_css(
             'p#request_status a',
-            text: "sign in")
+            text: 'sign in')
         end
       end
     end
@@ -268,7 +268,7 @@ RSpec.describe "request/show" do
     end
   end
 
-  describe "censoring attachment names" do
+  describe 'censoring attachment names' do
     let(:request_with_attachment) do
       FactoryBot.create(:info_request_with_html_attachment)
     end
@@ -279,7 +279,7 @@ RSpec.describe "request/show" do
     end
 
     context "when there isn't a censor rule" do
-      it "should show the attachment name" do
+      it 'should show the attachment name' do
         assign :info_request, request_with_attachment
         assign :info_request_events, request_with_attachment.info_request_events
         assign :status, request_with_attachment.calculate_status
@@ -287,19 +287,19 @@ RSpec.describe "request/show" do
           request_with_attachment
         )
         render
-        expect(rendered).to have_css(".attachment .attachment__name") do |s|
+        expect(rendered).to have_css('.attachment .attachment__name') do |s|
           expect(s).to have_text(/interesting.html/m)
         end
       end
     end
 
-    context "when there is a censor rule" do
-      it "should replace the attachment name" do
+    context 'when there is a censor rule' do
+      it 'should replace the attachment name' do
         request_with_attachment.censor_rules.create!(
-          text: "interesting.html",
-          replacement: "Mouse.html",
-          last_edit_editor: "unknown",
-          last_edit_comment: "none")
+          text: 'interesting.html',
+          replacement: 'Mouse.html',
+          last_edit_editor: 'unknown',
+          last_edit_comment: 'none')
         assign :info_request, request_with_attachment
         assign :info_request_events, request_with_attachment.info_request_events
         assign :status, request_with_attachment.calculate_status
@@ -312,34 +312,34 @@ RSpec.describe "request/show" do
         render
         # Note that the censor rule applies to the original filename,
         # not the display_filename:
-        expect(rendered).to have_css(".attachment .attachment__name") do |s|
+        expect(rendered).to have_css('.attachment .attachment__name') do |s|
           expect(s).to have_text(/Mouse.html/m)
         end
       end
     end
   end
 
-  describe "follow links" do
-    context "when the request being shown by public token" do
-      it "should not show a follow link" do
+  describe 'follow links' do
+    context 'when the request being shown by public token' do
+      it 'should not show a follow link' do
         request_page
-        expect(rendered).to_not have_css("a", text: "Follow")
+        expect(rendered).to_not have_css('a', text: 'Follow')
       end
     end
 
-    context "when the request is a normal request" do
-      it "should show a follow link in action menu" do
+    context 'when the request is a normal request' do
+      it 'should show a follow link in action menu' do
         assign :show_action_menu, true
         request_page
-        expect(rendered).to have_css("a", text: "Follow")
+        expect(rendered).to have_css('a', text: 'Follow')
       end
     end
 
-    context "when the request is a pro request" do
-      it "should not show a follow link" do
+    context 'when the request is a pro request' do
+      it 'should not show a follow link' do
         assign :in_pro_area, true
         request_page
-        expect(rendered).not_to have_css("a", text: "Follow")
+        expect(rendered).not_to have_css('a', text: 'Follow')
       end
     end
   end

@@ -104,7 +104,7 @@ FactoryBot.define do
           FactoryBot.create(
             :info_request_event,
             info_request: info_request,
-            event_type: "response",
+            event_type: 'response',
             incoming_message_id: incoming_message.id,
             created_at: Time.zone.now - 31.days
           )

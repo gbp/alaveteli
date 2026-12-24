@@ -8,8 +8,8 @@ class DataExport
   def self.exportable_requests(cut_off_date)
     InfoRequest.
       is_public.
-      where(prominence: "normal").
-      where("info_requests.updated_at < ?", cut_off_date)
+      where(prominence: 'normal').
+      where('info_requests.updated_at < ?', cut_off_date)
   end
 
   def self.exportable_incoming_messages(cut_off_date)
@@ -19,9 +19,9 @@ class DataExport
       joins('LEFT OUTER JOIN embargoes
                ON embargoes.info_request_id = info_requests.id').
       where('embargoes.id IS NULL').
-      where("info_requests.prominence = ?", "normal").
-      where("incoming_messages.prominence = ?", "normal").
-      where("incoming_messages.updated_at < ?", cut_off_date)
+      where('info_requests.prominence = ?', 'normal').
+      where('incoming_messages.prominence = ?', 'normal').
+      where('incoming_messages.updated_at < ?', cut_off_date)
   end
 
   def self.exportable_outgoing_messages(cut_off_date)
@@ -31,9 +31,9 @@ class DataExport
       joins('LEFT OUTER JOIN embargoes
                ON embargoes.info_request_id = info_requests.id').
       where('embargoes.id IS NULL').
-      where("outgoing_messages.prominence = ?", "normal").
-      where("info_requests.prominence = ?", "normal").
-      where("outgoing_messages.updated_at < ?", cut_off_date)
+      where('outgoing_messages.prominence = ?', 'normal').
+      where('info_requests.prominence = ?', 'normal').
+      where('outgoing_messages.updated_at < ?', cut_off_date)
   end
 
   def self.exportable_foi_attachments(cut_off_date)
@@ -44,15 +44,15 @@ class DataExport
       joins('LEFT OUTER JOIN embargoes
                ON embargoes.info_request_id = info_requests.id').
       where('embargoes.id IS NULL').
-      where("info_requests.prominence = ?", "normal").
-      where("incoming_messages.prominence = ?", "normal").
-      where("incoming_messages.updated_at < ?", cut_off_date)
+      where('info_requests.prominence = ?', 'normal').
+      where('incoming_messages.prominence = ?', 'normal').
+      where('incoming_messages.updated_at < ?', cut_off_date)
   end
 
   #Tries to pick up gender from the first name
   def self.detects_gender(name)
     gender_d = GenderDetector.new # gender detector
-    parts = name.split(" ")
+    parts = name.split(' ')
     first_name = parts[0] #assumption!
     gender_d.get_gender(first_name, :great_britain).to_s
   end
@@ -70,7 +70,7 @@ class DataExport
   # Returns a String
   def self.case_insensitive_user_censor(text, user)
     if user && text
-      text.gsub(/#{ Regexp.escape(user.name) }/i, "<REQUESTER>")
+      text.gsub(/#{ Regexp.escape(user.name) }/i, '<REQUESTER>')
     else
       text
     end
@@ -117,7 +117,7 @@ class DataExport
     query  ||= model
     header ||= model.column_names
 
-    now = Time.now.strftime("%d-%m-%Y")
+    now = Time.now.strftime('%d-%m-%Y')
     filename = "exports/#{model.name}-#{now}.csv"
     FileUtils.mkdir_p('exports')
     puts "exporting to: #{filename}"
@@ -136,7 +136,7 @@ class DataExport
   end
 
   def self.process_data(filename, display_header, column_data, overrides, query)
-    CSV.open(filename, "wb") do |csv|
+    CSV.open(filename, 'wb') do |csv|
       csv << display_header
       find_each_record(query) do |model_instance|
         line = []
@@ -169,11 +169,11 @@ class DataExport
   end
 
   def self.handle_error(err, data)
-    p "---"
-    puts "Error processing data:"
+    p '---'
+    puts 'Error processing data:'
     puts err.message
     puts err.backtrace
     puts data.inspect
-    p ""
+    p ''
   end
 end

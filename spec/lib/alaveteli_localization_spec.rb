@@ -8,7 +8,7 @@ RSpec.describe AlaveteliLocalization do
 
     context 'when dealing with FastGettext' do
       it 'sets FastGettext.locale' do
-        expect(FastGettext.locale).to eq("en_GB")
+        expect(FastGettext.locale).to eq('en_GB')
       end
 
       it 'sets FastGettext.locale correctly if given a hypheanted locale' do
@@ -17,7 +17,7 @@ RSpec.describe AlaveteliLocalization do
       end
 
       it 'sets FastGettext.default_locale' do
-        expect(FastGettext.default_locale).to eq("en_GB")
+        expect(FastGettext.default_locale).to eq('en_GB')
       end
 
       it 'sets FastGettext.default_available_locales' do
@@ -179,7 +179,7 @@ RSpec.describe AlaveteliLocalization do
       result = AlaveteliLocalization.with_locale(:es) do
         AlaveteliLocalization.locale
       end
-      expect(result).to eq("es")
+      expect(result).to eq('es')
     end
   end
 

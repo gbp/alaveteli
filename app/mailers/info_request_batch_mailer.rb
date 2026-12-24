@@ -14,7 +14,7 @@ class InfoRequestBatchMailer < ApplicationMailer
       user,
       subject: -> {
         _(
-          "Your batch request \"{{title}}\" has been sent",
+          'Your batch request "{{title}}" has been sent',
           title: info_request_batch.title.html_safe
         )
       }

@@ -43,7 +43,7 @@ class PasswordChangesController < ApplicationController
 
     unless MySociety::Validate.is_valid_email(email)
       flash[:error] = _("That doesn't look like a valid email address. " \
-                        "Please check you have typed it correctly.")
+                        'Please check you have typed it correctly.')
       @email_field_options =
         @user ? { disabled: true, value: email } : {}
       render :new
@@ -94,9 +94,9 @@ class PasswordChangesController < ApplicationController
       sign_in(@password_change_user)
 
       if @otp_enabled && @password_change_user.hotp?
-        msg = _("Your password has been changed. " \
+        msg = _('Your password has been changed. ' \
                 "You also have a new one time passcode which you'll " \
-                "need next time you want to change your password")
+                'need next time you want to change your password')
         redirect_to one_time_password_path, notice: msg
       else
         redirect_to show_user_profile_path(@password_change_user.url_name),

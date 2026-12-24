@@ -21,21 +21,21 @@ class AlaveteliPro::RequestSummary < ApplicationRecord
              inverse_of: :request_summaries,
              optional: true
   has_and_belongs_to_many :request_summary_categories,
-                          class_name: "AlaveteliPro::RequestSummaryCategory",
+                          class_name: 'AlaveteliPro::RequestSummaryCategory',
                           inverse_of: :request_summaries
 
   validates_presence_of :request_created_at,
                         :request_updated_at
   validates_uniqueness_of :summarisable_id, scope: :summarisable_type
 
-  ALLOWED_REQUEST_CLASSES = ["InfoRequest",
-                             "DraftInfoRequest",
-                             "InfoRequestBatch",
-                             "AlaveteliPro::DraftInfoRequestBatch"].freeze
+  ALLOWED_REQUEST_CLASSES = ['InfoRequest',
+                             'DraftInfoRequest',
+                             'InfoRequestBatch',
+                             'AlaveteliPro::DraftInfoRequestBatch'].freeze
 
   def self.category(category_slug)
     includes(:request_summary_categories).
-      where("request_summary_categories.slug = ?", category_slug.to_s).
+      where('request_summary_categories.slug = ?', category_slug.to_s).
         references(:request_summary_categories)
   end
 
@@ -44,7 +44,7 @@ class AlaveteliPro::RequestSummary < ApplicationRecord
     results = includes(:request_summary_categories)
     unless summary_ids_to_exclude.blank?
       results = results.
-        where("request_summaries.id NOT IN (?)", summary_ids_to_exclude)
+        where('request_summaries.id NOT IN (?)', summary_ids_to_exclude)
     end
     results
   end

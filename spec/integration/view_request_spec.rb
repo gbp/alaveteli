@@ -1,7 +1,7 @@
 require 'spec_helper'
 require 'integration/alaveteli_dsl'
 
-RSpec.describe "When viewing requests" do
+RSpec.describe 'When viewing requests' do
   before do
     @info_request = FactoryBot.create(:info_request)
     @unregistered = without_login
@@ -10,11 +10,11 @@ RSpec.describe "When viewing requests" do
   it 'allows the user to link to individual messages' do
     using_pro_session(@unregistered) do
       browse_request(@info_request.url_title)
-      expect(page).to have_content("Link to this")
+      expect(page).to have_content('Link to this')
     end
   end
 
-  it "should not make endlessly recursive JSON <link>s" do
+  it 'should not make endlessly recursive JSON <link>s' do
     using_session(@unregistered) do
       browse_request("#{@info_request.url_title}?unfold=1")
       expected_link = "/request/#{@info_request.url_title}.json"
@@ -32,7 +32,7 @@ RSpec.describe "When viewing requests" do
     end
   end
 
-  context "when a request is hidden by an admin" do
+  context 'when a request is hidden by an admin' do
     it 'should not retain any cached attachments to be served up by the webserver' do
       admin = login(FactoryBot.create(:admin_user))
       non_owner = login(FactoryBot.create(:user))
@@ -82,24 +82,24 @@ RSpec.describe "When viewing requests" do
       unregistered = without_login
       using_session(unregistered) do
         browse_request(@info_request.url_title)
-        expect(page).to have_content("hereisthetext")
-        expect(page).not_to have_content("This message has been hidden.")
-        expect(page).not_to have_content("sign in to view the message.")
+        expect(page).to have_content('hereisthetext')
+        expect(page).not_to have_content('This message has been hidden.')
+        expect(page).not_to have_content('sign in to view the message.')
       end
 
       # requester
       owner = login(@info_request.user)
       using_session(owner) do
         browse_request(@info_request.url_title)
-        expect(page).to have_content("hereisthetext")
-        expect(page).not_to have_content("This message has been hidden.")
+        expect(page).to have_content('hereisthetext')
+        expect(page).not_to have_content('This message has been hidden.')
       end
 
       # admin
       admin_user = login(FactoryBot.create(:admin_user))
       using_session(admin_user) do
         browse_request(@info_request.url_title)
-        expect(page).to have_content("hereisthetext")
+        expect(page).to have_content('hereisthetext')
         expect(page).not_to have_content("This message has prominence 'hidden'.")
       end
     end
@@ -119,19 +119,19 @@ RSpec.describe "When viewing requests" do
       # unregistered
       using_session(without_login) do
         browse_request(@info_request.url_title)
-        expect(page).to have_content("This message has been hidden.")
-        expect(page).to have_content("It is too irritating.")
-        expect(page).not_to have_content("sign in</a> to view the message.")
-        expect( page).not_to have_content("hereisthetext")
+        expect(page).to have_content('This message has been hidden.')
+        expect(page).to have_content('It is too irritating.')
+        expect(page).not_to have_content('sign in</a> to view the message.')
+        expect( page).not_to have_content('hereisthetext')
       end
 
       # requester
       owner = login(@info_request.user)
       using_session(owner) do
         browse_request(@info_request.url_title)
-        expect(page).to have_content("This message has been hidden.")
-        expect(page).to have_content("It is too irritating")
-        expect(page).not_to have_content("hereisthetext")
+        expect(page).to have_content('This message has been hidden.')
+        expect(page).to have_content('It is too irritating')
+        expect(page).not_to have_content('hereisthetext')
       end
 
       # admin
@@ -140,8 +140,8 @@ RSpec.describe "When viewing requests" do
         browse_request(@info_request.url_title)
         expect(page).to have_content('hereisthetext')
         expect(page).to have_content('This message has prominence "hidden".')
-        expect(page).to have_content("It is too irritating.")
-        expect(page).to have_content("You can only see it because you are logged in as a super user.")
+        expect(page).to have_content('It is too irritating.')
+        expect(page).to have_content('You can only see it because you are logged in as a super user.')
       end
     end
   end
@@ -160,19 +160,19 @@ RSpec.describe "When viewing requests" do
       # unregistered
       using_session(without_login) do
         browse_request(@info_request.url_title)
-        expect(page).to have_content("This message has been hidden.")
-        expect(page).to have_content("It is too irritating")
-        expect(page).to have_content("sign in to view the message.")
-        expect(page).not_to have_content("hereisthetext")
+        expect(page).to have_content('This message has been hidden.')
+        expect(page).to have_content('It is too irritating')
+        expect(page).to have_content('sign in to view the message.')
+        expect(page).not_to have_content('hereisthetext')
       end
 
       # requester
       owner = login(@info_request.user)
       using_session(owner) do
         browse_request(@info_request.url_title)
-        expect(page).to have_content("hereisthetext")
-        expect(page).to have_content("This message is hidden, so that only you, the requester, can see it.")
-        expect(page).to have_content("It is too irritating.")
+        expect(page).to have_content('hereisthetext')
+        expect(page).to have_content('This message is hidden, so that only you, the requester, can see it.')
+        expect(page).to have_content('It is too irritating.')
       end
 
       # admin
@@ -200,19 +200,19 @@ RSpec.describe "When viewing requests" do
       # unregistered
       using_session(without_login) do
         browse_request(@info_request.url_title)
-        expect(page).to have_content("This message has been hidden.")
-        expect(page).to have_content("It is too irritating")
-        expect(page).to have_content("sign in to view the message.")
-        expect(page).not_to have_content("Some information please")
+        expect(page).to have_content('This message has been hidden.')
+        expect(page).to have_content('It is too irritating')
+        expect(page).to have_content('sign in to view the message.')
+        expect(page).not_to have_content('Some information please')
       end
 
       # requester
       owner = login(@info_request.user)
       using_session(owner) do
         browse_request(@info_request.url_title)
-        expect(page).to have_content("Some information please")
-        expect(page).to have_content("This message is hidden, so that only you, the requester, can see it.")
-        expect(page).to have_content("It is too irritating.")
+        expect(page).to have_content('Some information please')
+        expect(page).to have_content('This message is hidden, so that only you, the requester, can see it.')
+        expect(page).to have_content('It is too irritating.')
       end
 
       # admin

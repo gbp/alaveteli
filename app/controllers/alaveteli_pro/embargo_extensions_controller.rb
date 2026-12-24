@@ -28,7 +28,7 @@ class AlaveteliPro::EmbargoExtensionsController < AlaveteliPro::BaseController
                          'until {{expiry_date}}.',
                          expiry_date: new_expiry_date)
     else
-      flash[:error] = _("Sorry, something went wrong updating your " \
+      flash[:error] = _('Sorry, something went wrong updating your ' \
                         "request's privacy settings, please try again.")
     end
 
@@ -63,7 +63,7 @@ class AlaveteliPro::EmbargoExtensionsController < AlaveteliPro::BaseController
                          expiry_date: new_expiry_date)
 
     rescue ActiveRecord::RecordInvalid
-      flash[:error] = _("Sorry, something went wrong updating your " \
+      flash[:error] = _('Sorry, something went wrong updating your ' \
                         "requests' privacy settings, please try again.")
     end
 

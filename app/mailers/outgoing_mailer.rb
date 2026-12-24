@@ -18,7 +18,7 @@ class OutgoingMailer < ApplicationMailer
     @info_request = info_request
     @outgoing_message = outgoing_message
     @contact_email = AlaveteliConfiguration.contact_email
-    headers["message-id"] = OutgoingMailer.id_for_message(@outgoing_message)
+    headers['message-id'] = OutgoingMailer.id_for_message(@outgoing_message)
 
     mail(from: @outgoing_message.from,
          to: @outgoing_message.to,
@@ -31,7 +31,7 @@ class OutgoingMailer < ApplicationMailer
     @outgoing_message = outgoing_message
     @incoming_message_followup = incoming_message_followup
     @contact_email = AlaveteliConfiguration.contact_email
-    headers["message-id"] = OutgoingMailer.id_for_message(@outgoing_message)
+    headers['message-id'] = OutgoingMailer.id_for_message(@outgoing_message)
 
     mail(from: @outgoing_message.from,
          to: @outgoing_message.to,
@@ -75,7 +75,7 @@ class OutgoingMailer < ApplicationMailer
   # Subject to use for followup
   def self.subject_for_followup(info_request, outgoing_message, options = {})
     if outgoing_message.what_doing == 'internal_review'
-      _("Internal review of {{email_subject}}", email_subject: info_request.email_subject_request(html: options[:html]))
+      _('Internal review of {{email_subject}}', email_subject: info_request.email_subject_request(html: options[:html]))
     else
       info_request.email_subject_followup(incoming_message: outgoing_message.incoming_message_followup,
                                                  html: options[:html])
@@ -94,10 +94,10 @@ class OutgoingMailer < ApplicationMailer
 
   # Message-ID to use
   def self.id_for_message(outgoing_message)
-    message_id = "ogm-" + outgoing_message.id.to_s
+    message_id = 'ogm-' + outgoing_message.id.to_s
     t = Time.zone.now
-    message_id += "+" + format('%08x%05x-%04x', t.to_i, t.tv_usec, rand(0xffff))
-    message_id += "@" + AlaveteliConfiguration.incoming_email_domain
-    "<" + message_id + ">"
+    message_id += '+' + format('%08x%05x-%04x', t.to_i, t.tv_usec, rand(0xffff))
+    message_id += '@' + AlaveteliConfiguration.incoming_email_domain
+    '<' + message_id + '>'
   end
 end

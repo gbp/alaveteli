@@ -37,7 +37,7 @@ class UploadResponseController < RequestController
           if @info_request.public_body.foi_officer_domain_excluded?
             'users registered with the main FOI address of this authority'
           else
-            "an email @" + domain_required
+            'an email @' + domain_required
           end
 
         render template: 'user/wrong_user'
@@ -54,11 +54,11 @@ class UploadResponseController < RequestController
         file_content = params[:file_1].read
       end
 
-      body = params[:body] || ""
+      body = params[:body] || ''
 
       if file_name.nil? && body.empty?
-        flash[:error] = _("Please type a message and/or choose a file " \
-                            "containing your response.")
+        flash[:error] = _('Please type a message and/or choose a file ' \
+                            'containing your response.')
         return
       end
 
@@ -66,9 +66,9 @@ class UploadResponseController < RequestController
 
       @info_request.receive(mail, override_stop_new_responses: true)
 
-      flash[:notice] = _("Thank you for responding to this FOI request! " \
-                           "Your response has been published below, and a " \
-                           "link to your response has been emailed to {{user_name}}.",
+      flash[:notice] = _('Thank you for responding to this FOI request! ' \
+                           'Your response has been published below, and a ' \
+                           'link to your response has been emailed to {{user_name}}.',
                          user_name: @info_request.user.name.html_safe)
 
       redirect_to request_url(@info_request)

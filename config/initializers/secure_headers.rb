@@ -7,13 +7,13 @@
   end
 
   # https://tools.ietf.org/html/draft-ietf-websec-x-frame-options-02
-  config.x_frame_options = "sameorigin"
+  config.x_frame_options = 'sameorigin'
 
   # http://msdn.microsoft.com/en-us/library/ie/gg622941%28v=vs.85%29.aspx
-  config.x_content_type_options = "nosniff"
+  config.x_content_type_options = 'nosniff'
 
   # http://msdn.microsoft.com/en-us/library/dd565647%28v=vs.85%29.aspx
-  config.x_xss_protection = "1"
+  config.x_xss_protection = '1'
 
   # https://w3c.github.io/webappsec/specs/content-security-policy/
   config.csp = SecureHeaders::OPT_OUT

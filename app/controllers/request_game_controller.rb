@@ -28,16 +28,16 @@ class RequestGameController < ApplicationController
 
     if @missing == 0
       flash.now[:notice] = {
-        partial: "request_game/game_over",
+        partial: 'request_game/game_over',
         locals: {
-          helpus_url: help_credits_path(anchor: "helpus"),
+          helpus_url: help_credits_path(anchor: 'helpus'),
           site_name: site_name
         }
       }
     end
 
     @league_table_28_days = RequestClassification.league_table(10,
-      [ "request_classifications.created_at >= ?", Time.zone.now - 28.days ])
+      [ 'request_classifications.created_at >= ?', Time.zone.now - 28.days ])
     @league_table_all_time = RequestClassification.league_table(10)
     @play_urls = true
   end

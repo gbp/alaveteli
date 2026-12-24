@@ -1,19 +1,19 @@
 require 'rubygems'
 require 'webmock/rspec'
 require 'stripe_mock_patch'
-require "alaveteli_features/spec_helpers"
+require 'alaveteli_features/spec_helpers'
 require 'strip_attributes/matchers'
 
 require_relative 'spec_coverage' if ENV['COVERAGE'] == 'local' || ENV['CI']
 
 # This file is copied to spec/ when you run 'rails generate rspec:install'
-ENV["RAILS_ENV"] ||= 'test'
-require File.expand_path("../../config/environment", __FILE__)
+ENV['RAILS_ENV'] ||= 'test'
+require File.expand_path('../../config/environment', __FILE__)
 require 'rspec/rails'
 
 # Requires supporting ruby files with custom matchers and macros, etc,
 # in spec/support/ and its subdirectories.
-Dir[Rails.root.join("spec/support/**/*.rb")].each { |f| require f }
+Dir[Rails.root.join('spec/support/**/*.rb')].each { |f| require f }
 
 load "#{Rails.root}/db/seeds.rb"
 # Use test-specific translations
@@ -42,7 +42,7 @@ RSpec.configure do |config|
   config.include StripAttributes::Matchers
 
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
-  config.fixture_paths = [Rails.root.join("spec", "fixtures")]
+  config.fixture_paths = [Rails.root.join('spec', 'fixtures')]
 
   # The order (!) of this is important thanks to foreign keys
   config.global_fixtures = :users,
@@ -87,7 +87,7 @@ RSpec.configure do |config|
   # order dependency and want to debug it, you can fix the order by providing
   # the seed, which is printed after each run.
   #     --seed 1234
-  config.order = "random"
+  config.order = 'random'
 
   # Clean up storage directories
   config.after(:suite) do
@@ -220,8 +220,8 @@ FactoryBot.definition_file_paths = [ Rails.root.join('spec', 'factories') ]
 FactoryBot.reload
 
 def normalise_whitespace(s)
-  s = s.gsub(/\A\s+|\s+\Z/, "")
-  s.gsub(/\s+/, " ")
+  s = s.gsub(/\A\s+|\s+\Z/, '')
+  s.gsub(/\s+/, ' ')
 end
 
 def get_last_post_redirect

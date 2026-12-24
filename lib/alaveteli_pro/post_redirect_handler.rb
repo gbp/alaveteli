@@ -27,10 +27,10 @@ module AlaveteliPro
       post_redirect.post_params = {}
       post_redirect.save!
       flash[:notice] = _("Thanks for logging in. We've saved your " \
-                         "request as a draft, in case you wanted to " \
-                         "add an embargo before sending it. You can " \
-                         "set that (or just send it straight away) " \
-                         "using the form below.")
+                         'request as a draft, in case you wanted to ' \
+                         'add an embargo before sending it. You can ' \
+                         'set that (or just send it straight away) ' \
+                         'using the form below.')
       new_alaveteli_pro_info_request_path(draft_id: draft.id)
     end
   end

@@ -26,12 +26,12 @@ RSpec.describe SurveyMailer do
         expect(ActionMailer::Base.deliveries.size).to eq(1)
       end
 
-      it "sends a mail with correct subject" do
+      it 'sends a mail with correct subject' do
         info_request = get_surveyable_request
         SurveyMailer.alert_survey
         mail = ActionMailer::Base.deliveries.first
         expect(mail.subject). to eq(
-          "A survey about your recent Freedom of Information request"
+          'A survey about your recent Freedom of Information request'
         )
       end
 
@@ -42,7 +42,7 @@ RSpec.describe SurveyMailer do
           to eq(1)
       end
 
-      context "when the user does not use default locale" do
+      context 'when the user does not use default locale' do
         before do
           @info_request = get_surveyable_request(
             FactoryBot.create(:user, locale: 'es')
@@ -50,10 +50,10 @@ RSpec.describe SurveyMailer do
           SurveyMailer.alert_survey
         end
 
-        it "translates the subject" do
+        it 'translates the subject' do
           mail = ActionMailer::Base.deliveries.first
           expect(mail.subject). to eq(
-            "*** Spanish missing ***"
+            '*** Spanish missing ***'
           )
         end
       end

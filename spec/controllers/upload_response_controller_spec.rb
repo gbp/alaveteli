@@ -6,15 +6,15 @@ RSpec.describe UploadResponseController, type: :controller do
       # domain after the @ is used for authentication of FOI officers, so to test
       # it, we need a user which isn't at localhost.
       @normal_user = User.new(
-        name: "Mr. Normal",
-        email: "normal-user@flourish.org",
+        name: 'Mr. Normal',
+        email: 'normal-user@flourish.org',
         password: PostRedirect.generate_random_token
       )
       @normal_user.save!
 
       @foi_officer_user = User.new(
-        name: "The Geraldine Quango",
-        email: "geraldine-requests@localhost",
+        name: 'The Geraldine Quango',
+        email: 'geraldine-requests@localhost',
         password: PostRedirect.generate_random_token
       )
       @foi_officer_user.save!
@@ -69,7 +69,7 @@ RSpec.describe UploadResponseController, type: :controller do
       end
     end
 
-    it "should require login to view the form to upload" do
+    it 'should require login to view the form to upload' do
       @ir = info_requests(:fancy_dog_request)
       expect(@ir.public_body.is_foi_officer?(@normal_user)).to eq(false)
       sign_in @normal_user
@@ -84,7 +84,7 @@ RSpec.describe UploadResponseController, type: :controller do
       let(:closed_request) do
         FactoryBot.create(:info_request, allow_new_responses_from: 'nobody')
       end
-      it "should prevent uploads if closed to all responses" do
+      it 'should prevent uploads if closed to all responses' do
         sign_in @normal_user
         get :new, params: { url_title: closed_request.url_title }
         expect(response).to render_template(
@@ -123,7 +123,7 @@ RSpec.describe UploadResponseController, type: :controller do
       end
     end
 
-    it "should let you view upload form if you are an FOI officer" do
+    it 'should let you view upload form if you are an FOI officer' do
       @ir = info_requests(:fancy_dog_request)
       expect(@ir.public_body.is_foi_officer?(@foi_officer_user)).to eq(true)
       sign_in @foi_officer_user
@@ -134,7 +134,7 @@ RSpec.describe UploadResponseController, type: :controller do
       expect(response).to render_template('upload_response/new')
     end
 
-    it "should prevent uploads if you are not a requester" do
+    it 'should prevent uploads if you are not a requester' do
       @ir = info_requests(:fancy_dog_request)
       incoming_before = @ir.incoming_messages.count
       sign_in @normal_user
@@ -143,19 +143,19 @@ RSpec.describe UploadResponseController, type: :controller do
       parrot_upload = fixture_file_upload('parrot.png', 'image/png')
       post :new, params: {
         url_title: 'why_do_you_have_such_a_fancy_dog',
-        body: "Find attached a picture of a parrot",
+        body: 'Find attached a picture of a parrot',
         file_1: parrot_upload,
         submitted_upload_response: 1
       }
       expect(response).to render_template('user/wrong_user')
     end
 
-    it "should prevent entirely blank uploads" do
+    it 'should prevent entirely blank uploads' do
       sign_in @foi_officer_user
 
       post :new, params: {
         url_title: 'why_do_you_have_such_a_fancy_dog',
-        body: "", submitted_upload_response: 1
+        body: '', submitted_upload_response: 1
       }
       expect(response).to render_template('upload_response/new')
       expect(flash[:error]).to match(/Please type a message/)
@@ -169,7 +169,7 @@ RSpec.describe UploadResponseController, type: :controller do
 
     # How do I test a file upload in rails?
     # http://stackoverflow.com/questions/1178587/how-do-i-test-a-file-upload-in-rails
-    it "should let the authority upload a file" do
+    it 'should let the authority upload a file' do
       @ir = info_requests(:fancy_dog_request)
       incoming_before = @ir.incoming_messages.count
       sign_in @foi_officer_user
@@ -178,7 +178,7 @@ RSpec.describe UploadResponseController, type: :controller do
       parrot_upload = fixture_file_upload('parrot.png', 'image/png')
       post :new, params: {
         url_title: 'why_do_you_have_such_a_fancy_dog',
-        body: "Find attached a picture of a parrot",
+        body: 'Find attached a picture of a parrot',
         file_1: parrot_upload,
         submitted_upload_response: 1
       }
@@ -199,8 +199,8 @@ RSpec.describe UploadResponseController, type: :controller do
         to match(/Find attached a picture of a parrot/)
       attachments = new_im.get_attachments_for_display
       expect(attachments.size).to eq(1)
-      expect(attachments[0].filename).to eq("parrot.png")
-      expect(attachments[0].display_size).to eq("94K")
+      expect(attachments[0].filename).to eq('parrot.png')
+      expect(attachments[0].display_size).to eq('94K')
     end
   end
 end

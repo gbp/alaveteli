@@ -27,15 +27,15 @@ module AlaveteliPro
 
       def activity_types
         {
-          "sent" => ActivityList::RequestSent,
-          "resent" => ActivityList::RequestResent,
-          "followup_sent" => ActivityList::FollowupSent,
-          "followup_resent" => ActivityList::FollowupResent,
-          "response" => ActivityList::NewResponse,
-          "comment" => ActivityList::Comment,
-          "overdue" => ActivityList::Overdue,
-          "very_overdue" => ActivityList::VeryOverdue,
-          "embargo_expiry" => ActivityList::EmbargoExpiry
+          'sent' => ActivityList::RequestSent,
+          'resent' => ActivityList::RequestResent,
+          'followup_sent' => ActivityList::FollowupSent,
+          'followup_resent' => ActivityList::FollowupResent,
+          'response' => ActivityList::NewResponse,
+          'comment' => ActivityList::Comment,
+          'overdue' => ActivityList::Overdue,
+          'very_overdue' => ActivityList::VeryOverdue,
+          'embargo_expiry' => ActivityList::EmbargoExpiry
         }
       end
     end

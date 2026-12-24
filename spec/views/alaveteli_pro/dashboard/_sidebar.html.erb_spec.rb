@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe "alaveteli_pro/info_requests/dashboard/_sidebar" do
+RSpec.describe 'alaveteli_pro/info_requests/dashboard/_sidebar' do
   let(:pro_user) { FactoryBot.create(:pro_user) }
 
   before do
@@ -33,31 +33,31 @@ RSpec.describe "alaveteli_pro/info_requests/dashboard/_sidebar" do
     render partial: 'alaveteli_pro/dashboard/sidebar'
   end
 
-  describe "All requests link" do
-    context "when there are requests" do
+  describe 'All requests link' do
+    context 'when there are requests' do
       it "Has an 'All requests' link" do
         render_view
         expect(rendered).to have_link(
-          "All requests 8",
+          'All requests 8',
           href: alaveteli_pro_info_requests_path
         )
       end
     end
 
-    context "when there are no requests" do
+    context 'when there are no requests' do
       it "Has an 'All requests' link" do
         render_empty_view
         expect(rendered).to have_link(
-          "All requests 0",
+          'All requests 0',
           href: alaveteli_pro_info_requests_path
         )
       end
     end
   end
 
-  describe "Request phases links" do
-    context "when there are requests" do
-      it "Has a link for each request phase" do
+  describe 'Request phases links' do
+    context 'when there are requests' do
+      it 'Has a link for each request phase' do
         render_view
         InfoRequest::State.phases.each do |phase|
           expected_path = alaveteli_pro_info_requests_path(
@@ -71,8 +71,8 @@ RSpec.describe "alaveteli_pro/info_requests/dashboard/_sidebar" do
       end
     end
 
-    context "when there are no requests" do
-      it "Has a label for each request phase" do
+    context 'when there are no requests' do
+      it 'Has a label for each request phase' do
         render_empty_view
         InfoRequest::State.phases.each do |phase|
           expected_path = alaveteli_pro_info_requests_path(
@@ -87,9 +87,9 @@ RSpec.describe "alaveteli_pro/info_requests/dashboard/_sidebar" do
     end
   end
 
-  describe "Draft request link" do
-    context "when there are requests" do
-      it "Has a link for draft requests" do
+  describe 'Draft request link' do
+    context 'when there are requests' do
+      it 'Has a link for draft requests' do
         render_view
         expected_path = alaveteli_pro_info_requests_path(
             'alaveteli_pro_request_filter[filter]' => 'draft'
@@ -98,8 +98,8 @@ RSpec.describe "alaveteli_pro/info_requests/dashboard/_sidebar" do
       end
     end
 
-    context "when there are no requests" do
-      it "Has a label for draft requests" do
+    context 'when there are no requests' do
+      it 'Has a label for draft requests' do
         render_empty_view
         expected_path = alaveteli_pro_info_requests_path(
             'alaveteli_pro_request_filter[filter]' => 'draft'

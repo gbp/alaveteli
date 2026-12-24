@@ -31,7 +31,7 @@ RSpec.describe TrackController do
       expect(info_request.reload.widget_votes).to be_empty
     end
 
-    it "should require login when making new track" do
+    it 'should require login when making new track' do
       get :track_request, params: {
                             url_title: info_request.url_title,
                             feed: 'track'
@@ -40,18 +40,18 @@ RSpec.describe TrackController do
         .to redirect_to(signin_path(token: get_last_post_redirect.token))
     end
 
-    it "should set no-cache headers on the login redirect" do
+    it 'should set no-cache headers on the login redirect' do
       get :track_request, params: {
                             url_title: info_request.url_title,
                             feed: 'track'
                           }
-      expect(response.headers["Cache-Control"]).
+      expect(response.headers['Cache-Control']).
         to eq('private, no-store')
       expect(response.headers['Pragma']).to eq('no-cache')
       expect(response.headers['Expires']).to eq('0')
     end
 
-    it "should save a request track and redirect if you are logged in" do
+    it 'should save a request track and redirect if you are logged in' do
       sign_in user
       allow(TrackThing).
         to receive(:create_track_for_request).
@@ -66,15 +66,15 @@ RSpec.describe TrackController do
                                       url_title: info_request.url_title)
     end
 
-    it "should 404 for non-existent requests" do
+    it 'should 404 for non-existent requests' do
       sign_in user
       expect {
-        get :track_request, params: { url_title: "hjksfdh_louytu_qqxxx",
+        get :track_request, params: { url_title: 'hjksfdh_louytu_qqxxx',
                                       feed: 'track' }
       }.to raise_error(ActiveRecord::RecordNotFound)
     end
 
-    it "should 404 for embargoed requests" do
+    it 'should 404 for embargoed requests' do
       sign_in user
       embargoed_request = FactoryBot.create(:embargoed_request)
       expect {
@@ -84,7 +84,7 @@ RSpec.describe TrackController do
     end
 
     context 'when getting feeds' do
-      it "assigns object" do
+      it 'assigns object' do
         track_thing = track_things(:track_fancy_dog_request)
         event = info_request_events(:useless_outgoing_message_event)
         stub_search_results(items: [event])
@@ -142,7 +142,7 @@ RSpec.describe TrackController do
       context 'with rendered views' do
         render_views
 
-        it "should get the RSS feed" do
+        it 'should get the RSS feed' do
           track_thing = track_things(:track_fancy_dog_request)
           event = info_request_events(:useless_outgoing_message_event)
           stub_search_results(items: [event])
@@ -158,7 +158,7 @@ RSpec.describe TrackController do
             to include(event.created_at.xmlschema)
         end
 
-        it "should get JSON version of the feed" do
+        it 'should get JSON version of the feed' do
           track_thing = track_things(:track_fancy_dog_request)
           event = info_request_events(:useless_outgoing_message_event)
           stub_search_results(items: [event])
@@ -166,7 +166,7 @@ RSpec.describe TrackController do
           get :track_request, params: {
             feed: 'feed',
             url_title: track_thing.info_request.url_title,
-            format: "json"
+            format: 'json'
           }
 
           a = JSON.parse(response.body)
@@ -182,7 +182,7 @@ RSpec.describe TrackController do
     end
   end
 
-  describe "GET #track_search_query" do
+  describe 'GET #track_search_query' do
     let(:track_thing) do
       FactoryBot.create(:search_track,
                         track_medium: 'email_daily',
@@ -191,13 +191,13 @@ RSpec.describe TrackController do
 
     let(:user) { FactoryBot.create(:user, locale: 'en', name: 'bob') }
 
-    it "should save a search track and redirect to the right place" do
+    it 'should save a search track and redirect to the right place' do
       sign_in user
       allow(TrackThing).
         to receive(:create_track_for_search_query).
         and_return(track_thing)
       expect(track_thing).to receive(:save).and_call_original
-      get :track_search_query, params: { query_array: "bob variety:sent",
+      get :track_search_query, params: { query_array: 'bob variety:sent',
                                          feed: 'track' }
       expect(response).to redirect_to(controller: 'general', action: 'search',
                                       combined: %w[bob requests])
@@ -243,26 +243,26 @@ RSpec.describe TrackController do
       expect(flash[:notice]).to eq(expected)
     end
 
-    it "should render an atom feed for a search query" do
+    it 'should render an atom feed for a search query' do
       stub_search_results(items: [])
 
       get :track_search_query, params: {
-        query_array: "bob 2007/10/13..2007/11/13",
+        query_array: 'bob 2007/10/13..2007/11/13',
         feed: 'feed'
       }
       expect(response).to render_template('track/atom_feed')
       expect(response.media_type).to eq('application/atom+xml')
     end
 
-    it "should redirect with an error message if the query is too long" do
+    it 'should redirect with an error message if the query is too long' do
       long_track = TrackThing.new(track_type: 'search_query',
-                                  track_query: "lorem ipsum " * 42)
+                                  track_query: 'lorem ipsum ' * 42)
       sign_in user
       allow(TrackThing).
         to receive(:create_track_for_search_query).
         and_return(long_track)
       get :track_search_query, params: {
-                                 query_array: "bob variety:sent",
+                                 query_array: 'bob variety:sent',
                                  feed: 'track'
                                }
       expect(flash[:error]).to match('too long')
@@ -271,11 +271,11 @@ RSpec.describe TrackController do
     end
   end
 
-  describe "GET #track_public_body" do
+  describe 'GET #track_public_body' do
     let(:public_body) { FactoryBot.create(:public_body) }
     let(:user) { FactoryBot.create(:user, locale: 'en', name: 'bob') }
 
-    it "should save a search track and redirect to the right place" do
+    it 'should save a search track and redirect to the right place' do
       sign_in user
       track_thing = TrackThing.new(track_type: 'public_body_updates',
                                    public_body: public_body)
@@ -291,11 +291,11 @@ RSpec.describe TrackController do
       expect(response).to redirect_to("/body/#{public_body.url_name}")
     end
 
-    it "should redirect with an error message if the query is too long" do
+    it 'should redirect with an error message if the query is too long' do
       sign_in user
       long_track = TrackThing.new(track_type: 'public_body_updates',
                                   public_body: public_body,
-                                  track_query: "lorem ipsum " * 42)
+                                  track_query: 'lorem ipsum ' * 42)
       allow(TrackThing).
         to receive(:create_track_for_public_body).
         and_return(long_track)
@@ -308,7 +308,7 @@ RSpec.describe TrackController do
       expect(response).to redirect_to("/body/#{public_body.url_name}")
     end
 
-    it "should work" do
+    it 'should work' do
       get :track_public_body, params: {
                                 feed: 'feed',
                                 url_name: public_body.url_name
@@ -318,10 +318,10 @@ RSpec.describe TrackController do
       tt = assigns[:track_thing]
       expect(tt.public_body).to eq(public_body)
       expect(tt.track_type).to eq('public_body_updates')
-      expect(tt.track_query).to eq("requested_from:" + public_body.url_name)
+      expect(tt.track_query).to eq('requested_from:' + public_body.url_name)
     end
 
-    it "should filter by event type" do
+    it 'should filter by event type' do
       get :track_public_body, params: {
                                 feed: 'feed',
                                 url_name: public_body.url_name,
@@ -337,11 +337,11 @@ RSpec.describe TrackController do
     end
   end
 
-  describe "GET #track_user" do
+  describe 'GET #track_user' do
     let(:target_user) { FactoryBot.create(:user) }
     let(:user) { FactoryBot.create(:user) }
 
-    it "should save a user track and redirect to the right place" do
+    it 'should save a user track and redirect to the right place' do
       sign_in user
       track_thing = TrackThing.new(
         track_type: 'user_updates',
@@ -357,11 +357,11 @@ RSpec.describe TrackController do
       expect(response).to redirect_to("/user/#{target_user.url_name}")
     end
 
-    it "should redirect with an error message if the query is too long" do
+    it 'should redirect with an error message if the query is too long' do
       sign_in user
       long_track = TrackThing.new(track_type: 'user_updates',
                                   tracked_user: target_user,
-                                  track_query: "lorem ipsum " * 42)
+                                  track_query: 'lorem ipsum ' * 42)
       allow(TrackThing).
         to receive(:create_track_for_user).
         and_return(long_track)
@@ -371,41 +371,41 @@ RSpec.describe TrackController do
       expect(response).to redirect_to("/user/#{target_user.url_name}")
     end
 
-    it "should return NotFound for a non-existent user" do
+    it 'should return NotFound for a non-existent user' do
       expect {
         get :track_user, params: { feed: 'feed',
-                                   url_name: "there_is_no_such_user" }
+                                   url_name: 'there_is_no_such_user' }
       }.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
 
-  describe "GET #track_list" do
+  describe 'GET #track_list' do
     let(:user) { FactoryBot.create(:user) }
 
-    it "should save a list track and redirect to the right place" do
+    it 'should save a list track and redirect to the right place' do
       sign_in user
       track_thing = TrackThing.new(track_type: 'all_new_requests',
-                                   track_query: "variety:sent")
+                                   track_query: 'variety:sent')
       allow(TrackThing).to receive(:create_track_for_all_new_requests).
         and_return(track_thing)
       expect(track_thing).to receive(:save).and_call_original
       get :track_list, params: { view: 'recent', feed: 'track' }
-      expect(response).to redirect_to("/list")
+      expect(response).to redirect_to('/list')
     end
 
-    it "should redirect with an error message if the query is too long" do
+    it 'should redirect with an error message if the query is too long' do
       sign_in user
       long_track = TrackThing.new(track_type: 'all_new_requests',
-                                  track_query: "lorem ipsum " * 42)
+                                  track_query: 'lorem ipsum ' * 42)
       allow(TrackThing).to receive(:create_track_for_all_new_requests).
         and_return(long_track)
       get :track_list, params: { view: 'recent', feed: 'track' }
       expect(flash[:error]).to match('too long')
-      expect(response).to redirect_to("/list")
+      expect(response).to redirect_to('/list')
     end
   end
 
-  describe "PUT #update" do
+  describe 'PUT #update' do
     let(:track_thing) { FactoryBot.create(:search_track) }
 
     before do
@@ -524,7 +524,7 @@ RSpec.describe TrackController do
                                  r: '/'
                                }
         expect(flash[:notice]).
-          to eq("You will no longer be emailed updates for those alerts")
+          to eq('You will no longer be emailed updates for those alerts')
       end
     end
   end

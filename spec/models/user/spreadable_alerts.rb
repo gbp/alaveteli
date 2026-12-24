@@ -29,7 +29,7 @@ RSpec.shared_examples 'user/spreadable_alerts' do
     end
   end
 
-  describe "setting daily_summary_time on new users" do
+  describe 'setting daily_summary_time on new users' do
     let(:user) { FactoryBot.create(:user) }
     let(:expected_time) { Time.zone.now.change(hour: 7, min: 57) }
 
@@ -38,7 +38,7 @@ RSpec.shared_examples 'user/spreadable_alerts' do
         to receive(:random_time_in_last_day).and_return(expected_time)
     end
 
-    it "sets a random hour and minute on initialization" do
+    it 'sets a random hour and minute on initialization' do
       expect(user.daily_summary_hour).to eq(7)
       expect(user.daily_summary_minute).to eq(57)
     end

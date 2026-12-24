@@ -101,13 +101,13 @@ class OutgoingMessage < ApplicationRecord
 
   searchable(
     index: {
-      ".get_text_for_indexing": "A",
-      ".safe_from_name": "D"
+      ".get_text_for_indexing": 'A',
+      ".safe_from_name": 'D'
     },
     admin_index: {
-      ".diff_of_body_redactions": "A",
-      from_name: "B",
-      prominence_reason: "D",
+      ".diff_of_body_redactions": 'A',
+      from_name: 'B',
+      prominence_reason: 'D',
     },
     root: :info_request
   )
@@ -126,7 +126,7 @@ class OutgoingMessage < ApplicationRecord
   end
 
   def self.default_salutation(public_body)
-    _("Dear {{public_body_name}},", public_body_name: public_body.name)
+    _('Dear {{public_body_name}},', public_body_name: public_body.name)
   end
 
   def self.fill_in_salutation(text, public_body)
@@ -147,7 +147,7 @@ class OutgoingMessage < ApplicationRecord
   end
 
   def get_internal_review_insert_here_note
-    _("GIVE DETAILS ABOUT YOUR COMPLAINT HERE")
+    _('GIVE DETAILS ABOUT YOUR COMPLAINT HERE')
   end
 
   def get_default_message
@@ -202,7 +202,7 @@ class OutgoingMessage < ApplicationRecord
   def subject
     if message_type == 'followup'
       if what_doing == 'internal_review'
-        _("Internal review of {{email_subject}}",
+        _('Internal review of {{email_subject}}',
           email_subject: info_request.email_subject_request(html: false))
       else
         info_request.
@@ -276,13 +276,13 @@ class OutgoingMessage < ApplicationRecord
       quoted += incoming_message_followup.get_body_for_quoting
       quoted += "\n"
     else
-      ""
+      ''
     end
   end
 
   # We hide emails from display in outgoing messages.
   def remove_privacy_sensitive_things!(text)
-    text.gsub!(MySociety::Validate.email_find_regexp, "[email address]")
+    text.gsub!(MySociety::Validate.email_find_regexp, '[email address]')
   end
 
   # Returns text for indexing / text display
@@ -406,12 +406,12 @@ class OutgoingMessage < ApplicationRecord
                           /\A#{template_regex(letter_template.body(default_message_replacements))}/
       if message_type == 'followup'
         if what_doing == 'internal_review'
-          errors.add(:body, _("Please give details explaining why you want a review"))
+          errors.add(:body, _('Please give details explaining why you want a review'))
         else
-          errors.add(:body, _("Please enter your follow up message"))
+          errors.add(:body, _('Please enter your follow up message'))
         end
       elsif
-        errors.add(:body, _("Please enter your letter requesting information"))
+        errors.add(:body, _('Please enter your letter requesting information'))
       else
         raise "Message id #{id} has type '#{message_type}' which validate can't handle"
       end
@@ -422,14 +422,14 @@ class OutgoingMessage < ApplicationRecord
     text = template_text.gsub("\r", "\n") # in case we have '\r\n' or even '\r's all the way down
     # feels like this should need a gsub(/\//, '\/') but doesn't seem to
     Regexp.escape(text.squeeze("\n")).
-      gsub("\\n", '\s*').
+      gsub('\\n', '\s*').
       gsub('\ \s*', '\s*').
       gsub('\s*\ ', '\s*')
   end
 
   def body_has_signature
     if raw_body =~ /#{template_regex(letter_template.signoff(default_message_replacements))}\s*\Z/m
-      errors.add(:body, _("Please sign at the bottom with your name, or alter the \"{{signoff}}\" signature", signoff: letter_template.signoff(default_message_replacements)))
+      errors.add(:body, _('Please sign at the bottom with your name, or alter the "{{signoff}}" signature', signoff: letter_template.signoff(default_message_replacements)))
     end
   end
 

@@ -1,8 +1,8 @@
 require 'spec_helper'
 
 RSpec.describe RequestGameController do
-  describe "GET play" do
-    it "shows the game homepage" do
+  describe 'GET play' do
+    it 'shows the game homepage' do
       get :play
       expect(response).to render_template('play')
     end
@@ -43,7 +43,7 @@ RSpec.describe RequestGameController do
 
       render_views
 
-      let(:test_url) { help_credits_path(anchor: "helpus") }
+      let(:test_url) { help_credits_path(anchor: 'helpus') }
 
       it 'shows the game homepage' do
         get :play
@@ -53,7 +53,7 @@ RSpec.describe RequestGameController do
       it 'assigns the game_over template to the flash message' do
         get :play
         expect(flash.now[:notice][:partial]).
-          to eq("request_game/game_over")
+          to eq('request_game/game_over')
         expect(flash.now[:notice][:locals]).to include({
           helpus_url: test_url,
           site_name: site_name

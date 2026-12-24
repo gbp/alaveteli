@@ -1,9 +1,9 @@
-require "mail"
+require 'mail'
 
-require "active_storage"
-require "active_storage/analyzer"
+require 'active_storage'
+require 'active_storage/analyzer'
 
-require "mail_handler"
+require 'mail_handler'
 
 module ExcelAnalyzer
   ##
@@ -12,7 +12,7 @@ module ExcelAnalyzer
   # with content types associated with spreadsheet formats and invokes a
   # callback if necessary.
   class EmlAnalyzer < ActiveStorage::Analyzer
-    CONTENT_TYPE = "message/rfc822"
+    CONTENT_TYPE = 'message/rfc822'
 
     def self.accept?(blob)
       blob.content_type == CONTENT_TYPE

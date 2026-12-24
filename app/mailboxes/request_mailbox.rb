@@ -44,7 +44,7 @@ class RequestMailbox < ApplicationMailbox
   end
 
   def send_to_holding_pen
-    reason = _("Could not identify the request from the email address")
+    reason = _('Could not identify the request from the email address')
     InfoRequest.holding_pen_request.receive(
       mail, **args(rejected_reason: reason)
     )

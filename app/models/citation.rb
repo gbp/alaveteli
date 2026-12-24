@@ -80,7 +80,7 @@ class Citation < ApplicationRecord
   end
 
   searchable index: {
-    "source_url": "A"
+    "source_url": 'A'
   }
 
   def self.search(query)

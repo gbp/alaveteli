@@ -50,7 +50,7 @@ class AdminPublicBodyChangeRequestsController < AdminController
     if @full_edit
 
       @change_request.update!(change_request_params)
-      flash[:notice] = "Change request successfully updated."
+      flash[:notice] = 'Change request successfully updated.'
 
       render action: 'edit'
     else

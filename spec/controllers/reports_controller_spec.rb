@@ -5,11 +5,11 @@ RSpec.describe ReportsController do
     let(:info_request) { FactoryBot.create(:info_request) }
     let(:user) { FactoryBot.create(:user) }
 
-    context "when reporting a request when not logged in" do
-      it "should only allow logged-in users to report requests" do
+    context 'when reporting a request when not logged in' do
+      it 'should only allow logged-in users to report requests' do
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: "my reason"
+          reason: 'my reason'
         }
         expect(flash[:notice]).to match(/You need to be logged in/)
         expect(response).
@@ -17,33 +17,33 @@ RSpec.describe ReportsController do
       end
     end
 
-    context "when reporting a request (logged in)" do
+    context 'when reporting a request (logged in)' do
       before do
         sign_in user
       end
 
-      it "finds the expected request" do
+      it 'finds the expected request' do
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         expect(assigns(:info_request)).to eq(info_request)
       end
 
-      it "sets reportable to the request" do
+      it 'sets reportable to the request' do
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         expect(assigns(:reportable)).to eq(info_request)
       end
 
-      it "sets report_reasons to the request report reasons" do
+      it 'sets report_reasons to the request report reasons' do
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         expect(assigns(:report_reasons)).to eq(info_request.report_reasons)
@@ -70,14 +70,14 @@ RSpec.describe ReportsController do
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: '',
-          reason: "my reason"
+          reason: 'my reason'
         }
         expect(assigns[:comment]).to be_nil
       end
 
-      it "should 404 for non-existent requests" do
+      it 'should 404 for non-existent requests' do
         expect {
-          post :create, params: { request_url_title: "hjksfdhjk_louytu_qqxxx" }
+          post :create, params: { request_url_title: 'hjksfdhjk_louytu_qqxxx' }
         }.to raise_error(ActiveRecord::RecordNotFound)
       end
 
@@ -88,54 +88,54 @@ RSpec.describe ReportsController do
         }.to raise_error(ActiveRecord::RecordNotFound)
       end
 
-      it "should mark a request as having been reported" do
+      it 'should mark a request as having been reported' do
         expect(info_request.attention_requested).to eq(false)
 
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: "my reason"
+          reason: 'my reason'
         }
         expect(response).
           to redirect_to show_request_path(info_request.url_title)
 
         info_request.reload
         expect(info_request.attention_requested).to eq(true)
-        expect(info_request.described_state).to eq("attention_requested")
+        expect(info_request.described_state).to eq('attention_requested')
       end
 
-      it "sets the flash message when the request gets successfully reported" do
-        expected = "This request has been reported for administrator attention"
+      it 'sets the flash message when the request gets successfully reported' do
+        expected = 'This request has been reported for administrator attention'
 
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: "my reason",
+          reason: 'my reason',
           message: "It's just not"
         }
 
         expect(flash[:notice]).to eq(expected)
       end
 
-      it "should not allow a request to be reported twice" do
+      it 'should not allow a request to be reported twice' do
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: "my reason"
+          reason: 'my reason'
         }
         expect(response).
           to redirect_to show_request_url(info_request.url_title)
 
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: "my reason"
+          reason: 'my reason'
         }
         expect(response).
           to redirect_to show_request_url(info_request.url_title)
         expect(flash[:notice]).to match(/has already been reported/)
       end
 
-      it "should send an email from the reporter to admins" do
+      it 'should send an email from the reporter to admins' do
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: "my reason",
+          reason: 'my reason',
           message: "It's just not"
         }
         deliveries = ActionMailer::Base.deliveries
@@ -148,17 +148,17 @@ RSpec.describe ReportsController do
           .to include("Reason: my reason\n\nIt's just not")
       end
 
-      it "should force the user to pick a reason" do
+      it 'should force the user to pick a reason' do
         post :create, params: {
           request_url_title: info_request.url_title,
-          reason: ""
+          reason: ''
         }
-        expect(response).to render_template("new")
-        expect(flash[:error]).to eq("Please choose a reason")
+        expect(response).to render_template('new')
+        expect(flash[:error]).to eq('Please choose a reason')
       end
     end
 
-    context "when reporting a comment (logged in)" do
+    context 'when reporting a comment (logged in)' do
       before do
         sign_in user
       end
@@ -168,85 +168,85 @@ RSpec.describe ReportsController do
                                     attention_requested: false)
       end
 
-      it "finds the expected request" do
+      it 'finds the expected request' do
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         expect(assigns(:info_request)).to eq(info_request)
       end
 
-      it "finds the expected comment" do
+      it 'finds the expected comment' do
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         expect(assigns(:comment)).to eq(comment)
       end
 
-      it "sets reportable to the comment" do
+      it 'sets reportable to the comment' do
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         expect(assigns(:reportable)).to eq(comment)
       end
 
-      it "sets report_reasons to the comment report reasons" do
+      it 'sets report_reasons to the comment report reasons' do
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         expect(assigns(:report_reasons)).to eq(comment.report_reasons)
       end
 
-      it "returns a 404 if the comment does not belong to the request" do
+      it 'returns a 404 if the comment does not belong to the request' do
         new_comment = FactoryBot.create(:comment)
         expect {
           post :create, params: {
             request_url_title: info_request.url_title,
             comment_id: new_comment.id,
-            reason: "my reason"
+            reason: 'my reason'
           }
         }.to raise_error(ActiveRecord::RecordNotFound)
       end
 
-      it "marks the comment as having been reported" do
+      it 'marks the comment as having been reported' do
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         comment.reload
         expect(comment.attention_requested).to eq(true)
       end
 
-      it "does not mark the parent request as having been reported" do
+      it 'does not mark the parent request as having been reported' do
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         info_request.reload
         expect(info_request.attention_requested).to eq(false)
-        expect(info_request.described_state).to_not eq("attention_requested")
+        expect(info_request.described_state).to_not eq('attention_requested')
       end
 
-      it "sends an email alerting admins to the report" do
+      it 'sends an email alerting admins to the report' do
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason",
+          reason: 'my reason',
           message: "It's just not"
         }
         deliveries = ActionMailer::Base.deliveries
@@ -262,30 +262,30 @@ RSpec.describe ReportsController do
           .to include("Reason: my reason\n\nIt's just not")
 
         expect(mail.body)
-          .to include("The user wishes to draw attention to the comment: " \
+          .to include('The user wishes to draw attention to the comment: ' \
                       "#{comment_url(comment)} "\
                       "\nadmin: #{edit_admin_comment_url(comment)}")
       end
 
-      it "informs the user the comment has been reported" do
-        expected = "This annotation has been reported for " \
-                   "administrator attention"
+      it 'informs the user the comment has been reported' do
+        expected = 'This annotation has been reported for ' \
+                   'administrator attention'
 
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason",
+          reason: 'my reason',
           message: "It's just not"
         }
 
         expect(flash[:notice]).to eq(expected)
       end
 
-      it "redirects to the parent info_request page" do
+      it 'redirects to the parent info_request page' do
         post :create, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason",
+          reason: 'my reason',
           message: "It's just not"
         }
 
@@ -295,53 +295,53 @@ RSpec.describe ReportsController do
     end
   end
 
-  describe "GET #new" do
+  describe 'GET #new' do
     let(:info_request) { FactoryBot.create(:info_request) }
     let(:user) { FactoryBot.create(:user) }
 
-    context "not logged in" do
-      it "should require the user to be logged in" do
+    context 'not logged in' do
+      it 'should require the user to be logged in' do
         get :new, params: { request_url_title: info_request.url_title }
         expect(response).
           to redirect_to(signin_path(token: PostRedirect.last.token))
       end
     end
 
-    context "when reporting a request (logged in)" do
+    context 'when reporting a request (logged in)' do
       before :each do
         sign_in user
       end
 
-      it "finds the expected request" do
+      it 'finds the expected request' do
         get :new, params: { request_url_title: info_request.url_title }
         expect(assigns(:info_request)).to eq(info_request)
       end
 
-      it "sets reportable to the request" do
+      it 'sets reportable to the request' do
         get :new, params: { request_url_title: info_request.url_title }
         expect(assigns(:reportable)).to eq(info_request)
       end
 
-      it "sets report_reasons to the request report reasons" do
+      it 'sets report_reasons to the request report reasons' do
         get :new, params: { request_url_title: info_request.url_title }
         expect(assigns(:report_reasons)).to eq(info_request.report_reasons)
       end
 
-      it "sets the page title" do
+      it 'sets the page title' do
         get :new, params: { request_url_title: info_request.url_title }
 
         expect(assigns(:title)).
           to eq("Report request: #{ info_request.title }")
       end
 
-      it "should show the form" do
+      it 'should show the form' do
         get :new, params: { request_url_title: info_request.url_title }
-        expect(response).to render_template("new")
+        expect(response).to render_template('new')
       end
 
-      it "should 404 for non-existent requests" do
+      it 'should 404 for non-existent requests' do
         expect {
-          get :new, params: { request_url_title: "hjksfdhjk_louytu_qqxxx" }
+          get :new, params: { request_url_title: 'hjksfdhjk_louytu_qqxxx' }
         }.to raise_error(ActiveRecord::RecordNotFound)
       end
 
@@ -353,7 +353,7 @@ RSpec.describe ReportsController do
       end
     end
 
-    context "when reporting a comment (logged in)" do
+    context 'when reporting a comment (logged in)' do
       render_views
 
       before :each do
@@ -365,7 +365,7 @@ RSpec.describe ReportsController do
                                     attention_requested: false)
       end
 
-      it "finds the expected request" do
+      it 'finds the expected request' do
         get :new, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id
@@ -373,17 +373,17 @@ RSpec.describe ReportsController do
         expect(assigns(:info_request)).to eq(info_request)
       end
 
-      it "finds the expected comment" do
+      it 'finds the expected comment' do
         get :new, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id,
-          reason: "my reason"
+          reason: 'my reason'
         }
 
         expect(assigns(:comment)).to eq(comment)
       end
 
-      it "sets reportable to the comment" do
+      it 'sets reportable to the comment' do
         get :new, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id
@@ -392,7 +392,7 @@ RSpec.describe ReportsController do
         expect(assigns(:reportable)).to eq(comment)
       end
 
-      it "sets report_reasons to the comment report reasons" do
+      it 'sets report_reasons to the comment report reasons' do
         get :new, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id
@@ -401,7 +401,7 @@ RSpec.describe ReportsController do
         expect(assigns(:report_reasons)).to eq(comment.report_reasons)
       end
 
-      it "sets the page title" do
+      it 'sets the page title' do
         get :new, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id
@@ -411,7 +411,7 @@ RSpec.describe ReportsController do
           to eq("Report annotation on request: #{ info_request.title }")
       end
 
-      it "returns a 404 if the comment does not belong to the request" do
+      it 'returns a 404 if the comment does not belong to the request' do
         new_comment = FactoryBot.create(:comment)
         expect {
           get :new, params: {
@@ -421,15 +421,15 @@ RSpec.describe ReportsController do
         }.to raise_error(ActiveRecord::RecordNotFound)
       end
 
-      it "should show the form" do
+      it 'should show the form' do
         get :new, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id
         }
-        expect(response).to render_template("new")
+        expect(response).to render_template('new')
       end
 
-      it "copies the comment id into a hidden form field" do
+      it 'copies the comment id into a hidden form field' do
         get :new, params: {
           request_url_title: info_request.url_title,
           comment_id: comment.id
@@ -439,10 +439,10 @@ RSpec.describe ReportsController do
                            visible: false)
       end
 
-      it "should 404 for non-existent requests" do
+      it 'should 404 for non-existent requests' do
         expect {
           get :new, params: {
-            request_url_title: "hjksfdhjk_louytu_qqxxx",
+            request_url_title: 'hjksfdhjk_louytu_qqxxx',
             comment_id: comment.id
           }
         }.to raise_error(ActiveRecord::RecordNotFound)

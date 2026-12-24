@@ -1,4 +1,4 @@
-require "rubyXL"
+require 'rubyXL'
 
 module ExcelAnalyzer
   ##
@@ -31,7 +31,7 @@ module ExcelAnalyzer
     private
 
     def data_model
-      file.glob("xl/model/*").count
+      file.glob('xl/model/*').count
     end
 
     def external_links

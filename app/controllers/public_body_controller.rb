@@ -29,7 +29,7 @@ class PublicBodyController < ApplicationController
 
     AlaveteliLocalization.with_locale(@locale) do
       @public_body = PublicBody.find_by_url_name_with_historic(params[:url_name])
-      raise ActiveRecord::RecordNotFound, "None found" if @public_body.nil?
+      raise ActiveRecord::RecordNotFound, 'None found' if @public_body.nil?
 
       if @public_body.url_name.nil?
         redirect_back(fallback_location: root_path)
@@ -60,13 +60,13 @@ class PublicBodyController < ApplicationController
 
       # Use search query for this so can collapse and paginate easily
       # TODO: really should just use SQL query here rather than Xapian.
-      sortby = "described"
+      sortby = 'described'
       begin
         @request_results = perform_request_search(query, sortby)
         if @page > 1
           @page_desc = " (page #{ @page })"
         else
-          @page_desc = ""
+          @page_desc = ''
         end
       rescue
         @request_results = nil
@@ -87,7 +87,7 @@ class PublicBodyController < ApplicationController
       respond_to do |format|
         format.html do
           @has_json = true
-          render template: "public_body/show"
+          render template: 'public_body/show'
         end
         format.json { render json: @public_body.json_for_api }
       end
@@ -177,6 +177,6 @@ class PublicBodyController < ApplicationController
 
     flash[:search_params] = params.slice(:query, :bodies, :page)
     @request_results = typeahead_search(query, model: PublicBody)
-    render partial: "public_body/search_ahead"
+    render partial: 'public_body/search_ahead'
   end
 end

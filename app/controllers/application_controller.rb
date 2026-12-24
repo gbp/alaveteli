@@ -31,7 +31,7 @@ class ApplicationController < ActionController::Base
   rescue_from Exception, with: :render_exception
 
   # Standard headers, footers and navigation for whole site
-  layout "default"
+  layout 'default'
 
   include FastGettext::Translation # make functions like _, n_, N_ etc available)
   include PostRedirects
@@ -175,7 +175,7 @@ class ApplicationController < ActionController::Base
     else
       message = "\n#{@exception_class} (#{@exception_message}):\n"
       backtrace = Rails.backtrace_cleaner.clean(exception.backtrace, :silent)
-      message << "  " << backtrace.join("\n  ")
+      message << '  ' << backtrace.join("\n  ")
       Rails.logger.fatal("#{message}\n\n")
       if send_exception_notifications?
         ExceptionNotifier.notify_exception(exception, env: request.env)
@@ -183,7 +183,7 @@ class ApplicationController < ActionController::Base
       @status = 500
     end
     respond_to do |format|
-      format.html { render template: "general/exception_caught", status: @status }
+      format.html { render template: 'general/exception_caught', status: @status }
       format.any { head @status }
     end
   end
@@ -211,7 +211,7 @@ class ApplicationController < ActionController::Base
   # Intended to be used as a before_action, see RequestController for example
   # usage.
   def set_in_pro_area
-    @in_pro_area = params[:pro] == "1" && current_user.present? && current_user.is_pro?
+    @in_pro_area = params[:pro] == '1' && current_user.present? && current_user.is_pro?
   end
 
   private
@@ -267,7 +267,7 @@ class ApplicationController < ActionController::Base
     elsif sortby == 'relevant'
       [nil, nil]
     else
-      raise "Unknown sort order " + @sortby
+      raise 'Unknown sort order ' + @sortby
     end
   end
 
@@ -312,7 +312,7 @@ class ApplicationController < ActionController::Base
   end
 
   def get_search_page_from_params
-    page = (params[:page] || "1").to_i
+    page = (params[:page] || '1').to_i
     page = 1 if page < 1
     page
   end

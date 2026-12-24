@@ -12,7 +12,7 @@ class Users::ProfilePhotosController < ApplicationController
   def set_profile_photo
     # check they are logged in (the upload photo option is anyway only available when logged in)
     unless authenticated?
-      msg = _("You need to be logged in to change your profile photo.")
+      msg = _('You need to be logged in to change your profile photo.')
       redirect_to frontpage_url, error: msg
       return
     end
@@ -45,7 +45,7 @@ class Users::ProfilePhotosController < ApplicationController
         @profile_photo = ProfilePhoto.new(data: @draft_profile_photo.data, draft: false)
         @user.set_profile_photo(@profile_photo)
         @draft_profile_photo.destroy
-        flash[:notice] = _("Thank you for updating your profile photo")
+        flash[:notice] = _('Thank you for updating your profile photo')
         redirect_to user_url(@user)
         return
       end
@@ -65,11 +65,11 @@ class Users::ProfilePhotosController < ApplicationController
 
       if @user.get_about_me_for_html_display.empty?
         flash[:notice] = {
-          partial: "users/profile_photos/update_profile_photo"
+          partial: 'users/profile_photos/update_profile_photo'
         }
         redirect_to edit_profile_about_me_url
       else
-        flash[:notice] = _("Thank you for updating your profile photo")
+        flash[:notice] = _('Thank you for updating your profile photo')
         redirect_to user_url(@user)
       end
     else
@@ -80,7 +80,7 @@ class Users::ProfilePhotosController < ApplicationController
   def clear_profile_photo
     # check they are logged in (the upload photo option is anyway only available when logged in)
     unless authenticated?
-      msg = _("You need to be logged in to clear your profile photo.")
+      msg = _('You need to be logged in to clear your profile photo.')
       redirect_to frontpage_url, error: msg
       return
     end
@@ -106,7 +106,7 @@ class Users::ProfilePhotosController < ApplicationController
   def get_profile_photo
     long_cache
     unless @display_user.profile_photo
-      raise ActiveRecord::RecordNotFound, "user has no profile photo, url_name=" + params[:url_name]
+      raise ActiveRecord::RecordNotFound, 'user has no profile photo, url_name=' + params[:url_name]
     end
 
     render body: @display_user.profile_photo.data,

@@ -42,7 +42,7 @@ module AlaveteliTextMasker
     # Replace censor items
     censor_rules = options[:censor_rules] || []
     text = censor_rules.reduce(text) { |t, rule| rule.apply_to_binary(t) }
-    raise "internal error in apply_binary_masks" if text.bytesize != orig_size
+    raise 'internal error in apply_binary_masks' if text.bytesize != orig_size
 
     text
   end
@@ -98,10 +98,10 @@ puts 'WARNING: Redactions might not be perfect and if you use this script ' \
   'what you would expect.'
 
 if options[:tmp]
-  puts "Outputting redactions to tmp files. Please check these redactions " \
+  puts 'Outputting redactions to tmp files. Please check these redactions ' \
     "are working correctly and the emails/attachments haven't been broken."
   puts "When you are happy to proceed run with '-r' option to replace raw " \
-    "emails on disk."
+    'emails on disk.'
 end
 
 puts
@@ -131,7 +131,7 @@ scope.each do |incoming_message|
   print " cached at #{@raw_email.filepath}"
 
   if @raw_email.data == mail.to_s
-    puts " no changes required"
+    puts ' no changes required'
     next
   end
 
@@ -143,7 +143,7 @@ scope.each do |incoming_message|
     FileUtils.copy(@raw_email.filepath, "#{@raw_email.filepath}.bak")
     @raw_email.data = mail.to_s
     @incoming_message.parse_raw_email!
-    puts " has been updated"
+    puts ' has been updated'
     puts "Backup created at #{@raw_email.filepath}.bak"
   end
 end

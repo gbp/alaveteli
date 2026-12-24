@@ -19,7 +19,7 @@ module AlaveteliPro
       set_auto_generated_headers
 
       subject = _(
-        "{{pro_site_name}} webhook daily digest",
+        '{{pro_site_name}} webhook daily digest',
         pro_site_name: pro_site_name.html_safe
       )
       mail_pro_team(subject)

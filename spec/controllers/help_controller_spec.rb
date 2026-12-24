@@ -83,7 +83,7 @@ RSpec.describe HelpController do
     context 'when a last_request_id cookie is set' do
       let(:info_request) { FactoryBot.create(:info_request) }
 
-      context "when the user can access the specified request" do
+      context 'when the user can access the specified request' do
         it 'assigns @last_request' do
           cookies[:last_request_id] = info_request.id
           get :contact
@@ -100,7 +100,7 @@ RSpec.describe HelpController do
         end
       end
 
-      context "when the request cannot be found" do
+      context 'when the request cannot be found' do
         it 'sets @last_request to nil' do
           cookies[:last_request_id] = InfoRequest.maximum(:id)+1
           get :contact
@@ -118,7 +118,7 @@ RSpec.describe HelpController do
         expect(assigns[:last_body]).to eq body
       end
 
-      context "when the body cannot be found" do
+      context 'when the body cannot be found' do
         it 'sets @last_body to nil' do
           cookies[:last_body_id] = PublicBody.maximum(:id)+1
           get :contact

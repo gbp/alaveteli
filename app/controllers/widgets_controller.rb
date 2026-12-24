@@ -37,7 +37,7 @@ class WidgetsController < ApplicationController
 
   def check_widget_config
     unless AlaveteliConfiguration.enable_widgets
-      raise ActiveRecord::RecordNotFound, "Page not enabled"
+      raise ActiveRecord::RecordNotFound, 'Page not enabled'
     end
   end
 

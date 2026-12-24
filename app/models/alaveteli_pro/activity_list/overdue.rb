@@ -6,7 +6,7 @@ module AlaveteliPro
       end
 
       def call_to_action
-        _("Send a follow up")
+        _('Send a follow up')
       end
 
       def call_to_action_url

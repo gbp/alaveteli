@@ -17,14 +17,14 @@ RSpec.describe NotifyCacheJob, type: :job do
       and_return(['varnish'])
 
     stub_request(:purge, /^http:\/\/test\.host(\/(en|es|fr|en_GB))?\/(|body|((feed\/)?body|request|(feed\/)?user)\/[a-z0-9_]+(\/feed|\/details)?|user\/[a-z0-9_]+\/wall)$/).
-      to_return(status: 200, body: "", headers: {})
+      to_return(status: 200, body: '', headers: {})
     stub_request(:ban, 'http://test.host/').
       with(headers:
         {
           'X-Invalidate-Pattern' =>
             /^\^(\/(en|es|fr|en_GB))?\/(list|feed\/list\/|body\/list)$/
         }).
-      to_return(status: 200, body: "", headers: {})
+      to_return(status: 200, body: '', headers: {})
   end
 
   context 'when called with a request' do

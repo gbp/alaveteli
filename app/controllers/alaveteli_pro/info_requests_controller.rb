@@ -38,7 +38,7 @@ class AlaveteliPro::InfoRequestsController < AlaveteliPro::BaseController
 
   def preview
     if all_models_valid?
-      render "preview"
+      render 'preview'
     else
       show_errors
     end
@@ -70,7 +70,7 @@ class AlaveteliPro::InfoRequestsController < AlaveteliPro::BaseController
     # There'll be a duplicate error if the outgoing_message is invalid, so
     # delete it
     @info_request.errors.delete(:outgoing_messages)
-    render "new"
+    render 'new'
   end
 
   def all_models_valid?

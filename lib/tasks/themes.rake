@@ -6,7 +6,7 @@ namespace :themes do
   Git = MySociety::Git
 
   def all_themes_dir
-    File.join(Rails.root,"lib","themes")
+    File.join(Rails.root,'lib','themes')
   end
 
   def theme_dir(theme_name)
@@ -14,7 +14,7 @@ namespace :themes do
   end
 
   def old_all_themes_dir(theme_name)
-    File.join(Rails.root, "vendor", "plugins", theme_name)
+    File.join(Rails.root, 'vendor', 'plugins', theme_name)
   end
 
   def possible_theme_dirs(theme_name)
@@ -84,12 +84,12 @@ namespace :themes do
         puts "Failed to find #{committish}; skipping..."
       end
     end
-    puts "Falling to using HEAD instead" if all_failed && verbose
+    puts 'Falling to using HEAD instead' if all_failed && verbose
   end
 
   def install_theme(theme_url, verbose, deprecated=false)
     FileUtils.mkdir_p all_themes_dir
-    deprecation_string = deprecated ? " using deprecated THEME_URL" : ""
+    deprecation_string = deprecated ? ' using deprecated THEME_URL' : ''
     theme_name = theme_url_to_theme_name theme_url
     puts "Installing theme #{theme_name}#{deprecation_string} from #{theme_url}"
     # Make sure any uninstall hooks have been run:
@@ -104,7 +104,7 @@ namespace :themes do
     end
     # If there isn't a directory there already, clone it into place:
     unless File.directory? theme_directory
-      unless system "git", "clone", theme_url, theme_directory
+      unless system 'git', 'clone', theme_url, theme_directory
         raise "Cloning from #{theme_url} to #{theme_directory} failed"
       end
     end
@@ -124,7 +124,7 @@ namespace :themes do
     run_hook(theme_name, 'install', verbose)
     run_hook(theme_name, 'post_install', verbose)
     puts "#{theme_name} successfully installed in: #{theme_directory}"
-    puts ""
+    puts ''
   end
 
   def theme_urls
@@ -190,7 +190,7 @@ namespace :themes do
     end
   end
 
-  desc "Check that all help sections referred to in the application are present in theme"
+  desc 'Check that all help sections referred to in the application are present in theme'
   task check_help_sections: :environment do
 
     intro_message = <<-EOF
@@ -245,16 +245,16 @@ EOF
 
     theme_names.each do |theme_name|
       AlaveteliLocalization.available_locales.each do |locale|
-        puts ""
+        puts ''
         puts "theme: #{theme_name} locale: #{locale}"
-        puts ""
+        puts ''
         missing = false
         help_templates_info.each do |help_template_info|
           if missing_help_info?(help_template_info, locale, theme_name)
             missing = true
           end
         end
-        puts "No missing templates or sections" unless missing
+        puts 'No missing templates or sections' unless missing
       end
     end
 

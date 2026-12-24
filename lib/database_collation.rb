@@ -59,7 +59,7 @@ class DatabaseCollation
     WHERE datname = '#{ connection.current_database }';
     EOF
 
-    @database_encoding ||= connection.execute(sql).first["encoding"]
+    @database_encoding ||= connection.execute(sql).first['encoding']
   end
 
   def adapter_name

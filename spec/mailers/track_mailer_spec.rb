@@ -19,14 +19,14 @@ RSpec.describe TrackMailer do
     end
 
     before do
-      mail_mock = double("mail")
+      mail_mock = double('mail')
       allow(mail_mock).to receive(:deliver_now)
       allow(TrackMailer).to receive(:event_digest).and_return(mail_mock)
       allow(Time).to receive(:now).and_return(Time.utc(2007, 11, 12, 23, 59))
     end
 
     it 'asks for all the users whose last daily track email was sent more than a day ago' do
-      expected_conditions = [ "last_daily_track_email < ?", Time.utc(2007, 11, 11, 23, 59)]
+      expected_conditions = [ 'last_daily_track_email < ?', Time.utc(2007, 11, 11, 23, 59)]
       expect(User).
         to receive(:where).with(expected_conditions).and_call_original
       subject
@@ -201,7 +201,7 @@ RSpec.describe TrackMailer do
       allow(AlaveteliConfiguration).to receive(:site_name).
         and_return("L'information")
       @post_redirect = mock_model(PostRedirect, save!: true,
-                                  email_token: "token")
+                                  email_token: 'token')
       allow(PostRedirect).to receive(:new).and_return(@post_redirect)
       ActionMailer::Base.deliveries = []
       @user = mock_model(User,
@@ -216,9 +216,9 @@ RSpec.describe TrackMailer do
       deliveries = ActionMailer::Base.deliveries
       if deliveries.size > 1 # debugging if there is an error
         deliveries.each do |d|
-          $stderr.puts "------------------------------"
+          $stderr.puts '------------------------------'
           $stderr.puts d.body
-          $stderr.puts "------------------------------"
+          $stderr.puts '------------------------------'
         end
       end
       expect(deliveries.size).to eq(1)
@@ -230,21 +230,21 @@ RSpec.describe TrackMailer do
       deliveries.clear
     end
 
-    it "does not include HTMLEntities in the subject line" do
+    it 'does not include HTMLEntities in the subject line' do
       deliveries = ActionMailer::Base.deliveries
       expect(deliveries.size).to eq(1)
       mail = deliveries[0]
       expect(mail.subject).to eq "Tu alerta en L'information"
     end
 
-    it "translates the subject for a user with non-default locale" do
+    it 'translates the subject for a user with non-default locale' do
       # Yes, this is indeed just the same test as above. We simply give the
       # user a non-default locale in the "before". Use let bindings instead?
       expect(ActionMailer::Base.deliveries[0].subject).
         to eq "Tu alerta en L'information"
     end
 
-    it "does not alert about embargoed requests" do
+    it 'does not alert about embargoed requests' do
       info_request = FactoryBot.create(:embargoed_request)
       user = FactoryBot.create(
         :user,
@@ -267,19 +267,19 @@ RSpec.describe TrackMailer do
       mail = deliveries[0]
     end
 
-    context "force ssl is off" do
+    context 'force ssl is off' do
       # Force SSL is off in the tests. Since the code that selectively switches the protocols
       # is in the initialiser for Rails it's hard to test. Hmmm...
       # We could AlaveteliConfiguration.stub(:force_ssl).and_return(true) but the config/environment.rb
       # wouldn't get reloaded
 
-      it "should have http links in the email" do
+      it 'should have http links in the email' do
         deliveries = ActionMailer::Base.deliveries
         expect(deliveries.size).to eq(1)
         mail = deliveries[0]
 
-        expect(mail.body).to include("http://")
-        expect(mail.body).not_to include("https://")
+        expect(mail.body).to include('http://')
+        expect(mail.body).not_to include('https://')
       end
     end
   end

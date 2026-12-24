@@ -227,7 +227,7 @@ RSpec.describe OutgoingMessage do
   describe '#erase' do
     let(:admin) { FactoryBot.create(:admin_user, name: 'Alice') }
 
-    ["initial_request", "followup"].each do |msg_type|
+    ['initial_request', 'followup'].each do |msg_type|
       it "should keep the #{msg_type} message with nullified fields" do
         attrs = { body: 'abc', from_name: 'Bob Smith' }
         outgoing_message = FactoryBot.create(:initial_request, attrs)
@@ -445,7 +445,7 @@ RSpec.describe OutgoingMessage do
       expect(message.body).to eq(expected)
     end
 
-    it "applies the given censor rules to the text" do
+    it 'applies the given censor rules to the text' do
       attrs = { status: 'ready',
                 message_type: 'initial_request',
                 body: 'This sensitive text contains secret info!',
@@ -463,7 +463,7 @@ RSpec.describe OutgoingMessage do
       expect(message.body(censor_rules: censor_rules)).to eq(expected)
     end
 
-    context "validation" do
+    context 'validation' do
       let(:public_body) do
         FactoryBot.create(:public_body, name: 'a test public body')
       end
@@ -475,7 +475,7 @@ RSpec.describe OutgoingMessage do
                           title: 'A test title')
       end
 
-      it "adds an error message if the text has not been changed" do
+      it 'adds an error message if the text has not been changed' do
         outgoing_message =
           OutgoingMessage.new(status: 'ready',
                               message_type: 'initial_request',
@@ -484,10 +484,10 @@ RSpec.describe OutgoingMessage do
 
         outgoing_message.valid?
         expect(outgoing_message.errors.messages[:body]).
-          to include("Please enter your letter requesting information")
+          to include('Please enter your letter requesting information')
       end
 
-      it "adds an error message if the signature block is incomplete" do
+      it 'adds an error message if the signature block is incomplete' do
         outgoing_message =
           OutgoingMessage.new(status: 'ready',
                               message_type: 'initial_request',
@@ -496,8 +496,8 @@ RSpec.describe OutgoingMessage do
 
         outgoing_message.valid?
         expect(outgoing_message.errors.messages[:body]).
-          to include("Please sign at the bottom with your name, or alter the " \
-                     "\"Yours faithfully,\" signature")
+          to include('Please sign at the bottom with your name, or alter the ' \
+                     '"Yours faithfully," signature')
       end
 
       it "does not add the 'enter your letter' error if the text has been changed" do
@@ -511,10 +511,10 @@ RSpec.describe OutgoingMessage do
 
         outgoing_message.valid?
         expect(outgoing_message.errors.messages[:body]).
-          not_to include("Please enter your letter requesting information")
+          not_to include('Please enter your letter requesting information')
       end
 
-      it "can cope with HTML entities in the message body" do
+      it 'can cope with HTML entities in the message body' do
         test_body = FactoryBot.create(:public_body,
                                       name: "D's Test Authority")
 
@@ -531,10 +531,10 @@ RSpec.describe OutgoingMessage do
 
         outgoing_message.valid?
         expect(outgoing_message.errors.messages[:body]).
-          not_to include("Please enter your letter requesting information")
+          not_to include('Please enter your letter requesting information')
       end
 
-      context "when default_letter text has been set" do
+      context 'when default_letter text has been set' do
         before(:each) do
           allow_any_instance_of(OutgoingMessage).to receive(:default_letter).
             and_return("\n\nIn accordance with Regulation 1049/2001\n\n")
@@ -547,34 +547,34 @@ RSpec.describe OutgoingMessage do
                               info_request: info_request)
         end
 
-        it "adds the default_letter text to the message body" do
+        it 'adds the default_letter text to the message body' do
           expect(outgoing_message.body).
-            to include("In accordance with Regulation 1049/2001")
+            to include('In accordance with Regulation 1049/2001')
         end
 
-        it "adds an error message if the text has not been changed" do
+        it 'adds an error message if the text has not been changed' do
           outgoing_message.valid?
           expect(outgoing_message.errors.messages[:body]).
-            to include("Please enter your letter requesting information")
+            to include('Please enter your letter requesting information')
         end
 
-        it "is not fooled by changes to the line spacing" do
+        it 'is not fooled by changes to the line spacing' do
           outgoing_message.body = "Dear a test public body,\n\n  In accordance with Regulation 1049/2001\n\n\n\n\n\nYours faithfully,"
 
           outgoing_message.valid?
           expect(outgoing_message.errors.messages[:body]).
-            to include("Please enter your letter requesting information")
+            to include('Please enter your letter requesting information')
         end
 
-        it "does not break when given a mix of linebreak encodings" do
+        it 'does not break when given a mix of linebreak encodings' do
           outgoing_message.body = "Dear a test public body,\r\nIn accordance with Regulation 1049/2001\r\nYours faithfully,"
 
           outgoing_message.valid?
           expect(outgoing_message.errors.messages[:body]).
-            to include("Please enter your letter requesting information")
+            to include('Please enter your letter requesting information')
         end
 
-        context "when a censor rule changes the default text" do
+        context 'when a censor rule changes the default text' do
           before do
             opts = { text: 'Regulation 1049/2001',
                    replacement: 'the law',
@@ -585,13 +585,13 @@ RSpec.describe OutgoingMessage do
             outgoing_message.apply_masks(outgoing_message.body, 'text/plain')
           end
 
-          it "copes with a global censor rule that affects the default text" do
+          it 'copes with a global censor rule that affects the default text' do
             outgoing_message.valid?
             expect(outgoing_message.errors.messages[:body]).
-              to include("Please enter your letter requesting information")
+              to include('Please enter your letter requesting information')
           end
 
-          it "copes with a global censor rule that affects the signature text" do
+          it 'copes with a global censor rule that affects the signature text' do
             opts = { text: 'Yours faithfully,',
                    replacement: 'Cheers!',
                    last_edit_editor: 'unknown',
@@ -601,14 +601,14 @@ RSpec.describe OutgoingMessage do
 
             outgoing_message.valid?
             expect(outgoing_message.errors.messages[:body]).
-              to include("Please sign at the bottom with your name, or alter " \
-                     "the \"Yours faithfully,\" signature")
+              to include('Please sign at the bottom with your name, or alter ' \
+                     'the "Yours faithfully," signature')
           end
         end
       end
 
       context "when it's an internal review" do
-        it "adds an error message if the text has not been changed" do
+        it 'adds an error message if the text has not been changed' do
           outgoing_message =
             OutgoingMessage.new(status: 'ready',
                                 message_type: 'followup',
@@ -617,7 +617,7 @@ RSpec.describe OutgoingMessage do
 
           outgoing_message.valid?
           expect(outgoing_message.errors.messages[:body]).
-            to include("Please give details explaining why you want a review")
+            to include('Please give details explaining why you want a review')
         end
 
         it 'includes a all correspondence being available online' do
@@ -628,9 +628,9 @@ RSpec.describe OutgoingMessage do
                                 info_request: info_request)
 
           expect(outgoing_message.body).
-            to include("A full history of my FOI request and all " \
-                       "correspondence is available on the Internet at this " \
-                       "address")
+            to include('A full history of my FOI request and all ' \
+                       'correspondence is available on the Internet at this ' \
+                       'address')
         end
 
         it 'removes the all correspondence line if the message is embargoed' do
@@ -643,14 +643,14 @@ RSpec.describe OutgoingMessage do
                                 info_request: info_request)
 
           expect(outgoing_message.body).
-            not_to include("A full history of my FOI request and all " \
-                          "correspondence is available on the Internet at " \
-                          "this address")
+            not_to include('A full history of my FOI request and all ' \
+                          'correspondence is available on the Internet at ' \
+                          'this address')
         end
       end
 
       context "when it's an followup" do
-        it "adds an error message if the text has not been changed" do
+        it 'adds an error message if the text has not been changed' do
           outgoing_message =
             OutgoingMessage.new(status: 'ready',
                                 message_type: 'followup',
@@ -659,7 +659,7 @@ RSpec.describe OutgoingMessage do
 
           outgoing_message.valid?
           expect(outgoing_message.errors.messages[:body]).
-            to include("Please enter your follow up message")
+            to include('Please enter your follow up message')
         end
       end
     end
@@ -924,45 +924,45 @@ RSpec.describe OutgoingMessage do
       })
     end
 
-    it "does not display email addresses on page" do
-      expect(@outgoing_message.get_body_for_html_display).not_to include("foo@bar.com")
+    it 'does not display email addresses on page' do
+      expect(@outgoing_message.get_body_for_html_display).not_to include('foo@bar.com')
     end
 
-    it "links to help page where email address was" do
+    it 'links to help page where email address was' do
       expect(@outgoing_message.get_body_for_html_display).to include('<a href="/help/officers#mobiles">')
     end
 
-    it "does not force long lines to wrap" do
-      long_line = "long string of 125 characters, set so the old line break " \
-                  "falls here, and making sure even longer lines are not " \
-                  "affected either"
+    it 'does not force long lines to wrap' do
+      long_line = 'long string of 125 characters, set so the old line break ' \
+                  'falls here, and making sure even longer lines are not ' \
+                  'affected either'
       @outgoing_message.body = long_line
       expect(@outgoing_message.get_body_for_html_display).to eq("<p>#{long_line}</p>")
     end
 
-    it "interprets single line breaks as <br> tags" do
+    it 'interprets single line breaks as <br> tags' do
       split_line = "Hello,\nI am a test message\nWith multiple lines"
       expected = "<p>Hello,\n<br />I am a test message\n<br />With multiple lines</p>"
       @outgoing_message.body = split_line
       expect(@outgoing_message.get_body_for_html_display).to include(expected)
     end
 
-    it "interprets double line breaks as <p> tags" do
+    it 'interprets double line breaks as <p> tags' do
       split_line = "Hello,\n\nI am a test message\n\nWith multiple lines"
       expected = "<p>Hello,</p>\n\n<p>I am a test message</p>\n\n<p>With multiple lines</p>"
       @outgoing_message.body = split_line
       expect(@outgoing_message.get_body_for_html_display).to include(expected)
     end
 
-    it "removes excess linebreaks" do
+    it 'removes excess linebreaks' do
       split_line = "Line 1\n\n\n\n\n\n\n\n\n\nLine 2"
       expected = "<p>Line 1</p>\n\n<p>Line 2</p>"
       @outgoing_message.body = split_line
       expect(@outgoing_message.get_body_for_html_display).to include(expected)
     end
 
-    it "adds anchors with rel nofollow links to plain text links" do
-      @outgoing_message.body = link = "http://example.com"
+    it 'adds anchors with rel nofollow links to plain text links' do
+      @outgoing_message.body = link = 'http://example.com'
       expect(@outgoing_message.get_body_for_html_display).
         to include(%Q[<p><a href="#{link}" rel="nofollow">#{link}</a></p>])
     end
@@ -1153,7 +1153,7 @@ RSpec.describe OutgoingMessage do
   describe '#mta_ids' do
     context 'when exim is the MTA' do
       before do
-        allow(AlaveteliConfiguration).to receive(:mta_log_type).and_return("exim")
+        allow(AlaveteliConfiguration).to receive(:mta_log_type).and_return('exim')
       end
 
       context 'a sent message' do
@@ -1341,7 +1341,7 @@ RSpec.describe OutgoingMessage do
 
       context 'when Postfix is the MTA' do
         before do
-          allow(AlaveteliConfiguration).to receive(:mta_log_type).and_return("postfix")
+          allow(AlaveteliConfiguration).to receive(:mta_log_type).and_return('postfix')
         end
 
         context 'a sent message' do
@@ -2101,7 +2101,7 @@ RSpec.describe OutgoingMessage do
   end
 end
 
-RSpec.describe OutgoingMessage, " when making an outgoing message" do
+RSpec.describe OutgoingMessage, ' when making an outgoing message' do
   before do
     @om = outgoing_messages(:useless_outgoing_message)
     @outgoing_message = OutgoingMessage.new({
@@ -2113,13 +2113,13 @@ RSpec.describe OutgoingMessage, " when making an outgoing message" do
     })
   end
 
-  it "should not index the email addresses" do
+  it 'should not index the email addresses' do
     # also used for track emails
-    expect(@outgoing_message.get_text_for_indexing).not_to include("foo@bar.com")
+    expect(@outgoing_message.get_text_for_indexing).not_to include('foo@bar.com')
   end
 
-  it "should include email addresses in outgoing messages" do
-    expect(@outgoing_message.body).to include("foo@bar.com")
+  it 'should include email addresses in outgoing messages' do
+    expect(@outgoing_message.body).to include('foo@bar.com')
   end
 
   it 'should produce the expected text for an internal review request' do
@@ -2138,10 +2138,10 @@ RSpec.describe OutgoingMessage, " when making an outgoing message" do
   end
 end
 
-RSpec.describe OutgoingMessage, "when validating the format of the message body" do
+RSpec.describe OutgoingMessage, 'when validating the format of the message body' do
   it 'should handle a salutation with a bracket in it' do
     outgoing_message = FactoryBot.build(:initial_request)
-    allow(outgoing_message).to receive(:get_salutation).and_return("Dear Bob (Robert,")
+    allow(outgoing_message).to receive(:get_salutation).and_return('Dear Bob (Robert,')
     expect { outgoing_message.valid? }.not_to raise_error
   end
 end

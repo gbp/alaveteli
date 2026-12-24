@@ -3,7 +3,7 @@ require 'spec_helper'
 RSpec.describe NotificationMailerHelper do
   include NotificationMailerHelper
 
-  describe "#notifications_by_event_type" do
+  describe '#notifications_by_event_type' do
     let(:response_notifications) { FactoryBot.create_list(:notification, 5) }
     let(:comment_notification) do
       event = FactoryBot.create(:comment_event)
@@ -15,15 +15,15 @@ RSpec.describe NotificationMailerHelper do
       notifications << comment_notification
     end
 
-    it "returns a hash of notifications grouped by event type" do
+    it 'returns a hash of notifications grouped by event type' do
       expected = {
-        "response" => response_notifications,
-        "comment" => [comment_notification]
+        'response' => response_notifications,
+        'comment' => [comment_notification]
       }
       expect(notifications_by_event_type(notifications)).to eq(expected)
     end
 
-    it "returns an empty hash when passed an empty array" do
+    it 'returns an empty hash when passed an empty array' do
       expect(notifications_by_event_type([])).to eq({})
     end
   end

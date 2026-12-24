@@ -346,7 +346,7 @@ RSpec.describe UserController do
         sign_in FactoryBot.create(:user)
       end
 
-      it "does not assign undescribed requests" do
+      it 'does not assign undescribed requests' do
         info_request = FactoryBot.create(:info_request, user: user)
 
         allow_any_instance_of(User).
@@ -366,7 +366,7 @@ RSpec.describe UserController do
         expect(assigns[:track_things]).to be_nil
       end
 
-      it "does not assign grouped track things" do
+      it 'does not assign grouped track things' do
         search_track = FactoryBot.create(:search_track, tracking_user: user)
 
         make_request
@@ -576,7 +576,7 @@ RSpec.describe UserController do
       end
     end
 
-    it "should be an error to sign up with a misformatted email" do
+    it 'should be an error to sign up with a misformatted email' do
       post :signup, params: {
         user_signup: {
           email: 'malformed-email',
@@ -601,7 +601,7 @@ RSpec.describe UserController do
       expect(assigns[:user_signup].errors[:email]).to be_empty
     end
 
-    it "should send confirmation mail if you fill in the form right" do
+    it 'should send confirmation mail if you fill in the form right' do
       post :signup, params: {
         user_signup: {
           email: 'new@localhost',
@@ -612,10 +612,10 @@ RSpec.describe UserController do
 
       deliveries = ActionMailer::Base.deliveries
       expect(deliveries.size).to eq(1)
-      expect(deliveries[0].body).to include("not reveal your email")
+      expect(deliveries[0].body).to include('not reveal your email')
     end
 
-    it "should send confirmation mail in other languages or different locales" do
+    it 'should send confirmation mail in other languages or different locales' do
       cookies[:locale] = 'es'
       post :signup, params: {
         user_signup: {
@@ -627,10 +627,10 @@ RSpec.describe UserController do
 
       deliveries = ActionMailer::Base.deliveries
       expect(deliveries.size).to eq(1)
-      expect(deliveries[0].body).to include("No revelaremos")
+      expect(deliveries[0].body).to include('No revelaremos')
     end
 
-    context "filling in the form with an existing registered email" do
+    context 'filling in the form with an existing registered email' do
       it "should send special 'already signed up' mail" do
         post :signup, params: {
           user_signup: {
@@ -660,7 +660,7 @@ RSpec.describe UserController do
         expect(ActionMailer::Base.deliveries).to be_empty
       end
 
-      it "cope with trailing spaces in the email address" do
+      it 'cope with trailing spaces in the email address' do
         post :signup, params: {
           user_signup: {
             email: 'silly@localhost ',
@@ -757,7 +757,7 @@ RSpec.describe UserController do
         end
       end
 
-      it "should create a new PostRedirect if the old one has expired" do
+      it 'should create a new PostRedirect if the old one has expired' do
         allow(PostRedirect).to receive(:find_by).and_return(nil)
         post :signup, params: {
           user_signup: {
@@ -865,7 +865,7 @@ RSpec.describe UserController do
         ActionController::Base.allow_forgery_protection = false
       end
 
-      it "shows the confirmation page for valid credentials" do
+      it 'shows the confirmation page for valid credentials' do
         sign_in user
         post :signup, params: { user_signup: {
                                   email: user.email,
@@ -975,8 +975,8 @@ RSpec.describe UserController do
         end
 
         it 'logs the signup attempt' do
-          msg = "Attempted signup from suspected spammer, " \
-                "email: spammer@example.com, " \
+          msg = 'Attempted signup from suspected spammer, ' \
+                'email: spammer@example.com, ' \
                 "name: 'Download New Person 1080p!'"
           allow(Rails.logger).to receive(:info)
           expect(Rails.logger).to receive(:info).with(msg)
@@ -1063,10 +1063,10 @@ RSpec.describe UserController do
   end
 end
 
-RSpec.describe UserController, "when changing email address" do
+RSpec.describe UserController, 'when changing email address' do
   render_views
 
-  it "should require login" do
+  it 'should require login' do
     get :signchangeemail
     expect(response).
       to redirect_to(signin_path(token: get_last_post_redirect.token))
@@ -1092,7 +1092,7 @@ RSpec.describe UserController, "when changing email address" do
     )
   end
 
-  it "should show form for changing email if logged in" do
+  it 'should show form for changing email if logged in' do
     @user = users(:bob_smith_user)
     sign_in @user
 
@@ -1101,7 +1101,7 @@ RSpec.describe UserController, "when changing email address" do
     expect(response).to render_template('signchangeemail')
   end
 
-  it "should be an error if the password is wrong, everything else right" do
+  it 'should be an error if the password is wrong, everything else right' do
     @user = users(:bob_smith_user)
     sign_in @user
 
@@ -1124,7 +1124,7 @@ RSpec.describe UserController, "when changing email address" do
     expect(deliveries.size).to eq(0)
   end
 
-  it "should be an error if old email is wrong, everything else right" do
+  it 'should be an error if old email is wrong, everything else right' do
     @user = users(:bob_smith_user)
     sign_in @user
 
@@ -1147,7 +1147,7 @@ RSpec.describe UserController, "when changing email address" do
     expect(deliveries.size).to eq(0)
   end
 
-  it "should work even if the old email had a case difference" do
+  it 'should work even if the old email had a case difference' do
     @user = users(:bob_smith_user)
     sign_in @user
 
@@ -1188,11 +1188,11 @@ RSpec.describe UserController, "when changing email address" do
     expect(deliveries.size).to eq(1)
     mail = deliveries[0]
 
-    expect(mail.body).to include("perhaps you, just tried to change their")
+    expect(mail.body).to include('perhaps you, just tried to change their')
     expect(mail.to).to eq([ 'silly@localhost' ])
   end
 
-  it "should record email change in history when email is successfully changed" do
+  it 'should record email change in history when email is successfully changed' do
     @user = users(:bob_smith_user)
     sign_in @user
 
@@ -1283,9 +1283,9 @@ RSpec.describe UserController, "when changing email address" do
   end
 end
 
-RSpec.describe UserController, "when showing JSON version for API" do
-  it "should be successful" do
-    get :show, params: { url_name: "bob_smith", format: "json" }
+RSpec.describe UserController, 'when showing JSON version for API' do
+  it 'should be successful' do
+    get :show, params: { url_name: 'bob_smith', format: 'json' }
 
     u = JSON.parse(response.body)
     expect(u.class.to_s).to eq('Hash')
@@ -1295,7 +1295,7 @@ RSpec.describe UserController, "when showing JSON version for API" do
   end
 end
 
-RSpec.describe UserController, "when viewing the river" do
+RSpec.describe UserController, 'when viewing the river' do
   let(:user) { FactoryBot.create(:user) }
 
   it 'gathers the events matching every track the user has' do
@@ -1330,7 +1330,7 @@ RSpec.describe UserController, "when viewing the river" do
   end
 end
 
-RSpec.describe UserController, "when viewing the wall" do
+RSpec.describe UserController, 'when viewing the wall' do
   let(:admin) { FactoryBot.create(:admin_user) }
 
   it 'orders feed results by created_at descending' do
@@ -1390,13 +1390,13 @@ RSpec.describe UserController, "when viewing the wall" do
     expect(assigns[:feed_results]).to be_empty
   end
 
-  it "should allow users to turn their own email alerts on and off" do
+  it 'should allow users to turn their own email alerts on and off' do
     user = users(:silly_name_user)
     sign_in user
     expect(user.receive_email_alerts).to eq(true)
     get :set_receive_email_alerts, params: {
                                      receive_email_alerts: 'false',
-                                     came_from: "/"
+                                     came_from: '/'
                                    }
     user.reload
     expect(user.receive_email_alerts).not_to eq(true)

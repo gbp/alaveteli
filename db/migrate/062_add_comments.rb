@@ -2,7 +2,7 @@ class AddComments < ActiveRecord::Migration[4.2] # 2.0
   def self.up
     create_table :comments do |t|
       t.column :user_id, :integer, null: false
-      t.column :comment_type, :string, null: false, default: "internal_error"
+      t.column :comment_type, :string, null: false, default: 'internal_error'
 
       t.column :info_request_id, :integer
 
@@ -13,15 +13,15 @@ class AddComments < ActiveRecord::Migration[4.2] # 2.0
       t.column :updated_at, :datetime, null: false
     end
 
-    if ActiveRecord::Base.connection.adapter_name == "PostgreSQL"
-      execute "ALTER TABLE comments ADD CONSTRAINT fk_comments_user FOREIGN KEY (user_id) REFERENCES users(id)"
+    if ActiveRecord::Base.connection.adapter_name == 'PostgreSQL'
+      execute 'ALTER TABLE comments ADD CONSTRAINT fk_comments_user FOREIGN KEY (user_id) REFERENCES users(id)'
 
-      execute "ALTER TABLE comments ADD CONSTRAINT fk_comments_info_request FOREIGN KEY (info_request_id) REFERENCES info_requests(id)"
+      execute 'ALTER TABLE comments ADD CONSTRAINT fk_comments_info_request FOREIGN KEY (info_request_id) REFERENCES info_requests(id)'
     end
 
     add_column :info_request_events, :comment_id, :integer
-    if ActiveRecord::Base.connection.adapter_name == "PostgreSQL"
-      execute "ALTER TABLE info_request_events ADD CONSTRAINT fk_info_request_events_comment_id FOREIGN KEY (comment_id) REFERENCES comments(id)"
+    if ActiveRecord::Base.connection.adapter_name == 'PostgreSQL'
+      execute 'ALTER TABLE info_request_events ADD CONSTRAINT fk_info_request_events_comment_id FOREIGN KEY (comment_id) REFERENCES comments(id)'
     end
   end
 

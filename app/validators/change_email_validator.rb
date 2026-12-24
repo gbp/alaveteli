@@ -15,13 +15,13 @@ class ChangeEmailValidator
                 :logged_in_user
 
   validates_presence_of :old_email,
-                        message: N_("Please enter your old email address")
+                        message: N_('Please enter your old email address')
 
   validates_presence_of :new_email,
-                        message: N_("Please enter your new email address")
+                        message: N_('Please enter your new email address')
 
   validates_presence_of :password,
-                        message: N_("Please enter your password"),
+                        message: N_('Please enter your password'),
                         unless: :changing_email
 
   validate :password_and_format_of_email
@@ -47,7 +47,7 @@ class ChangeEmailValidator
         errors.add(:old_email, _("Old email address isn't the same as the address of the account you are logged in with"))
       elsif !changing_email && password && !correct_password?
         if errors[:password].blank?
-          errors.add(:password, _("Password is not correct"))
+          errors.add(:password, _('Password is not correct'))
         end
       end
     end

@@ -1,19 +1,19 @@
 require 'spec_helper'
 
 RSpec.describe AlaveteliPro::DashboardController do
-  describe "#index" do
+  describe '#index' do
     let(:user) { FactoryBot.create(:pro_user) }
 
     before do
       sign_in user
     end
 
-    it "exists" do
+    it 'exists' do
       get :index
       expect(@response.status).to be 200
     end
 
-    it "sets @user" do
+    it 'sets @user' do
       get :index
       expect(assigns[:user]).to eq user
     end

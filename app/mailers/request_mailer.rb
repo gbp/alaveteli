@@ -58,11 +58,11 @@ class RequestMailer < ApplicationMailer
     mail(to: email.from_addrs[0].to_s,
          from: contact_from_name_and_email,
          reply_to: contact_from_name_and_email,
-         subject: _("Your response to an FOI request was not delivered"))
+         subject: _('Your response to an FOI request was not delivered'))
   end
 
   # An FOI response is outside the scope of the system, and needs admin attention
-  def requires_admin(info_request, set_by = nil, message = "")
+  def requires_admin(info_request, set_by = nil, message = '')
     user = set_by || info_request.user
     @reported_by = user
     @url = request_url(info_request)
@@ -77,8 +77,8 @@ class RequestMailer < ApplicationMailer
                     blackhole_email
                   ),
          to: contact_for_user(user),
-         subject: _("FOI response requires admin ({{reason}}) - " \
-                        "{{request_title}}",
+         subject: _('FOI response requires admin ({{reason}}) - ' \
+                        '{{request_title}}',
                        reason: info_request.described_state,
                        request_title: info_request.title.html_safe))
   end
@@ -91,10 +91,10 @@ class RequestMailer < ApplicationMailer
     mail_user(
       info_request.user,
       subject: -> {
-        _("New response to your FOI request - {{request_title}}",
+        _('New response to your FOI request - {{request_title}}',
           request_title: info_request.title.html_safe)
       },
-      charset: "UTF-8"
+      charset: 'UTF-8'
     )
   end
 
@@ -107,7 +107,7 @@ class RequestMailer < ApplicationMailer
       user,
       subject: -> {
         _(
-          "Delayed response to your FOI request - {{request_title}}",
+          'Delayed response to your FOI request - {{request_title}}',
           request_title: info_request.title.html_safe
         )
       }
@@ -124,7 +124,7 @@ class RequestMailer < ApplicationMailer
       subject: -> {
         _(
           "You're long overdue a response to your FOI request - " \
-          "{{request_title}}",
+          '{{request_title}}',
           request_title: info_request.title.html_safe
         )
       }
@@ -145,7 +145,7 @@ class RequestMailer < ApplicationMailer
       info_request.user,
       subject: -> {
         _(
-          "Please update the status of your request - {{request_title}}",
+          'Please update the status of your request - {{request_title}}',
           request_title: info_request.title.html_safe
         )
       }
@@ -167,7 +167,7 @@ class RequestMailer < ApplicationMailer
       info_request.user,
       subject: -> {
         _(
-          "Clarify your FOI request - {{request_title}}",
+          'Clarify your FOI request - {{request_title}}',
           request_title: info_request.title.html_safe
         )
       }
@@ -184,7 +184,7 @@ class RequestMailer < ApplicationMailer
       info_request.user,
       subject: -> {
         _(
-          "Somebody added a note to your FOI request - {{request_title}}",
+          'Somebody added a note to your FOI request - {{request_title}}',
           request_title: info_request.title.html_safe
         )
       }
@@ -202,7 +202,7 @@ class RequestMailer < ApplicationMailer
       info_request.user,
       subject: -> {
         _(
-          "Some notes have been added to your FOI request - {{request_title}}",
+          'Some notes have been added to your FOI request - {{request_title}}',
           request_title: info_request.title.html_safe
         )
       }
@@ -243,15 +243,15 @@ class RequestMailer < ApplicationMailer
         elsif calculated_status == 'waiting_response_very_overdue'
           alert_type = 'very_overdue_1'
         else
-          raise "unknown request status"
+          raise 'unknown request status'
         end
 
         # For now, just to the user who created the request
         sent_already = UserInfoRequestSentAlert.
-          where("alert_type = ? " \
-                 "AND user_id = ? " \
-                 "AND info_request_id = ? " \
-                 "AND info_request_event_id = ?",
+          where('alert_type = ? ' \
+                 'AND user_id = ? ' \
+                 'AND info_request_id = ? ' \
+                 'AND info_request_event_id = ?',
                  alert_type,
                  info_request.user_id,
                  info_request.id,
@@ -280,7 +280,7 @@ class RequestMailer < ApplicationMailer
                   info_request.user
                 ).deliver_now
             else
-              raise "unknown request status"
+              raise 'unknown request status'
             end
           end
           store_sent.save!
@@ -308,15 +308,15 @@ class RequestMailer < ApplicationMailer
       alert_event_id = info_request.get_last_public_response_event_id
       last_response_message = info_request.get_last_public_response
       if alert_event_id.nil?
-        raise "internal error, no last response while making alert new " \
-                "response reminder, request id " + info_request.id.to_s
+        raise 'internal error, no last response while making alert new ' \
+                'response reminder, request id ' + info_request.id.to_s
       end
       # To the user who created the request
       sent_already = UserInfoRequestSentAlert.
-        where("alert_type = ? " \
-               "AND user_id = ? " \
-               "AND info_request_id = ? " \
-               "AND info_request_event_id = ?",
+        where('alert_type = ? ' \
+               'AND user_id = ? ' \
+               'AND info_request_id = ? ' \
+               'AND info_request_event_id = ?',
                type_code,
                info_request.user_id,
                info_request.id,
@@ -463,7 +463,7 @@ class RequestMailer < ApplicationMailer
             last_comment_event.comment
           ).deliver_now
         else
-          raise "internal error"
+          raise 'internal error'
         end
         store_sent.save!
       end

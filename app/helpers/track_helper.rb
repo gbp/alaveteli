@@ -40,7 +40,7 @@ module TrackHelper
       _("You will now be emailed updates about '{{link_to_user}}', a person.",
         link_to_user: user_link(track_thing.tracked_user))
     when 'search_query'
-      _("You will now be emailed updates about <a href=\"{{search_url}}\">this search</a>.",
+      _('You will now be emailed updates about <a href="{{search_url}}">this search</a>.',
         search_url: search_path([track_thing.track_query, 'newest', 'advanced']))
     end
   end

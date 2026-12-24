@@ -58,23 +58,23 @@ RSpec.describe AdminHolidayImportsController do
     describe 'when handling an iCal feed' do
       let(:params) do
         {
-          "holiday_import" => {
-            "holidays_attributes" => {
-              "0" => {
-                "description" => "M L King Day",
-                "day(1i)" => "2017",
-                "day(2i)" => "1",
-                "day(3i)" => "16"
+          'holiday_import' => {
+            'holidays_attributes' => {
+              '0' => {
+                'description' => 'M L King Day',
+                'day(1i)' => '2017',
+                'day(2i)' => '1',
+                'day(3i)' => '16'
               },
-              "1" => {
-                "description" => "Thanksgiving Day",
-                "day(1i)" => "2017",
-                "day(2i)" => "11",
-                "day(3i)" => "23"
+              '1' => {
+                'description' => 'Thanksgiving Day',
+                'day(1i)' => '2017',
+                'day(2i)' => '11',
+                'day(3i)' => '23'
               }
             }
           },
-          "commit" => "Import"
+          'commit' => 'Import'
         }
       end
 

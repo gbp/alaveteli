@@ -14,8 +14,8 @@ RSpec.describe AttachmentToHTML::Adapters::CouldNotConvert do
 
   describe :body do
     it 'contains a message asking the user to download the file directly' do
-      expected = "<p>Sorry, we were unable to convert this file to HTML. " \
-        "Please use the download link at the top right.</p>"
+      expected = '<p>Sorry, we were unable to convert this file to HTML. ' \
+        'Please use the download link at the top right.</p>'
       expect(adapter.body).to eq(expected)
     end
   end

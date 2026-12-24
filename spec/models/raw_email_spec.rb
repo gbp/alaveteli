@@ -62,12 +62,12 @@ RSpec.describe RawEmail do
       is_expected.to eq true
     end
 
-    it "returns false an empty return-path is bad" do
+    it 'returns false an empty return-path is bad' do
       allow(raw_email).to receive(:empty_return_path?).and_return(true)
       is_expected.to eq false
     end
 
-    it "returns false if auto-submitted keyword is bad" do
+    it 'returns false if auto-submitted keyword is bad' do
       allow(raw_email).to receive(:auto_submitted?).and_return(true)
       is_expected.to eq false
     end
@@ -83,15 +83,15 @@ RSpec.describe RawEmail do
         expect(raw_email.valid_to_reply_to?).to eq(expected)
       end
 
-      it "should allow a reply to plain emails" do
+      it 'should allow a reply to plain emails' do
         test_real('incoming-request-plain.eml', true)
       end
 
-      it "should not allow a reply to emails with empty return-paths" do
+      it 'should not allow a reply to emails with empty return-paths' do
         test_real('empty-return-path.eml', false)
       end
 
-      it "should not allow a reply to emails with autoresponse headers" do
+      it 'should not allow a reply to emails with autoresponse headers' do
         test_real('autoresponse-header.eml', false)
       end
     end
@@ -209,8 +209,8 @@ RSpec.describe RawEmail do
     let(:raw_email) { FactoryBot.create(:incoming_message).raw_email }
 
     it 'roundtrips data unchanged' do
-      data = roundtrip_data(raw_email, "Hello, world!")
-      expect(data).to eq("Hello, world!")
+      data = roundtrip_data(raw_email, 'Hello, world!')
+      expect(data).to eq('Hello, world!')
     end
 
     it 'returns an unchanged binary string with a valid encoding if the data is non-ascii and non-utf-8' do
@@ -233,7 +233,7 @@ RSpec.describe RawEmail do
     end
 
     it 'returns a utf-8 string with a valid encoding if the data is non-ascii and non-utf8' do
-      expect(subject).to eq("ccc")
+      expect(subject).to eq('ccc')
       expect(subject.encoding.to_s).to eq('UTF-8')
       expect(subject.valid_encoding?).to be true
     end

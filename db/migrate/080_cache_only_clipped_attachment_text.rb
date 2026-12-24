@@ -5,6 +5,6 @@ class CacheOnlyClippedAttachmentText < ActiveRecord::Migration[4.2] # 2.1
   end
 
   def self.down
-    raise "safer not to have reverse migration scripts, and we never use them"
+    raise 'safer not to have reverse migration scripts, and we never use them'
   end
 end

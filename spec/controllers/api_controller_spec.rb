@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-RSpec.describe ApiController, "when using the API" do
+RSpec.describe ApiController, 'when using the API' do
   describe 'checking API keys' do
     before do
       @number_of_requests = InfoRequest.count
@@ -115,9 +115,9 @@ RSpec.describe ApiController, "when using the API" do
 
       # Now add one
       sent_at = '2012-05-28T12:35:39+01:00'
-      response_body = "Thank you for your request for information, which we " \
-        "are handling in accordance with the Freedom of Information Act " \
-        "2000. You will receive a response within 20 working days or before " \
+      response_body = 'Thank you for your request for information, which we ' \
+        'are handling in accordance with the Freedom of Information Act ' \
+        '2000. You will receive a response within 20 working days or before ' \
         "the next full moon, whichever is sooner.\n\nYours sincerely," \
         "\nJohn Gandermulch,\nExample Council FOI Officer\n"
       post :add_correspondence,
@@ -190,9 +190,9 @@ RSpec.describe ApiController, "when using the API" do
 
       # Now add one
       sent_at = '2012-05-28T12:35:39+01:00'
-      response_body = "Thank you for your request for information, which we" \
-        " are handling in accordance with the Freedom of Information Act " \
-        "2000. You will receive a response within 20 working days or before " \
+      response_body = 'Thank you for your request for information, which we' \
+        ' are handling in accordance with the Freedom of Information Act ' \
+        '2000. You will receive a response within 20 working days or before ' \
         "the next full moon, whichever is sooner.\n\nYours sincerely,\nJohn " \
         "Gandermulch,\nExample Council FOI Officer\n"
       post :add_correspondence,
@@ -228,9 +228,9 @@ RSpec.describe ApiController, "when using the API" do
 
       # Now add one
       sent_at = '2012-05-28T12:35:39+01:00'
-      response_body = "Thank you for your request for information, which we " \
-        "are handling in accordance with the Freedom of Information Act " \
-        "2000. You will receive a response within 20 working days or before " \
+      response_body = 'Thank you for your request for information, which we ' \
+        'are handling in accordance with the Freedom of Information Act ' \
+        '2000. You will receive a response within 20 working days or before ' \
         "the next full moon, whichever is sooner.\n\nYours sincerely,\nJohn " \
         "Gandermulch,\nExample Council FOI Officer\n"
       post :add_correspondence,
@@ -315,9 +315,9 @@ RSpec.describe ApiController, "when using the API" do
         with(request_id).
         and_return(nil)
       sent_at = '2012-05-28T12:35:39+01:00'
-      response_body = "Thank you for your request for information, which we " \
-        "are handling in accordance with the Freedom of Information Act " \
-        "2000. You will receive a response within 20 working days or before " \
+      response_body = 'Thank you for your request for information, which we ' \
+        'are handling in accordance with the Freedom of Information Act ' \
+        '2000. You will receive a response within 20 working days or before ' \
         "the next full moon, whichever is sooner.\n\nYours sincerely,\nJohn " \
         "Gandermulch,\nExample Council FOI Officer\n"
       post :add_correspondence,
@@ -338,9 +338,9 @@ RSpec.describe ApiController, "when using the API" do
     it 'should return a JSON 403 error if we try to add correspondence to a request we don\'t own' do
       request_id = info_requests(:naughty_chicken_request).id
       sent_at = '2012-05-28T12:35:39+01:00'
-      response_body = "Thank you for your request for information, which we " \
-        "are handling in accordance with the Freedom of Information Act " \
-        "2000. You will receive a response within 20 working days or before " \
+      response_body = 'Thank you for your request for information, which we ' \
+        'are handling in accordance with the Freedom of Information Act ' \
+        '2000. You will receive a response within 20 working days or before ' \
         "the next full moon, whichever is sooner.\n\nYours sincerely,\nJohn " \
         "Gandermulch,\nExample Council FOI Officer\n"
       post :add_correspondence,
@@ -391,9 +391,9 @@ RSpec.describe ApiController, "when using the API" do
 
       # Now add one
       sent_at = '2012-05-28T12:35:39+01:00'
-      response_body = "Thank you for your request for information, which we " \
-        "are handling in accordance with the Freedom of Information Act " \
-        "2000. You will receive a response within 20 working days or before " \
+      response_body = 'Thank you for your request for information, which we ' \
+        'are handling in accordance with the Freedom of Information Act ' \
+        '2000. You will receive a response within 20 working days or before ' \
         "the next full moon, whichever is sooner.\n\nYours sincerely,\nJohn " \
         "Gandermulch,\nExample Council FOI Officer\n"
       post :add_correspondence,
@@ -494,7 +494,7 @@ RSpec.describe ApiController, "when using the API" do
 
       post :update_state, params: {
                             k: public_bodies(:geraldine_public_body).api_key,
-                            id: request_id, state: "successful"
+                            id: request_id, state: 'successful'
                           }
 
       expect(response.status).to eq(404)

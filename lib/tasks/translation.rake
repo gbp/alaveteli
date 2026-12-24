@@ -25,7 +25,7 @@ namespace :translation do
     output_file.write("********\n")
   end
 
-  desc "Create previews of translated emails"
+  desc 'Create previews of translated emails'
   task preview_emails: :environment do
     check_for_env_vars(%w[INFO_REQUEST_ID
                           FOLLOW_UP_ID
@@ -79,9 +79,9 @@ namespace :translation do
     # request mailer
     fake_response_email = RequestMailer.fake_response(info_request,
                                                       info_request.user,
-                                                      "test body",
-                                                      "attachment.txt",
-                                                      "test attachment text")
+                                                      'test body',
+                                                      'attachment.txt',
+                                                      'test attachment text')
     write_email(fake_response_email,
                 'Email created when someone uploads a response directly',
                 output_file)
@@ -93,7 +93,7 @@ namespace :translation do
                                   'incoming-request-plain.email'))
     response_mail = Mail.from_source(content)
 
-    response_mail.from = "authority@example.com"
+    response_mail.from = 'authority@example.com'
     stopped_responses_email = RequestMailer.stopped_responses(info_request,
                                                               response_mail)
     write_email(stopped_responses_email,
@@ -152,9 +152,9 @@ namespace :translation do
     # user mailer
     site_name = AlaveteliConfiguration.site_name
     reasons = {
-      web: "",
-      email: _("Then you can sign in to {{site_name}}", site_name: site_name),
-      email_subject: _("Confirm your account on {{site_name}}", site_name: site_name)
+      web: '',
+      email: _('Then you can sign in to {{site_name}}', site_name: site_name),
+      email_subject: _('Confirm your account on {{site_name}}', site_name: site_name)
     }
     confirm_login_email = UserMailer.confirm_login(info_request.user,
                                                    reasons,

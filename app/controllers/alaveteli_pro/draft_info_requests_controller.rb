@@ -34,7 +34,7 @@ class AlaveteliPro::DraftInfoRequestsController < AlaveteliPro::BaseController
       redirect_to preview_new_alaveteli_pro_info_request_path(draft_id: @draft.id)
     else
       redirect_to new_alaveteli_pro_info_request_path(draft_id: @draft.id),
-                  notice: _("Your draft has been saved!")
+                  notice: _('Your draft has been saved!')
     end
   end
 

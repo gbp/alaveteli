@@ -63,7 +63,7 @@ class HelpController < ApplicationController
                             'Please try again.')
     elsif contact_validator.valid?
       contact_mailer.deliver_now
-      flash[:notice] = _("Your message has been sent. Thank you for getting " \
+      flash[:notice] = _('Your message has been sent. Thank you for getting ' \
                          "in touch! We'll get back to you soon.")
       redirect_to frontpage_url
     end

@@ -51,7 +51,7 @@ class UserController < ApplicationController
 
       if params[:user_query]
         private_requests = private_requests.
-          where("info_requests.title ILIKE :q", q: "%#{ params[:user_query] }%")
+          where('info_requests.title ILIKE :q', q: "%#{ params[:user_query] }%")
       end
 
       unless params[:request_latest_status].blank?
@@ -244,7 +244,7 @@ class UserController < ApplicationController
 
     # if not already, send a confirmation link to the new email address which logs
     # them into the old email's user account, but with special user_circumstance
-    if !session[:user_circumstance] || (session[:user_circumstance] != "change_email")
+    if !session[:user_circumstance] || (session[:user_circumstance] != 'change_email')
       # don't store the password in the db
       params[:signchangeemail].delete(:password)
 
@@ -287,7 +287,7 @@ class UserController < ApplicationController
 
     # Now clear the circumstance
     session[:user_circumstance] = nil
-    flash[:notice] = _("You have now changed your email address used on {{site_name}}",site_name: site_name)
+    flash[:notice] = _('You have now changed your email address used on {{site_name}}',site_name: site_name)
     redirect_to user_url(@user)
   end
 
@@ -308,7 +308,7 @@ class UserController < ApplicationController
   def set_receive_email_alerts
     unless authenticated?
       redirect_to frontpage_url,
-                  error: _("You need to be logged in to edit your profile.")
+                  error: _('You need to be logged in to edit your profile.')
       return
     end
     @user.receive_email_alerts = params[:receive_email_alerts]
@@ -325,14 +325,14 @@ class UserController < ApplicationController
 
   def handle_blocked_ip(user)
     if send_exception_notifications?
-      msg = "Possible spam signup (ip_in_blocklist) from " \
+      msg = 'Possible spam signup (ip_in_blocklist) from ' \
             "#{user.email}: #{user_ip} (#{country_from_ip})"
       ExceptionNotifier.notify_exception(Exception.new(msg), env: request.env)
     end
 
     if block_restricted_country_ips?
       flash.now[:error] = _("Sorry, we're currently unable to create your " \
-                            "account. Please try again later.")
+                            'account. Please try again later.')
       render action: 'sign'
       true
     end
@@ -387,7 +387,7 @@ class UserController < ApplicationController
   # and record that
   def work_out_post_redirect
     # Redirect to front page later if nothing else specified
-    params[:r] = "/" if params[:r].nil? && params[:token].nil?
+    params[:r] = '/' if params[:r].nil? && params[:token].nil?
 
     # The explicit "signin" link uses this to specify where to go back to
     if params[:r]
@@ -454,9 +454,9 @@ class UserController < ApplicationController
     requests_query = 'requested_by:' + @display_user.url_name
     comments_query = 'commented_by:' + @display_user.url_name
     if params[:user_query]
-      requests_query += " " + params[:user_query]
-      comments_query += " " + params[:user_query]
-      @match_phrase = _("{{search_results}} matching '{{query}}'", search_results: "", query: params[:user_query])
+      requests_query += ' ' + params[:user_query]
+      comments_query += ' ' + params[:user_query]
+      @match_phrase = _("{{search_results}} matching '{{query}}'", search_results: '', query: params[:user_query])
 
       unless params[:request_latest_status].blank?
         requests_query << ' latest_status:' << params[:request_latest_status]
@@ -479,7 +479,7 @@ class UserController < ApplicationController
       @comment_results = nil
     end
 
-    @page_desc = (@page > 1) ? " (page " + @page.to_s + ")" : ""
+    @page_desc = (@page > 1) ? ' (page ' + @page.to_s + ')' : ''
 
     # Track corresponding to this page
     @track_thing = TrackThing.create_track_for_user(@display_user)
@@ -507,14 +507,14 @@ class UserController < ApplicationController
   end
 
   # Redirects to front page later if nothing else specified
-  def generate_post_redirect_for_signup(redirect_to="/")
-    redirect_to = "/" if redirect_to.nil?
+  def generate_post_redirect_for_signup(redirect_to='/')
+    redirect_to = '/' if redirect_to.nil?
     PostRedirect.new(uri: redirect_to,
                      post_params: {},
                      reason_params: {
-                       web: "",
-                       email: _("Then you can sign in to {{site_name}}", site_name: site_name),
-                       email_subject: _("Confirm your account on {{site_name}}", site_name: site_name)
+                       web: '',
+                       email: _('Then you can sign in to {{site_name}}', site_name: site_name),
+                       email_subject: _('Confirm your account on {{site_name}}', site_name: site_name)
                      })
   end
 
@@ -534,7 +534,7 @@ class UserController < ApplicationController
     if block_rate_limited_ips?
       flash.now[:error] =
         _("Sorry, we're currently unable to sign up new users, " \
-          "please try again later")
+          'please try again later')
       error = true
       render action: 'sign'
       true

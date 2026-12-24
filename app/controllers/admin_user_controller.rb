@@ -114,7 +114,7 @@ class AdminUserController < AdminController
 
   def clear_bounce
     @admin_user.email_bounced_at = nil
-    @admin_user.email_bounce_message = ""
+    @admin_user.email_bounce_message = ''
     @admin_user.save!
     redirect_to admin_user_url(@admin_user)
   end
@@ -122,7 +122,7 @@ class AdminUserController < AdminController
   def clear_profile_photo
     @admin_user.profile_photo.destroy if @admin_user.profile_photo
 
-    flash[:notice] = "Profile photo cleared"
+    flash[:notice] = 'Profile photo cleared'
     redirect_to admin_user_url(@admin_user)
   end
 
@@ -201,7 +201,7 @@ class AdminUserController < AdminController
       role && @user.can_admin_role?(role.name.to_sym)
     end
     unless all_allowed
-      flash[:error] = "Not permitted to change roles"
+      flash[:error] = 'Not permitted to change roles'
       render action: 'edit' and return false
     end
   end
@@ -225,7 +225,7 @@ class AdminUserController < AdminController
       end
     end
     unless missing_required.empty?
-      flash[:error] = "Role requirements not met:"
+      flash[:error] = 'Role requirements not met:'
       missing_required.each do |key, value|
         flash[:error] += " #{key} requires #{value.to_sentence}"
       end

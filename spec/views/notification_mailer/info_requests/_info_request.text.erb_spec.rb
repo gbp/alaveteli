@@ -1,12 +1,12 @@
 require 'spec_helper'
 
-RSpec.describe "notification_mailer/info_requests/_info_request" do
+RSpec.describe 'notification_mailer/info_requests/_info_request' do
   let(:notification) { FactoryBot.create(:notification) }
   let(:info_request_event) { notification.info_request_event }
   let(:incoming_message) { info_request_event.incoming_message }
   let(:info_request) { info_request_event.info_request }
   let(:template) do
-    "notification_mailer/info_requests/info_request"
+    'notification_mailer/info_requests/info_request'
   end
 
   before do
@@ -16,8 +16,8 @@ RSpec.describe "notification_mailer/info_requests/_info_request" do
                      notifications: [notification] }
   end
 
-  it "renders the notification partial for the event type" do
-    expected_partial = "notification_mailer/info_requests/messages/response"
+  it 'renders the notification partial for the event type' do
+    expected_partial = 'notification_mailer/info_requests/messages/response'
     expected_locals = { info_request: info_request,
                         notification: notification,
                         info_request_event: info_request_event }

@@ -192,7 +192,7 @@ RSpec.describe Users::MessagesController do
       mail = deliveries[0]
       expect(mail.body).
         to include("Bob Smith has used #{site_name} " \
-                   "to send you the message below")
+                   'to send you the message below')
       expect(mail.body).to include('Just a test!')
       # TODO: fix some nastiness with quoting name_and_email
       # mail.to_addrs.first.to_s.should == recipient.name_and_email
@@ -250,7 +250,7 @@ RSpec.describe Users::MessagesController do
         }
 
         msg = "Sorry, we're currently unable to send your message. " \
-              "Please try again later."
+              'Please try again later.'
 
         expect(flash[:error]).to eq(msg)
       end

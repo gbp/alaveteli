@@ -2,8 +2,8 @@ module AlaveteliPro
   module ToDoList
     class OverdueRequest < Item
       def description
-        n_("{{count}} request is delayed.",
-           "{{count}} requests are delayed.",
+        n_('{{count}} request is delayed.',
+           '{{count}} requests are delayed.',
            count,
            count: count)
       end
@@ -26,8 +26,8 @@ module AlaveteliPro
       end
 
       def call_to_action
-        n_("Send a follow up (or request an internal review).",
-           "Send follow ups (or request internal reviews).",
+        n_('Send a follow up (or request an internal review).',
+           'Send follow ups (or request internal reviews).',
            count)
       end
     end

@@ -6,7 +6,7 @@ class CreateInfoRequestBatches < ActiveRecord::Migration[4.2] # 3.2
       t.timestamps null: false
     end
     add_column :info_requests, :info_request_batch_id, :integer, null: true
-    if ActiveRecord::Base.connection.adapter_name == "PostgreSQL"
+    if ActiveRecord::Base.connection.adapter_name == 'PostgreSQL'
       execute "ALTER TABLE info_requests
                     ADD CONSTRAINT fk_info_requests_info_request_batch
                     FOREIGN KEY (info_request_batch_id) REFERENCES info_request_batches(id)"
